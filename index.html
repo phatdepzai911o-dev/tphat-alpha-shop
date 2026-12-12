@@ -333,6 +333,9 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 .bag.t199{border-color:#ffd34d;box-shadow:0 0 26px rgba(255,211,77,.5)}
 .bag.t199 .pr,.bag.t199 .sz{text-shadow:0 2px 8px rgba(0,0,0,.6)}
 @media (max-width:760px){.bags{grid-template-columns:repeat(2,1fr);gap:10px}.bag .pr{font-size:30px}.bag{padding:12px 8px}.bag .gift{width:60px}.prev img{width:46px;height:46px}.mini{grid-template-columns:repeat(3,1fr)}.mini b{font-size:20px}}
+.askmsg{white-space:pre-line;line-height:1.7;color:#e6e6ec;background:#0e0e12;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;padding:10px 12px}
+.askbtn{display:flex;gap:10px;justify-content:flex-end}
+.askbtn .btn{min-width:96px;padding:10px 16px}
 </style>
 </head>
 <body>
@@ -624,6 +627,12 @@ async function addBlind(e){
   if(r.error){note("Lỗi thêm vào túi: "+r.error.message);return}
   note("Đã thêm vào túi mù.","good");await refresh();
 }
+function ask(title,msg,ok){return new Promise(function(res){
+  $("resBox").innerHTML='<h2>'+esc(title)+'</h2><div class="askmsg">'+esc(msg)+'</div><div class="askbtn"><button class="btn" id="askNo">Hủy</button><button class="btn red" id="askYes">'+esc(ok||"Đồng ý")+'</button></div>';
+  $("resVeil").classList.add("on");
+  function done(v){$("resVeil").classList.remove("on");res(v)}
+  $("askNo").onclick=function(){done(false)};$("askYes").onclick=function(){done(true)};
+})}
 function shrink(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);
   img.onload=function(){var k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error("Không đọc được ảnh"))},"image/jpeg",0.82)};
   img.onerror=function(){rej(new Error("Không đọc được ảnh, thử ảnh khác"))};img.src=u})}
@@ -685,7 +694,8 @@ document.addEventListener("click",async function(e){
   else if(d.login){openAuth(false)}
   else if(d.buy){
     var p=products.find(function(x){return x.id==d.buy});
-    if(!p||!confirm("Mua \""+p.name+"\" với giá "+vnd(p.price)+"?"))return;
+    if(!p)return;
+    if(!await ask("Xác nhận mua",p.name+"\nGiá: "+vnd(p.price)+"\nSố dư sau khi mua: "+vnd((profile?profile.balance:0)-p.price),"Mua ngay"))return;
     t.disabled=true;
     var r=await sb.rpc("buy_product",{p_id:p.id});
     if(r.error){note(r.error.message);await refresh();return}
@@ -703,7 +713,8 @@ document.addEventListener("click",async function(e){
   else if(d.bagback){bagTier=null;renderBlind()}
   else if(d.bagbuy){
     var bt=bagTier;
-    if(!confirm("Mua acc này với giá "+vnd(bt)+"?"))return;
+    var cardEl=t.closest("article"),nm=cardEl&&cardEl.querySelector("h4")?cardEl.querySelector("h4").textContent:"acc này";
+    if(!await ask("Xác nhận mua",nm+"\nGiá: "+vnd(bt)+"\nSố dư sau khi mua: "+vnd((profile?profile.balance:0)-bt),"Mua ngay"))return;
     t.disabled=true;
     var rbb=await sb.rpc("buy_blind_item",{p_id:Number(d.bagbuy)});
     if(rbb.error){note(rbb.error.message);await refresh();return}
@@ -711,20 +722,20 @@ document.addEventListener("click",async function(e){
   }
   else if(d.bag){
     var tier=parseInt(d.bag,10);
-    if(!confirm("Mở túi "+vnd(tier)+"? Tiền sẽ bị trừ ngay."))return;
+    if(!await ask("Mở ngẫu nhiên","Túi "+vnd(tier)+": hệ thống chọn ngẫu nhiên 1 acc cho bạn.\nSố dư sau khi mở: "+vnd((profile?profile.balance:0)-tier),"Mở túi"))return;
     t.disabled=true;
     var rb=await sb.rpc("buy_blind_bag",{p_tier:tier});
     if(rb.error){note(rb.error.message);await refresh();return}
     note("");await refresh();showResult(rb.data,tier);
   }
   else if(d.delbag){
-    if(!confirm("Xóa acc này khỏi túi?"))return;
+    if(!await ask("Xóa acc","Xóa acc này khỏi túi?","Xóa"))return;
     var db2=await sb.from("blind_items").delete().eq("id",d.delbag);
     if(db2.error){note(db2.error.message);return}
     await refresh();
   }
   else if(d.del){
-    if(!confirm("Xóa acc này?"))return;
+    if(!await ask("Xóa acc","Xóa acc này khỏi cửa hàng?","Xóa"))return;
     var dl=await sb.from("products").delete().eq("id",d.del);
     if(dl.error){note(dl.error.message);return}
     await refresh();
