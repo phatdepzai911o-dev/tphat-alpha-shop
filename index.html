@@ -400,8 +400,99 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 .btn.red:hover::after{left:120%;transition:left .5s}
 @media (max-width:760px){.chest{width:84px}.bags .bag .pr{font-size:34px}.bags .bag{padding:22px 8px 12px}.bags .bag .sz{font-size:15px}.bags .bag .rar{font-size:10px;right:8px;top:8px}.mini .chest{width:46px}.mini button.mbag b{font-size:19px}}
 </style>
+<style>
+/* ===== v3: lung linh hơn ===== */
+body{background:#07070a;background-image:radial-gradient(700px 380px at 85% -60px,rgba(255,45,61,.22),transparent),radial-gradient(600px 400px at -10% 40%,rgba(255,45,61,.10),transparent),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px;background-attachment:fixed}
+.logo{background:linear-gradient(90deg,#fff 30%,#ff5a66 70%,#ff2d3d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px rgba(255,45,61,.55))}
+.logo svg{animation:bolt 2.4s ease-in-out infinite}
+@keyframes bolt{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(-6deg)}}
+.slide{border:1px solid rgba(255,45,61,.45);box-shadow:0 0 30px rgba(255,45,61,.22),inset 0 0 60px rgba(0,0,0,.5);background-image:radial-gradient(circle at 80% 20%,rgba(255,45,61,.55),transparent 55%),linear-gradient(135deg,#150407,#2a0509 60%,#0a0a0d)!important}
+.slide h2,.slide h1{font-family:var(--hd);text-transform:uppercase;letter-spacing:1.5px;background:linear-gradient(180deg,#fff,#ffb3b9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(255,45,61,.5))}
+.slide.s-b{background-image:radial-gradient(circle at 80% 20%,rgba(255,211,77,.35),transparent 55%),linear-gradient(135deg,#150407,#3a0a0f 60%,#0a0a0d)!important}
+.slide.s-c{background-image:radial-gradient(circle at 80% 20%,rgba(255,140,40,.4),transparent 55%),linear-gradient(135deg,#0a0a0d,#2a0509 60%,#150407)!important}
+.perk{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(4px);transition:transform .15s,border-color .15s}
+.perk:hover{transform:translateY(-3px);border-color:var(--red)}
+.perk svg{box-shadow:0 0 14px rgba(255,45,61,.35)}
+.sec{font-family:var(--hd);letter-spacing:2px}
+.sec b,.sec span{color:#fff}
+.card{background:linear-gradient(180deg,#17171e,#0d0d11);border:1px solid rgba(255,255,255,.08);border-radius:8px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,45,61,.7);box-shadow:0 10px 30px rgba(255,45,61,.25)}
+.card .price{text-shadow:0 0 16px rgba(255,45,61,.55);font-family:var(--hd);font-size:26px}
+.tile{border-radius:8px;border:1px solid rgba(255,255,255,.1);transition:transform .15s,border-color .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 0 18px rgba(255,45,61,.35)}
+.btn{border-radius:6px;transition:transform .12s,box-shadow .15s}
+.btn.red{background:linear-gradient(180deg,#ff4856,#d8101f);box-shadow:0 4px 16px rgba(255,45,61,.45);text-transform:uppercase;letter-spacing:.8px}
+.btn.red:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,45,61,.65)}
+.btn.red:active{transform:scale(.97)}
+.bags .bag{border-radius:10px}
+.bags .bag .pr{background:linear-gradient(180deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px var(--g))}
+.bags .bag .btn.red{background:var(--a);text-shadow:none}
+.chest .lid{filter:brightness(1.15)}
+.mini button.mbag{border-radius:10px}
+.nav button,.nav a{position:relative;transition:color .15s}
+.nav .on,.nav .act{text-shadow:0 0 14px rgba(255,45,61,.8)}
+.panel,.box{border-radius:10px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#15151b,#0c0c10)}
+input,select,textarea{border-radius:6px!important}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(255,45,61,.25)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card,.bag,.perk,.tile,.box{animation:rise .5s ease both}
+.bags .bag:nth-child(2){animation-delay:.06s}.bags .bag:nth-child(3){animation-delay:.12s}.bags .bag:nth-child(4){animation-delay:.18s}.bags .bag:nth-child(5){animation-delay:.24s}
+.rk.r1{box-shadow:0 0 18px rgba(255,211,77,.6)}
+.foot,footer{border-top:1px solid rgba(255,45,61,.5);background:linear-gradient(180deg,#0a0a0d,#150407)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#3a0f14;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<style>
+/* ===== v4: cyber ngầu ===== */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.55}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65))}
+/* logo glitch */
+.logo{position:relative}
+.logo{animation:gl 5s infinite}
+@keyframes gl{0%,92%,100%{transform:none;filter:drop-shadow(0 0 14px rgba(255,45,61,.55))}93%{transform:translate(-2px,1px);filter:drop-shadow(-3px 0 #00e5ff) drop-shadow(3px 0 #ff2d3d)}95%{transform:translate(2px,-1px);filter:drop-shadow(3px 0 #00e5ff) drop-shadow(-3px 0 #ff2d3d)}97%{transform:none}}
+/* góc cắt chéo kiểu cyber */
+.card,.bags .bag,.perk,.tile,.box,.panel,.slide,.mini button.mbag{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.btn,.btn.red,.hbtn{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.bags .bag::before,.bags .bag::after{display:none}
+.bags .bag{border-width:2px}
+/* banner */
+.slide{min-height:240px}
+.slide::after{content:"";position:absolute;right:-30px;bottom:-30px;width:190px;height:190px;border:2px solid rgba(255,45,61,.55);transform:rotate(45deg);box-shadow:0 0 40px rgba(255,45,61,.5),inset 0 0 30px rgba(255,45,61,.3);animation:spin 14s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(405deg)}}
+.slide h2,.slide h1{font-size:40px;line-height:1.05}
+.slide .pill,.slide span.pill{border:1px solid var(--red);background:rgba(255,45,61,.15);color:#fff}
+/* tiêu đề mục */
+.sec{font-size:26px;display:flex;align-items:center;gap:10px}
+.sec{text-shadow:0 0 18px rgba(255,45,61,.35)}
+/* nav tab */
+.nav .on,.nav .act{background:linear-gradient(180deg,rgba(255,45,61,.25),transparent);box-shadow:inset 0 -3px 0 var(--red),0 8px 20px -8px var(--red)}
+/* giá + card */
+.card:hover{box-shadow:0 0 0 1px var(--red),0 12px 34px rgba(255,45,61,.4)}
+.card .price{font-size:28px;letter-spacing:1px}
+.card .cover,.card .pic{position:relative}
+.card .pic::after,.card .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7));pointer-events:none}
+/* rương lớn hơn, hào quang xoay */
+.bags .bag .chest{width:124px}
+.bags .bag::selection{background:none}
+.bags .bag{background-image:conic-gradient(from 0deg at 50% 26%,transparent,var(--g),transparent 25%,var(--g),transparent 55%,var(--g),transparent 80%),radial-gradient(circle at 50% 26%,var(--g),transparent 60%),linear-gradient(180deg,#1a1a22,#09090c)}
+.bags .bag .rar{clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px));border-radius:0}
+.bags .bag.t199{border-color:#ffd34d}
+.bags .bag.t199 .pr{filter:drop-shadow(0 0 14px #ffd34d)}
+.bags .bag.t99,.bags .bag.t199{animation:pls 2s ease-in-out infinite}
+/* ticker chạy */
+.tick{overflow:hidden;white-space:nowrap;background:#ff2d3d;color:#000;font:700 13px/26px var(--hd);letter-spacing:2px;text-transform:uppercase}
+.tick span{display:inline-block;padding-left:100%;animation:tk 22s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+/* chấm đỏ nhấp nháy ở thông báo */
+.notice b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;box-shadow:0 0 10px var(--red);animation:blk 1s infinite}
+@keyframes blk{50%{opacity:.2}}
+.rk.r1{background:linear-gradient(135deg,#ffd34d,#ff8a00)!important;color:#000}
+.rk.r2{background:linear-gradient(135deg,#e5e7eb,#8d93a0)!important;color:#000}
+.rk.r3{background:linear-gradient(135deg,#ff9a5a,#a8470e)!important;color:#000}
+@media (max-width:760px){.slide h2,.slide h1{font-size:32px}.bags .bag .chest{width:90px}}
+</style>
 </head>
-<body>
+<body><div class="tick"><span>⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K · TOP NẠP NHẬN ƯU ĐÃI · LIÊN HỆ ADMIN ĐỂ NẠP VÍ ⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K ⚡</span></div>
 <div class="strip"><div class="wrap"><span id="contactTop"></span><span>Giao acc ngay sau khi mua</span></div></div>
 <header class="head"><div class="wrap">
   <div class="logo"><svg viewBox="0 0 24 24" fill="#ffd34d"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span id="logo">ALPHA SHOP</span></div>
