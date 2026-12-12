@@ -577,8 +577,94 @@ body::before{z-index:5!important}
 .annpop .api small{color:#8e8e99}
 .annpop .apf{display:flex;gap:10px;justify-content:flex-end}
 </style>
+<style>
+.farm{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;margin:10px 0;background:radial-gradient(circle at 10% 50%,rgba(255,45,61,.3),transparent 55%),linear-gradient(180deg,#1b1b24,#0b0b0f);border:2px solid #ff2d3d;box-shadow:0 0 24px rgba(255,45,61,.35);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.farm .fi svg{width:58px;height:58px;filter:drop-shadow(0 0 10px #ff2d3d);animation:flt 3s ease-in-out infinite}
+.farm .ft{flex:1;min-width:150px}
+.farm .fb{background:#ff2d3d;color:#fff;font:800 11px/1 var(--hd);letter-spacing:2px;padding:3px 7px}
+.farm h3{font:700 24px/1.1 var(--hd);letter-spacing:1px;color:#fff;text-transform:uppercase;margin:6px 0 2px;text-shadow:0 0 12px rgba(255,45,61,.6)}
+.farm p{color:#d6d6de}.farm p b{color:#ff5a66;font-size:17px;letter-spacing:1px}
+.farm .btn{text-decoration:none;display:inline-block;text-align:center}
+</style>
+<style>
+/* ===== v6: intro + tàn lửa + nút Zalo nổi ===== */
+.nav{position:sticky;top:0;z-index:40;background:rgba(10,10,14,.92)!important;backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.6),0 1px 0 rgba(255,45,61,.6)!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#splash{position:fixed;inset:0;z-index:3000;background:#050507;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sl{font:800 46px/1 var(--hd);letter-spacing:6px;color:#fff;text-shadow:0 0 18px #ff2d3d,0 0 44px rgba(255,45,61,.7);animation:sg .9s ease both}
+#splash .sb{width:180px;height:3px;background:rgba(255,255,255,.12);overflow:hidden}
+#splash .sb i{display:block;height:100%;width:40%;background:#ff2d3d;box-shadow:0 0 12px #ff2d3d;animation:ld .9s ease-in-out infinite}
+@keyframes sg{0%{opacity:0;letter-spacing:22px;filter:blur(6px)}100%{opacity:1;letter-spacing:6px;filter:none}}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(450%)}}
+.zfab{position:fixed;right:14px;bottom:18px;z-index:60;width:56px;height:56px;display:grid;place-items:center;background:linear-gradient(180deg,#ff4856,#c40d1b);color:#fff;font:800 15px/1 var(--hd);letter-spacing:1px;text-decoration:none;border:2px solid #ff8a93;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));animation:zp 1.8s ease-in-out infinite}
+@keyframes zp{0%,100%{filter:drop-shadow(0 0 6px rgba(255,45,61,.7))}50%{filter:drop-shadow(0 0 20px rgba(255,45,61,1))}}
+.rv-in{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.rv-in.on{opacity:1;transform:none}
+.sec:hover{animation:gl 1s}
+.card .pic::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);z-index:1;pointer-events:none}
+.foot,footer{position:relative}
+.foot::before,footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#ff2d3d,#fff,#ff2d3d,transparent);background-size:200% 100%;animation:scan 4s linear infinite}
+</style>
+<style>
+/* ===== v7: nhẹ + chuyên nghiệp (ghi đè, bỏ hiệu ứng nặng) ===== */
+*,*::before,*::after{animation:none!important;transition-property:transform,opacity,border-color,background-color!important;transition-duration:.15s!important}
+.tick span{animation:tk 26s linear infinite!important}
+body::before,body::after{display:none!important}
+body{background:#09090c!important;background-image:linear-gradient(180deg,rgba(255,45,61,.12),transparent 360px)!important;background-attachment:scroll!important;background-size:auto!important}
+.nav{backdrop-filter:none!important;background:#0e0e12!important;box-shadow:0 1px 0 rgba(255,45,61,.55)!important}
+.head{box-shadow:none!important}
+.head::after{display:none!important}
+/* bỏ cắt góc + filter nặng, dùng bo góc gọn */
+.card,.bags .bag,.perk,.tile,.box,.panel,.slide,.mini button.mbag,.farm,.ann,.btn,.btn.red,.hbtn,.bags .bag .rar,.modal{clip-path:none!important;border-radius:10px!important}
+.btn,.btn.red,.hbtn{border-radius:8px!important}
+.bags .bag .rar{border-radius:4px!important}
+*{filter:none!important}
+.logo{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:0 0 14px rgba(255,45,61,.55)!important;font-size:30px!important;letter-spacing:3px!important}
+.logo svg{fill:#ff2d3d!important;width:26px!important;height:26px!important}
+.slide h2,.slide h1,.bags .bag .pr{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:none!important}
+.slide h2,.slide h1{font-size:34px!important}
+.slide::after,.slide .shn,.bags .bag::before,.bags .bag::after,.card::before,.card::after,.btn.red::after,.card .pic::before,.foot::before,footer::before{display:none!important}
+.slide{box-shadow:none!important;border:1px solid rgba(255,45,61,.5)!important;background-image:linear-gradient(135deg,#1a0508,#3a0a10 60%,#0b0b0e)!important}
+.slide.s-b,.slide.s-c{background-image:linear-gradient(135deg,#1a0508,#2a0a0e 60%,#0b0b0e)!important}
+/* thẻ + khối: phẳng, viền mảnh, 1 bóng nhẹ */
+.card,.box,.panel,.perk,.tile,.farm,.ann{background:#14141a!important;border:1px solid #26262f!important;box-shadow:none!important}
+.card:hover,.tile:hover,.perk:hover{border-color:#ff2d3d!important;box-shadow:none!important;transform:none!important}
+.card .price{text-shadow:none!important;font-size:26px!important}
+.card .cb{background:none!important}
+.sec{text-shadow:none!important;font-size:24px!important}
+.sec::after{box-shadow:none!important}
+/* nút */
+.btn.red{background:#ff2d3d!important;box-shadow:none!important;text-shadow:none!important;color:#fff!important;letter-spacing:.5px}
+.btn.red:hover{background:#ff4856!important;transform:none!important;box-shadow:none!important}
+.btn:not(.red):hover{box-shadow:none!important}
+.hbtn.red,.hbtn.hot,.hbtn.solid{background:#ff2d3d!important;border-color:#ff2d3d!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{box-shadow:none!important;border-color:#ff2d3d!important}
+/* túi mù: giữ màu theo độ hiếm, phẳng và rõ */
+.bags .bag{background:linear-gradient(180deg,#17171d,#0c0c10)!important;border:1px solid var(--a)!important;box-shadow:none!important}
+.bags .bag:hover{transform:none!important;border-width:1px!important}
+.bags .bag .chest,.mini .chest,.bhead .chest{filter:none!important}
+.bags .bag .btn.red{background:var(--a)!important;box-shadow:none!important}
+.bags .bag .rar{box-shadow:none!important}
+.stk i{box-shadow:none!important}
+.mini button.mbag{background:#14141a!important;border:1px solid var(--a)!important;box-shadow:none!important}
+.mini button.mbag b{text-shadow:none!important}
+.chest .sp{opacity:.9!important}
+/* tin, popup, farm */
+.ann,.ann.pin{box-shadow:none!important}
+.ann h3,.farm h3,.annpop .apb,.annpop .api h3{text-shadow:none!important}
+.modal{box-shadow:0 10px 40px rgba(0,0,0,.6)!important;border:1px solid #ff2d3d!important;background:#14141a!important}
+.annpop .apb{text-shadow:none!important}
+.farm{border:1px solid #ff2d3d!important;background:linear-gradient(135deg,#2a0a0f,#14141a 60%)!important}
+.farm .fi svg{width:52px;height:52px}
+.tick{box-shadow:none!important}
+.zfab{clip-path:none!important;border-radius:50%!important;background:#ff2d3d!important;border:0!important;box-shadow:0 4px 14px rgba(0,0,0,.5)!important}
+.newb,.notice b::before,.dot{box-shadow:none!important}
+.notice{background:#1a0a0d!important}
+</style>
 </head>
-<body><div class="tick"><span>⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K · TOP NẠP NHẬN ƯU ĐÃI · LIÊN HỆ ADMIN ĐỂ NẠP VÍ ⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K ⚡</span></div>
+<body><a class="zfab" id="zfab" href="https://zalo.me/0362168287" target="_blank" rel="noopener" aria-label="Chat Zalo">ZALO</a>
+<div class="tick"><span>⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K · TOP NẠP NHẬN ƯU ĐÃI · LIÊN HỆ ADMIN ĐỂ NẠP VÍ ⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K ⚡</span></div>
 <div class="strip"><div class="wrap"><span id="contactTop"></span><span>Giao acc ngay sau khi mua</span></div></div>
 <header class="head"><div class="wrap">
   <div class="logo"><svg viewBox="0 0 24 24" fill="#ffd34d"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span id="logo">ALPHA SHOP</span></div>
@@ -671,14 +757,14 @@ function renderMe(){
   if($("up"))$("up").onclick=function(){openAuth(true)};
 }
 function renderTabs(){
-  var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"],["ann","Thông báo"+(annNew()?' <i class="dot"></i>':'')]];
+  var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"],["farm","Cày thuê"],["ann","Thông báo"+(annNew()?' <i class="dot"></i>':'')]];
   if(user)t.push(["mine","Acc đã mua"]);
   if(profile&&profile.is_admin)t.push(["admin","Quản lý"]);
   $("tabs").innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>'}).join("");
 }
 function render(){
   if(!sb){$("view").innerHTML="";return}
-  if(tab==="shop")renderShop();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else if(tab==="ann")renderAnn();else renderAdmin();
+  if(tab==="shop")renderShop();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else if(tab==="ann")renderAnn();else if(tab==="farm")renderFarm();else renderAdmin();
 }
 var anns=[];
 var GC=["#e11d2e,#4a0a10","#3f3f48,#0e0e12","#b91c1c,#1a0507","#7f1d1d,#0c0c10","#f43f5e,#4c0519","#52525b,#18181b","#dc2626,#450a0a","#991b1b,#27272a"];
@@ -712,6 +798,7 @@ function frontHtml(avail,games){
    wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg>',
    chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
   h+='<div class="perks"><div class="perk">'+ic.shield+'<span><b>Bảo hành</b>Đổi acc lỗi</span></div><div class="perk">'+ic.bolt+'<span><b>Giao ngay</b>Xem acc sau khi mua</span></div><div class="perk">'+ic.wallet+'<span><b>Thanh toán ví</b>Trừ tiền tự động</span></div><div class="perk">'+ic.chat+'<span><b>Hỗ trợ</b>Liên hệ admin</span></div></div>';
+  h+='<h2 class="sec">Cày thuê</h2>'+farmCard('<button class="btn red" data-tab="farm">Xem chi tiết</button>');
   if(games.length)h+='<h2 class="sec">Danh mục game</h2><div class="tiles">'+games.map(function(g){return '<button class="tile" data-game="'+esc(g)+'"><i style="background:'+gc(g)+'">'+esc(g.charAt(0))+'</i>'+esc(g)+'</button>'}).join("")+'</div>';
   if(blindStock.length)h+='<h2 class="sec">Túi mù</h2><div class="mini">'+BAGS.map(function(bb){var t=bb[0];return '<button class="mbag t'+(t/1000)+'" data-tab="blind">'+chest(t)+'<b>'+vnd(t)+'</b><small>'+bb[2]+' · còn '+stockOf(t)+'</small></button>'}).join("")+'</div>';
   return h;
@@ -835,6 +922,14 @@ function showAnnPop(){
   v.querySelector(".apx").onclick=close;v.querySelector(".apok").onclick=close;
   var al=v.querySelector(".apall");if(al)al.onclick=function(){close();tab="ann";renderTabs();render()};
   v.onclick=function(e){if(e.target===v)close()};
+}
+var FARM_PHONE="0362168287";
+function farmCard(btn){
+  return '<div class="farm"><div class="fi"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52L40 24l6 6L18 58z" fill="#c8ccd6"/><path d="M36 20l8-12 12 12-12 8z" fill="#ff2d3d"/><path d="M44 8l12 12" stroke="#fff" stroke-width="2"/></svg></div><div class="ft"><span class="fb">DỊCH VỤ</span><h3>Dịch cày thuê Blox Kid</h3><p>Liên hệ: <b>'+FARM_PHONE+'</b></p></div>'+btn+'</div>';
+}
+function renderFarm(){
+  var z='<a class="btn red" href="https://zalo.me/'+FARM_PHONE+'" target="_blank" rel="noopener">Nhắn Zalo ngay</a>';
+  $("view").innerHTML='<div class="box"><h2>Cày thuê</h2><p class="meta">Dịch vụ cày thuê Blox Kid.</p></div>'+farmCard(z)+'<div class="box"><p>Liên hệ qua Zalo: <b>'+FARM_PHONE+'</b></p></div>';
 }
 function renderNotice(){
   var a=anns[0];
@@ -1032,5 +1127,6 @@ document.addEventListener("click",async function(e){
 });
 boot();
 </script>
+
 </body>
 </html>
