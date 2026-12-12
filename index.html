@@ -546,6 +546,37 @@ body::before{z-index:5!important}
 .tile{border:1px solid rgba(255,45,61,.35)!important;background:linear-gradient(180deg,#1b1b24,#0b0b0f)}
 .tick{box-shadow:0 0 20px rgba(255,45,61,.8)}
 </style>
+<style>
+/* ===== Bảng thông báo ===== */
+.notice{background:linear-gradient(90deg,rgba(255,45,61,.22),rgba(255,45,61,.05))!important;border-bottom:1px solid rgba(255,45,61,.5)!important;color:#fff!important}
+.nlink{all:unset;cursor:pointer;color:#fff;display:block;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nlink b{color:#ff5a66}
+.nlink .more{color:#ff5a66;font-size:12px;margin-left:6px}
+.newb{background:#ff2d3d;color:#fff;font:800 10px/1 var(--hd);letter-spacing:1px;padding:3px 6px;margin-left:6px;animation:blk 1s infinite}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff2d3d;box-shadow:0 0 10px #ff2d3d;margin-left:4px;animation:blk 1s infinite}
+.annlist{display:grid;gap:12px;margin-top:12px}
+.ann{position:relative;padding:14px 16px 12px;background:linear-gradient(180deg,#1b1b24,#0b0b0f);border:1px solid rgba(255,45,61,.4);border-left:4px solid #ff2d3d;box-shadow:0 0 16px rgba(255,45,61,.15);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);animation:rise .4s ease both}
+.ann.pin{border-color:#ffd34d;border-left-color:#ffd34d;box-shadow:0 0 22px rgba(255,211,77,.25)}
+.ann .ah{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ann h3{font-family:var(--hd);font-size:22px;letter-spacing:1px;color:#fff;text-shadow:0 0 12px rgba(255,45,61,.5)}
+.ann p{margin:8px 0;color:#d6d6de;line-height:1.5}
+.ann .pn{background:#ffd34d;color:#000;font:800 11px/1 var(--hd);letter-spacing:1.5px;padding:4px 7px}
+.ann .pn.nw{background:#ff2d3d;color:#fff}
+.ann .btn{margin-top:8px}
+</style>
+<style>
+.annpop{width:min(420px,100%)!important;max-height:84vh;overflow:auto;gap:12px!important;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+.annpop .aph{display:flex;justify-content:space-between;align-items:center}
+.annpop .apb{font:800 26px/1 var(--hd);letter-spacing:3px;color:#fff;text-shadow:0 0 14px #ff2d3d,0 0 30px rgba(255,45,61,.6)}
+.annpop .apx{all:unset;cursor:pointer;width:34px;height:34px;text-align:center;line-height:32px;font-size:26px;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.annpop .api{padding:12px 14px;background:rgba(255,45,61,.08);border:1px solid rgba(255,45,61,.4);border-left:4px solid #ff2d3d}
+.annpop .api.pin{border-color:#ffd34d;background:rgba(255,211,77,.07)}
+.annpop .api h3{font:700 20px/1.25 var(--hd);letter-spacing:.5px;color:#fff}
+.annpop .api p{margin:6px 0;color:#d6d6de;line-height:1.5;font-size:14px}
+.annpop .api small{color:#8e8e99}
+.annpop .apf{display:flex;gap:10px;justify-content:flex-end}
+</style>
 </head>
 <body><div class="tick"><span>⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K · TOP NẠP NHẬN ƯU ĐÃI · LIÊN HỆ ADMIN ĐỂ NẠP VÍ ⚡ ACC GIÁ TỐT · GIAO NGAY SAU KHI MUA · TÚI MÙ TỪ 9K ⚡</span></div>
 <div class="strip"><div class="wrap"><span id="contactTop"></span><span>Giao acc ngay sau khi mua</span></div></div>
@@ -624,10 +655,11 @@ async function refresh(){
   products=p.data||[];
   var lb=await sb.rpc("get_leaderboard");board=lb.error?[]:(lb.data||[]);
   var bs=await sb.rpc("get_blind_stock");blindStock=bs.error?[]:(bs.data||[]);
+  var an=await sb.from("announcements").select("*").order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(50);anns=an.error?[]:(an.data||[]);renderNotice();
   var bp=await sb.rpc("get_blind_previews");blindPrev=bp.error?[]:(bp.data||[]);
   if(tab==="admin"&&!(profile&&profile.is_admin))tab="shop";
   if(tab==="mine"&&!user)tab="shop";
-  renderMe();renderTabs();render();
+  renderMe();renderTabs();render();showAnnPop();
 }
 function renderMe(){
   var h="";
@@ -639,15 +671,16 @@ function renderMe(){
   if($("up"))$("up").onclick=function(){openAuth(true)};
 }
 function renderTabs(){
-  var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"]];
+  var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"],["ann","Thông báo"+(annNew()?' <i class="dot"></i>':'')]];
   if(user)t.push(["mine","Acc đã mua"]);
   if(profile&&profile.is_admin)t.push(["admin","Quản lý"]);
   $("tabs").innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>'}).join("");
 }
 function render(){
   if(!sb){$("view").innerHTML="";return}
-  if(tab==="shop")renderShop();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else renderAdmin();
+  if(tab==="shop")renderShop();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else if(tab==="ann")renderAnn();else renderAdmin();
 }
+var anns=[];
 var GC=["#e11d2e,#4a0a10","#3f3f48,#0e0e12","#b91c1c,#1a0507","#7f1d1d,#0c0c10","#f43f5e,#4c0519","#52525b,#18181b","#dc2626,#450a0a","#991b1b,#27272a"];
 function gc(g){var s=0;g=String(g||"?");for(var i=0;i<g.length;i++)s+=g.charCodeAt(i);return "linear-gradient(135deg,"+GC[s%GC.length]+")"}
 function pic(p){
@@ -786,6 +819,42 @@ async function renderMine(){
   }).join("")+'</div>';
   $("view").innerHTML=h;
 }
+function annNew(){try{var s=parseInt(localStorage.getItem("annSeen")||"0",10);return anns.some(function(a){return a.id>s})}catch(e){return false}}
+function markAnn(){try{var m=0;anns.forEach(function(a){if(a.id>m)m=a.id});localStorage.setItem("annSeen",String(m))}catch(e){}}
+function ago(t){var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return"Vừa xong";if(s<3600)return Math.floor(s/60)+" phút trước";if(s<86400)return Math.floor(s/3600)+" giờ trước";return Math.floor(s/86400)+" ngày trước"}
+var annShown=false;
+function showAnnPop(){
+  if(annShown||!anns.length)return;annShown=true;
+  var list=anns.slice(0,3);
+  var v=document.createElement("div");v.className="veil on";v.id="annVeil";
+  v.innerHTML='<div class="modal annpop" role="dialog" aria-label="Thông báo"><div class="aph"><span class="apb">THÔNG BÁO</span><button type="button" class="apx" aria-label="Đóng">×</button></div>'+
+   list.map(function(a){return '<div class="api'+(a.pinned?' pin':'')+'"><h3>'+(a.pinned?'📌 ':'')+esc(a.title)+'</h3>'+(a.body?'<p>'+esc(a.body).replace(/\n/g,"<br>")+'</p>':'')+'<small>'+ago(a.created_at)+'</small></div>'}).join("")+
+   '<div class="apf">'+(anns.length>3?'<button type="button" class="btn apall">Xem tất cả</button>':'')+'<button type="button" class="btn red apok">Đã hiểu</button></div></div>';
+  document.body.appendChild(v);
+  function close(){markAnn();renderTabs();renderNotice();v.remove()}
+  v.querySelector(".apx").onclick=close;v.querySelector(".apok").onclick=close;
+  var al=v.querySelector(".apall");if(al)al.onclick=function(){close();tab="ann";renderTabs();render()};
+  v.onclick=function(e){if(e.target===v)close()};
+}
+function renderNotice(){
+  var a=anns[0];
+  if(a){$("noticeText").innerHTML='<button type="button" data-tab="ann" class="nlink"><b>Thông báo:</b> '+esc(a.title)+(annNew()?' <span class="newb">MỚI</span>':'')+' <span class="more">Xem tất cả ›</span></button>'}
+  else $("noticeText").innerHTML="<b>Thông báo:</b> "+esc(window.NOTICE||"");
+}
+function renderAnn(){
+  var h='<div class="box"><h2>Bảng thông báo</h2><p class="meta">Tin mới nhất từ admin: cập nhật acc, túi mù, khuyến mãi.</p></div>';
+  if(!anns.length)h+='<p class="empty">Chưa có thông báo nào.</p>';
+  h+='<div class="annlist">'+anns.map(function(a,i){
+    return '<article class="ann'+(a.pinned?' pin':'')+'"><div class="ah">'+(a.pinned?'<span class="pn">GHIM</span>':'')+(i===0&&!a.pinned?'<span class="pn nw">MỚI</span>':'')+'<h3>'+esc(a.title)+'</h3></div>'+(a.body?'<p>'+esc(a.body).replace(/\n/g,"<br>")+'</p>':'')+'<div class="meta">'+ago(a.created_at)+'</div>'+((profile&&profile.is_admin)?'<button class="btn" data-delann="'+a.id+'">Xóa</button>':'')+'</article>';
+  }).join("")+'</div>';
+  $("view").innerHTML=h;
+}
+async function addAnn(e){
+  e.preventDefault();
+  var r=await sb.from("announcements").insert({title:$("at").value.trim(),body:$("ab").value.trim(),pinned:$("ap").checked});
+  if(r.error){note("Lỗi: "+r.error.message+" (đã chạy update-announce.sql chưa?)");return}
+  note("Đã đăng thông báo","ok");await refresh();
+}
 async function renderAdmin(){
   $("view").innerHTML='<p class="empty">Đang tải...</p>';
   var u=await sb.from("profiles").select("id,email,balance,is_admin,created_at").order("created_at",{ascending:false});
@@ -805,6 +874,7 @@ async function renderAdmin(){
    '<input class="field" id="pp" type="number" inputmode="numeric" min="0" placeholder="Giá (đ), vd 9000" required>'+
    '<textarea class="field" id="ps" rows="3" placeholder="Tài khoản | mật khẩu (chỉ người mua mới thấy)" required></textarea>'+
    '<button class="btn red" type="submit">Đăng bán</button></form>';
+  h+='<form class="box form" id="annForm"><h2>Đăng thông báo</h2><input class="field" id="at" placeholder="Tiêu đề (vd Có acc mới, giảm giá túi mù)" required maxlength="120"><textarea class="field" id="ab" rows="3" placeholder="Nội dung (không bắt buộc)"></textarea><label class="meta"><input type="checkbox" id="ap"> Ghim lên đầu</label><button class="btn red" type="submit">Đăng thông báo</button></form>';
   h+='<form class="box form" id="blindForm"><h2>Thêm acc vào túi mù</h2>'+
    '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="39000">Túi 39.000đ</option><option value="59000">Túi 59.000đ</option><option value="99000">Túi 99.000đ</option><option value="199000">Túi 199.000đ</option></select>'+
    '<input class="field" id="bg" placeholder="Game">'+
@@ -821,7 +891,7 @@ async function renderAdmin(){
   }).join("")+'</div>';
   $("view").innerHTML=h;
   $("addForm").onsubmit=addProduct;
-  $("blindForm").onsubmit=addBlind;
+  $("blindForm").onsubmit=addBlind;$("annForm").onsubmit=addAnn;
 }
 async function uploadImg(f){
   var blob=await shrink(f),name=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
@@ -901,7 +971,7 @@ document.addEventListener("click",async function(e){
   var t=e.target.closest("button");if(!t)return;
   var d=t.dataset;
   if(d.slide!==undefined){var trk=$("track");if(trk){trk.scrollTo({left:Number(d.slide)*trk.clientWidth,behavior:"smooth"})}}
-  else if(d.tab){tab=d.tab;bagTier=null;note("");renderTabs();render()}
+  else if(d.tab){tab=d.tab;bagTier=null;note("");if(tab==="ann")markAnn();renderTabs();render()}
   else if(d.game){game=d.game;renderShop()}
   else if(d.range){range=d.range;renderShop()}
   else if(d.login){openAuth(false)}
@@ -940,6 +1010,12 @@ document.addEventListener("click",async function(e){
     var rb=await sb.rpc("buy_blind_bag",{p_tier:tier});
     if(rb.error){note(rb.error.message);await refresh();return}
     note("");await refresh();showResult(rb.data,tier);
+  }
+  else if(d.delann){
+    if(!await ask("Xóa thông báo","Xóa thông báo này?","Xóa"))return;
+    var da=await sb.from("announcements").delete().eq("id",d.delann);
+    if(da.error){note(da.error.message);return}
+    await refresh();
   }
   else if(d.delbag){
     if(!await ask("Xóa acc","Xóa acc này khỏi túi?","Xóa"))return;
