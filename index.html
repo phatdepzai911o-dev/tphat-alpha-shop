@@ -227,6 +227,9 @@ body{background:var(--bg);color:var(--text)}
 .rk.r1 .n{background:#f5b301;color:#fff}.rk.r2 .n{background:#9aa3ad;color:#fff}.rk.r3 .n{background:#c2733a;color:#fff}
 .rk:nth-child(n) .n{}
 @media (max-width:760px){.slide{min-height:190px;padding:18px}.slide .art{width:96px;right:8px;opacity:.85}.slide .t1{max-width:11em}}
+.prevlbl{font-size:12px;opacity:.85;margin-top:4px}
+.prev{display:flex;gap:6px;overflow-x:auto;justify-content:center;padding:2px 0 4px}
+.prev img{width:58px;height:58px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.35);flex:none;cursor:zoom-in}
 .resimg{width:100%;max-height:230px;object-fit:cover;border-radius:12px}
 .thumbs{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
 </style>
@@ -369,7 +372,7 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function vnd(n){return Number(n).toLocaleString("vi-VN")+"đ"}
-var sb=null,user=null,profile=null,products=[],board=[],blindStock=[],tab="shop",game="Tất cả",range="all",sort="new",q="",signup=false;
+var sb=null,user=null,profile=null,products=[],board=[],blindStock=[],blindPrev=[],tab="shop",game="Tất cả",range="all",sort="new",q="",signup=false;
 var RANGES=[["all","Tất cả mức giá",0,Infinity],["r1","Dưới 50.000đ",0,50000],["r2","50.000đ - 200.000đ",50000,200000],["r3","200.000đ - 500.000đ",200000,500000],["r4","Trên 500.000đ",500000,Infinity]];
 
 var NAME=window.SHOP_NAME||"ALPHA SHOP";
@@ -401,6 +404,7 @@ async function refresh(){
   products=p.data||[];
   var lb=await sb.rpc("get_leaderboard");board=lb.error?[]:(lb.data||[]);
   var bs=await sb.rpc("get_blind_stock");blindStock=bs.error?[]:(bs.data||[]);
+  var bp=await sb.rpc("get_blind_previews");blindPrev=bp.error?[]:(bp.data||[]);
   if(tab==="admin"&&!(profile&&profile.is_admin))tab="shop";
   if(tab==="mine"&&!user)tab="shop";
   renderMe();renderTabs();render();
@@ -464,6 +468,11 @@ function rankRows(n){
 }
 var BAGS=[[9000,"Túi nhỏ"],[19000,"Túi vừa"],[59000,"Túi lớn"]];
 function stockOf(t){var r=blindStock.find(function(x){return Number(x.tier)===t});return r?Number(r.remaining):0}
+function prevStrip(t){
+  var l=blindPrev.filter(function(x){return Number(x.tier)===t&&x.image_url&&x.image_url.indexOf("https://")===0}).slice(0,6);
+  if(!l.length)return "";
+  return '<div class="prevlbl">Có thể nhận được</div><div class="prev">'+l.map(function(x){return '<img src="'+esc(x.image_url)+'" alt="" loading="lazy" data-zoom="'+esc(x.image_url)+'">'}).join("")+'</div>';
+}
 function renderBlind(){
   var h='<div class="box"><h2>Túi mù</h2><p class="meta" style="margin:0">Mở túi để nhận ngẫu nhiên 1 acc trong kho của túi đó. Chỉ mở được khi số dư đủ. Acc nhận được lưu ở mục Acc đã mua.</p></div><div class="bags">'+
   BAGS.map(function(b){
@@ -472,7 +481,7 @@ function renderBlind(){
     else if(!user)btn='<button class="btn full" data-login="1">Đăng nhập để mở</button>';
     else if(!profile||profile.balance<b[0])btn='<button class="btn full" disabled>Thiếu '+vnd(b[0]-(profile?profile.balance:0))+'</button>';
     else btn='<button class="btn red full" data-bag="'+b[0]+'">MỞ TÚI</button>';
-    return '<div class="bag t'+(b[0]/1000)+'"><svg class="gift" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg><div class="sz">'+b[1]+'</div><div class="pr">'+vnd(b[0])+'</div><div class="left'+(n<1?' out':'')+'">Còn '+n+' túi</div>'+btn+'</div>';
+    return '<div class="bag t'+(b[0]/1000)+'"><svg class="gift" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg><div class="sz">'+b[1]+'</div><div class="pr">'+vnd(b[0])+'</div><div class="left'+(n<1?' out':'')+'">Còn '+n+' túi</div>'+prevStrip(b[0])+btn+'</div>';
   }).join("")+'</div>';
   $("view").innerHTML=h;
 }
@@ -560,7 +569,7 @@ async function renderAdmin(){
    '<input class="field" id="bg" placeholder="Game">'+
    '<input class="field" id="bn" placeholder="Tên acc" required>'+
    '<textarea class="field" id="bd" rows="2" placeholder="Mô tả ngắn"></textarea>'+
-   '<label for="bf" class="meta">Ảnh acc (khách chỉ thấy sau khi mở túi)</label><input class="field" id="bf" type="file" accept="image/*">'+
+   '<label for="bf" class="meta">Ảnh acc (hiện ở túi để khách xem trước, tên và mật khẩu vẫn ẩn)</label><input class="field" id="bf" type="file" accept="image/*">'+
    '<textarea class="field" id="bs" rows="3" placeholder="Tài khoản | mật khẩu" required></textarea>'+
    '<button class="btn red" type="submit">Thêm vào túi</button></form>';
   h+='<div class="box"><h2>Kho túi mù ('+bitems.filter(function(x){return !x.sold}).length+' còn)</h2>'+(bitems.map(function(x){
@@ -640,6 +649,8 @@ $("authForm").onsubmit=async function(e){
 $("searchForm").onsubmit=function(e){e.preventDefault();q=$("q").value.trim();tab="shop";renderTabs();render()};
 $("q").addEventListener("input",function(){q=this.value.trim();if(tab==="shop")renderShop()});
 document.addEventListener("click",async function(e){
+  var zi=e.target.closest("img[data-zoom]");
+  if(zi){$("resBox").innerHTML='<img class="resimg" style="max-height:70vh;object-fit:contain" src="'+esc(zi.dataset.zoom)+'" alt=""><button class="btn red" id="resClose">Đóng</button>';$("resVeil").classList.add("on");$("resClose").onclick=function(){$("resVeil").classList.remove("on")};return}
   var t=e.target.closest("button");if(!t)return;
   var d=t.dataset;
   if(d.slide!==undefined){var trk=$("track");if(trk){trk.scrollTo({left:Number(d.slide)*trk.clientWidth,behavior:"smooth"})}}
