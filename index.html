@@ -263,4 +263,428 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 .opt small{color:var(--muted)}
 .bar select,.field{background:#0e0e12;color:#fff;border:1px solid #33333d;border-radius:6px}
 .field:focus{border-color:var(--red);outline:0;box-shadow:0 0 0 2px rgba(255,45,61,.25)}
-.btn{background:#1b1b22;color:#fff;border:1px solid #33333
+.btn{background:#1b1b22;color:#fff;border:1px solid #33333d;border-radius:6px}
+.btn.red{background:linear-gradient(180deg,#ff3a49,#c4111f);border:0;color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 4px 14px rgba(255,45,61,.35)}
+.btn.red:hover{background:linear-gradient(180deg,#ff5260,#d81626);filter:none;box-shadow:0 6px 20px rgba(255,45,61,.55)}
+.btn[disabled]{background:#23232b;color:#777;box-shadow:none;border:0}
+.row{border-bottom-color:#26262e}
+.meta,.desc{color:var(--muted)}
+.empty{color:#888}
+.secret{background:#0b0b0e;border:1px dashed #4a4a55;color:#f0f0f5;border-radius:6px}
+.modal{background:#15151b;color:#fff;border:1px solid var(--red);box-shadow:0 0 40px rgba(255,45,61,.35)}
+.link{color:var(--red)}
+.tagadm{background:var(--red);border-radius:3px}
+.foot{background:#000;border-top:2px solid var(--red);color:#8a8a95}
+/* thẻ acc */
+.card:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 10px 28px rgba(255,45,61,.3)}
+.pic::after{background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 40%),linear-gradient(0deg,rgba(0,0,0,.45),transparent 45%)}
+.pic{border-bottom:2px solid var(--red)}
+.pic .gn{font-family:var(--hd);font-size:26px;text-transform:uppercase;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.pic .wm{opacity:.12;font-family:var(--hd)}
+.code{background:#000;border-radius:0 0 6px 0;color:#ff8a93;font-weight:500}
+.pic .new{background:var(--red);color:#fff;border-radius:0 0 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.cb h4{color:#fff}
+.price{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ff3b4a;font-family:var(--hd);font-size:26px;text-shadow:0 0 14px rgba(255,45,61,.4)}
+/* banner */
+.track{box-shadow:0 10px 30px rgba(255,45,61,.22);border:1px solid #3a1217}
+.slide{min-height:220px}
+.slide .t1{font-family:var(--hd);font-size:clamp(30px,6.5vw,50px);text-transform:uppercase;letter-spacing:1px;line-height:1.02}
+.s-a{background:linear-gradient(120deg,#0b0b0f 0%,#2b0508 55%,#b3121f 100%)}
+.s-a::before{width:auto;height:auto;border-radius:0;inset:0;right:0;top:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 12px,transparent 12px 24px)}
+.s-a::after{content:"ALPHA";width:auto;height:auto;border-radius:0;background:none;right:12px;bottom:-26px;font:700 120px/1 var(--hd);letter-spacing:4px;color:rgba(255,255,255,.07)}
+.s-b{background:linear-gradient(120deg,#c4111f,#6b0a12 55%,#120305)}
+.s-c{background:linear-gradient(120deg,#1b1b22,#3a0a10 55%,#e11d2e)}
+.slide .cta{background:var(--red);color:#fff;border-radius:6px;text-transform:uppercase;letter-spacing:.6px;box-shadow:0 0 22px rgba(255,45,61,.6)}
+.chipsx span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:4px}
+.dots button{background:#3a3a44;border-radius:0;transform:skewX(-20deg)}
+.dots button.on{background:var(--red);box-shadow:0 0 8px rgba(255,45,61,.8)}
+/* icon, tile */
+.perk svg{background:rgba(255,45,61,.12)!important;color:var(--red)!important;border-radius:6px}
+.tile{font-weight:500}
+.tile:hover{border-color:var(--red);box-shadow:0 0 16px rgba(255,45,61,.3)}
+.tile i{border-radius:6px;box-shadow:none}
+/* túi mù */
+.mini button:nth-child(1),.bag.t9{background:linear-gradient(135deg,#3f3f48,#101014)}
+.mini button:nth-child(2),.bag.t19{background:linear-gradient(135deg,#d71d2d,#3b060b)}
+.mini button:nth-child(3),.bag.t59{background:linear-gradient(135deg,#f5b301,#b3121f 65%,#1a0306)}
+.mini button{border:1px solid rgba(255,255,255,.12);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.mini b{font-family:var(--hd);font-size:28px}
+.bag{border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.bag .pr{font-family:var(--hd);font-size:44px;letter-spacing:1px}
+.bag .sz{text-transform:uppercase;letter-spacing:1.5px}
+.bag .left{border-radius:4px;background:rgba(0,0,0,.35)}
+.bag .btn.red{background:#fff;color:#c4111f;box-shadow:0 0 18px rgba(255,255,255,.3)}
+.bag .btn[disabled]{background:rgba(0,0,0,.4);color:#bbb}
+/* xếp hạng */
+.rk{border-bottom-color:#22222a}
+.rk .n{background:#2a2a33;color:#ddd;border-radius:4px}
+.rk .amt{color:#ff3b4a;font-family:var(--hd);font-size:18px}
+.rk.r1{background:rgba(245,179,1,.12)}.rk.r2{background:rgba(180,190,200,.09)}.rk.r3{background:rgba(194,115,58,.12)}
+.rk.r1 .n{background:#f5b301;color:#000}.rk.r2 .n{background:#b8c0c8;color:#000}.rk.r3 .n{background:#c2733a;color:#fff}
+.resimg{border:1px solid var(--red)}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span id="contactTop"></span><span>Giao acc ngay sau khi mua</span></div></div>
+<header class="head"><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="#ffd34d"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span id="logo">ALPHA SHOP</span></div>
+  <form class="search" id="searchForm">
+    <label for="q" style="position:absolute;left:-9999px">Tìm acc</label>
+    <input id="q" type="search" placeholder="Tìm acc theo tên, game...">
+    <button type="submit">Tìm</button>
+  </form>
+  <div class="acct" id="me"></div>
+</div></header>
+<nav class="nav"><div class="wrap" id="tabs"></div></nav>
+<div class="notice"><div class="wrap" id="noticeText"></div></div>
+
+<div class="wrap">
+  <div id="toast"></div>
+  <main id="view"></main>
+</div>
+
+<footer class="foot"><div class="wrap"><span id="footName"></span><span id="footContact"></span></div></footer>
+
+<div class="veil" id="veil">
+  <form class="modal" id="authForm">
+    <h2 id="authTitle">Đăng nhập</h2>
+    <label for="em" style="position:absolute;left:-9999px">Email</label>
+    <input id="em" class="field" type="email" placeholder="Email" autocomplete="email" required>
+    <label for="pw" style="position:absolute;left:-9999px">Mật khẩu</label>
+    <input id="pw" class="field" type="password" placeholder="Mật khẩu (từ 6 ký tự)" minlength="6" required>
+    <div id="authMsg" class="meta"></div>
+    <button class="btn red" type="submit" id="authGo">Đăng nhập</button>
+    <button class="link" type="button" id="authSwap">Chưa có tài khoản? Đăng ký</button>
+    <button class="link" type="button" id="authClose" style="color:#6b7280">Đóng</button>
+  </form>
+</div>
+
+<div class="veil" id="resVeil">
+  <div class="modal" id="resBox"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function vnd(n){return Number(n).toLocaleString("vi-VN")+"đ"}
+var sb=null,user=null,profile=null,products=[],board=[],blindStock=[],tab="shop",game="Tất cả",range="all",sort="new",q="",signup=false;
+var RANGES=[["all","Tất cả mức giá",0,Infinity],["r1","Dưới 50.000đ",0,50000],["r2","50.000đ - 200.000đ",50000,200000],["r3","200.000đ - 500.000đ",200000,500000],["r4","Trên 500.000đ",500000,Infinity]];
+
+var NAME=window.SHOP_NAME||"ALPHA SHOP";
+document.title=NAME+" - Mua acc game";
+$("logo").textContent=NAME;
+$("footName").textContent="© "+new Date().getFullYear()+" "+NAME;
+$("noticeText").innerHTML="<b>Thông báo:</b> "+esc(window.NOTICE||"");
+(function(){
+  var label=window.CONTACT_LABEL||"",url=window.CONTACT_URL||"";
+  var h=url&&url.indexOf("https://")===0?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>':esc(label);
+  $("contactTop").innerHTML="Liên hệ: "+h;$("footContact").innerHTML="Liên hệ: "+h;
+})();
+
+if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY&&window.supabase){sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY)}
+function note(text,kind){$("toast").innerHTML=text?'<div class="toast '+(kind||"err")+'">'+esc(text)+'</div>':""}
+
+async function boot(){
+  if(!sb){note("Chưa cấu hình Supabase. Mở config.js và điền URL + anon key.");renderMe();renderTabs();return}
+  var s=await sb.auth.getSession();
+  user=s.data.session?s.data.session.user:null;
+  sb.auth.onAuthStateChange(function(_e,sess){var nu=sess?sess.user:null;if((nu&&nu.id)!==(user&&user.id)){user=nu;refresh()}});
+  await refresh();
+}
+async function refresh(){
+  profile=null;
+  if(user){var r=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();profile=r.data;if(r.error)note("Không tải được hồ sơ: "+r.error.message)}
+  var p=await sb.from("products").select("*").order("created_at",{ascending:false});
+  if(p.error){note("Không tải được sản phẩm: "+p.error.message)}
+  products=p.data||[];
+  var lb=await sb.rpc("get_leaderboard");board=lb.error?[]:(lb.data||[]);
+  var bs=await sb.rpc("get_blind_stock");blindStock=bs.error?[]:(bs.data||[]);
+  if(tab==="admin"&&!(profile&&profile.is_admin))tab="shop";
+  if(tab==="mine"&&!user)tab="shop";
+  renderMe();renderTabs();render();
+}
+function renderMe(){
+  var h="";
+  if(user){h='<span class="bal">Số dư: '+(profile?vnd(profile.balance):"...")+'</span><button class="hbtn" id="out">Đăng xuất</button>'}
+  else if(sb){h='<button class="hbtn" id="in">Đăng nhập</button><button class="hbtn solid" id="up">Đăng ký</button>'}
+  $("me").innerHTML=h;
+  if($("out"))$("out").onclick=async function(){await sb.auth.signOut();user=null;tab="shop";note("");refresh()};
+  if($("in"))$("in").onclick=function(){openAuth(false)};
+  if($("up"))$("up").onclick=function(){openAuth(true)};
+}
+function renderTabs(){
+  var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"]];
+  if(user)t.push(["mine","Acc đã mua"]);
+  if(profile&&profile.is_admin)t.push(["admin","Quản lý"]);
+  $("tabs").innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>'}).join("");
+}
+function render(){
+  if(!sb){$("view").innerHTML="";return}
+  if(tab==="shop")renderShop();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else renderAdmin();
+}
+var GC=["#e11d2e,#4a0a10","#3f3f48,#0e0e12","#b91c1c,#1a0507","#7f1d1d,#0c0c10","#f43f5e,#4c0519","#52525b,#18181b","#dc2626,#450a0a","#991b1b,#27272a"];
+function gc(g){var s=0;g=String(g||"?");for(var i=0;i<g.length;i++)s+=g.charCodeAt(i);return "linear-gradient(135deg,"+GC[s%GC.length]+")"}
+function pic(p){
+  var img=p.image_url&&p.image_url.indexOf("https://")===0?'<img src="'+esc(p.image_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':"";
+  var isNew=(Date.now()-new Date(p.created_at).getTime())<3*864e5;
+  return '<div class="pic" style="background:'+gc(p.game)+'"><span class="code">Mã số #'+p.id+'</span>'+(isNew?'<span class="new">MỚI</span>':'')+'<span class="gn">'+esc(p.game)+'</span><span class="wm">'+esc(String(p.game||"?").charAt(0))+'</span>'+img+'</div>';
+}
+var carT=null;
+function initCar(){
+  if(carT){clearInterval(carT);carT=null}
+  var tr=$("track"),dots=$("dots");if(!tr||!dots)return;
+  var n=tr.children.length;
+  dots.innerHTML=Array.prototype.map.call(tr.children,function(_,i){return '<button data-slide="'+i+'" aria-label="Slide '+(i+1)+'"></button>'}).join("");
+  function cur(){return Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth))}
+  function mark(){var c=cur();Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===c)})}
+  tr.addEventListener("scroll",mark);mark();
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  carT=setInterval(function(){if(!$("track")){clearInterval(carT);return}tr.scrollTo({left:((cur()+1)%n)*tr.clientWidth,behavior:"smooth"})},4500);
+}
+function frontHtml(avail,games){
+  var sold=products.filter(function(p){return p.sold}).length;
+  var h='<div class="car"><div class="track" id="track">'+
+   '<div class="slide s-a"><div class="t1">'+esc(window.BANNER_TITLE||"Acc game giá tốt, giao ngay")+'</div><div class="t2">'+esc(window.BANNER_SUB||"Nạp ví, chọn acc, nhận thông tin liền tay")+'</div><div class="chipsx"><span>'+avail.length+' acc đang bán</span><span>Đã bán '+sold+' acc</span></div></div>'+
+   '<div class="slide s-b"><div class="t1">Túi mù từ 9K</div><div class="t2">Mở túi, nhận ngẫu nhiên 1 acc bất ngờ</div><button class="cta" data-tab="blind">Mở túi ngay</button><svg class="art" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg></div>'+
+   '<div class="slide s-c"><div class="t1">Top nạp</div><div class="t2">Nạp càng nhiều, thứ hạng càng cao</div><button class="cta" data-tab="top">Xem bảng xếp hạng</button><svg class="art" viewBox="0 0 120 120"><path d="M34 14h52v28c0 18-12 30-26 30S34 60 34 42z" fill="#ffd34d"/><path d="M34 24H16c0 18 8 28 20 30M86 24h18c0 18-8 28-20 30" fill="none" stroke="#ffd34d" stroke-width="8"/><rect x="52" y="72" width="16" height="16" fill="#f5b301"/><rect x="36" y="88" width="48" height="14" rx="5" fill="#ffd34d"/></svg></div>'+
+   '</div><div class="dots" id="dots"></div></div>';
+  var ic={shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+   bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+   wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg>',
+   chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
+  h+='<div class="perks"><div class="perk">'+ic.shield+'<span><b>Bảo hành</b>Đổi acc lỗi</span></div><div class="perk">'+ic.bolt+'<span><b>Giao ngay</b>Xem acc sau khi mua</span></div><div class="perk">'+ic.wallet+'<span><b>Thanh toán ví</b>Trừ tiền tự động</span></div><div class="perk">'+ic.chat+'<span><b>Hỗ trợ</b>Liên hệ admin</span></div></div>';
+  if(games.length)h+='<h2 class="sec">Danh mục game</h2><div class="tiles">'+games.map(function(g){return '<button class="tile" data-game="'+esc(g)+'"><i style="background:'+gc(g)+'">'+esc(g.charAt(0))+'</i>'+esc(g)+'</button>'}).join("")+'</div>';
+  if(blindStock.length)h+='<h2 class="sec">Túi mù</h2><div class="mini">'+[9000,19000,59000].map(function(t){return '<button data-tab="blind"><b>'+vnd(t)+'</b><small>Còn '+stockOf(t)+' túi</small></button>'}).join("")+'</div>';
+  return h;
+}
+function rankRows(n){
+  return board.slice(0,n).map(function(r,i){return '<div class="rk r'+(i+1)+'"><span class="n">'+(i+1)+'</span><span class="who">'+esc(r.display)+'</span><span class="amt">'+vnd(r.total)+'</span></div>'}).join("");
+}
+var BAGS=[[9000,"Túi nhỏ"],[19000,"Túi vừa"],[59000,"Túi lớn"]];
+function stockOf(t){var r=blindStock.find(function(x){return Number(x.tier)===t});return r?Number(r.remaining):0}
+function renderBlind(){
+  var h='<div class="box"><h2>Túi mù</h2><p class="meta" style="margin:0">Mở túi để nhận ngẫu nhiên 1 acc trong kho của túi đó. Chỉ mở được khi số dư đủ. Acc nhận được lưu ở mục Acc đã mua.</p></div><div class="bags">'+
+  BAGS.map(function(b){
+    var n=stockOf(b[0]),btn;
+    if(n<1)btn='<button class="btn full" disabled>Hết túi</button>';
+    else if(!user)btn='<button class="btn full" data-login="1">Đăng nhập để mở</button>';
+    else if(!profile||profile.balance<b[0])btn='<button class="btn full" disabled>Thiếu '+vnd(b[0]-(profile?profile.balance:0))+'</button>';
+    else btn='<button class="btn red full" data-bag="'+b[0]+'">MỞ TÚI</button>';
+    return '<div class="bag t'+(b[0]/1000)+'"><svg class="gift" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg><div class="sz">'+b[1]+'</div><div class="pr">'+vnd(b[0])+'</div><div class="left'+(n<1?' out':'')+'">Còn '+n+' túi</div>'+btn+'</div>';
+  }).join("")+'</div>';
+  $("view").innerHTML=h;
+}
+function showResult(r,tier){
+  var ri=r.image_url&&r.image_url.indexOf("https://")===0?'<img class="resimg" src="'+esc(r.image_url)+'" alt="">':"";
+  $("resBox").innerHTML='<h2>Bạn nhận được</h2>'+ri+'<div><b>'+esc(r.name)+'</b><div class="meta">'+esc(r.game)+' · Túi '+vnd(tier)+'</div></div>'+
+    (r.description?'<div class="desc" style="-webkit-line-clamp:unset">'+esc(r.description)+'</div>':'')+
+    '<div class="secret">'+esc(r.login_info)+'</div><div class="meta">Đã lưu ở mục Acc đã mua.</div><button class="btn red" id="resClose">Đóng</button>';
+  $("resVeil").classList.add("on");
+  $("resClose").onclick=function(){$("resVeil").classList.remove("on")};
+}
+function renderTop(){
+  $("view").innerHTML='<div class="box" style="padding:0"><h2 style="padding:12px 12px 0">Top nạp</h2><p class="meta" style="padding:0 12px 8px;margin:4px 0 0">Xếp theo tổng tiền đã nạp vào ví. Nạp càng nhiều, thứ hạng càng cao.</p>'+(board.length?rankRows(10):'<p class="empty">Chưa có ai trong bảng xếp hạng.</p>')+'</div>';
+}
+function renderShop(){
+  var avail=products.filter(function(p){return !p.sold});
+  var games=avail.map(function(p){return p.game}).filter(function(v,i,a){return a.indexOf(v)===i});
+  if(game!=="Tất cả"&&games.indexOf(game)<0)game="Tất cả";
+  var rg=RANGES.find(function(r){return r[0]===range});
+  var list=avail.filter(function(p){
+    return (game==="Tất cả"||p.game===game)&&p.price>=rg[2]&&p.price<rg[3]&&(p.name+" "+p.description+" "+p.game+" "+p.id).toLowerCase().indexOf(q.toLowerCase())>-1;
+  });
+  if(sort==="asc")list.sort(function(a,b){return a.price-b.price});
+  if(sort==="desc")list.sort(function(a,b){return b.price-a.price});
+  var side='<aside class="side"><div class="panel hide-m"><h3>Danh mục game</h3>'+
+    '<button class="opt" data-game="Tất cả" aria-pressed="'+(game==="Tất cả")+'"><span>Tất cả</span><small>'+avail.length+'</small></button>'+
+    games.map(function(g){var n=avail.filter(function(p){return p.game===g}).length;return '<button class="opt" data-game="'+esc(g)+'" aria-pressed="'+(g===game)+'"><span>'+esc(g)+'</span><small>'+n+'</small></button>'}).join("")+
+    '</div>'+(board.length?'<div class="panel hide-m"><h3>Top nạp</h3>'+rankRows(5)+'</div>':'')+'<div class="panel"><h3>Khoảng giá</h3>'+
+    RANGES.map(function(r){return '<button class="opt" data-range="'+r[0]+'" aria-pressed="'+(r[0]===range)+'"><span>'+r[1]+'</span></button>'}).join("")+'</div></aside>';
+  var isFront=game==="Tất cả"&&!q&&range==="all"&&sort==="new";
+  var main='<section><h2 class="sec">'+(isFront?"Acc mới đăng":"Kết quả")+'</h2><div class="panel bar"><span>Tìm thấy <b>'+list.length+'</b> acc</span><label>Sắp xếp: <select id="sort"><option value="new"'+(sort==="new"?" selected":"")+'>Mới nhất</option><option value="asc"'+(sort==="asc"?" selected":"")+'>Giá thấp đến cao</option><option value="desc"'+(sort==="desc"?" selected":"")+'>Giá cao đến thấp</option></select></label></div>';
+  if(!list.length)main+='<div class="panel empty">Chưa có acc phù hợp.</div>';
+  else main+='<div class="grid">'+list.map(function(p){
+    var b;
+    if(!user)b='<button class="btn full" data-login="1">Đăng nhập để mua</button>';
+    else if(!profile||profile.balance<p.price)b='<button class="btn full" disabled>Thiếu '+vnd(p.price-(profile?profile.balance:0))+'</button>';
+    else b='<button class="btn red full" data-buy="'+p.id+'">MUA NGAY</button>';
+    return '<article class="card">'+pic(p)+'<div class="cb"><h4>'+esc(p.name)+'</h4><div class="desc">'+esc(p.description)+'</div><div class="price">'+vnd(p.price)+'</div><div class="buy">'+b+'</div></div></article>';
+  }).join("")+'</div>';
+  main+='</section>';
+  $("view").innerHTML=(isFront?frontHtml(avail,games):"")+'<div class="layout">'+side+main+'</div>';
+  $("sort").onchange=function(){sort=this.value;renderShop()};
+  if(isFront)initCar();
+}
+async function renderMine(){
+  $("view").innerHTML='<p class="empty">Đang tải...</p>';
+  var o=await sb.from("orders").select("id,price,created_at,product_id,products(name,game)").eq("user_id",user.id).order("created_at",{ascending:false});
+  var orders=o.data||[],ids=orders.map(function(x){return x.product_id}),sec={};
+  if(ids.length){var s=await sb.from("product_secrets").select("product_id,login_info").in("product_id",ids);(s.data||[]).forEach(function(r){sec[r.product_id]=r.login_info})}
+  var bo=await sb.from("blind_orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
+  var bags=bo.data||[];
+  if(!orders.length&&!bags.length){$("view").innerHTML='<div class="box empty">Bạn chưa mua acc nào.</div>';return}
+  var h="";
+  if(orders.length)h+='<div class="box"><h2>Acc đã mua</h2>'+orders.map(function(x){
+    var pr=x.products||{};
+    return '<div class="row"><div><b>'+esc(pr.name||"Acc")+'</b><div class="meta">'+esc(pr.game||"")+' · '+vnd(x.price)+' · '+new Date(x.created_at).toLocaleString("vi-VN")+'</div></div><div class="secret">'+esc(sec[x.product_id]||"(không có thông tin)")+'</div></div>';
+  }).join("")+'</div>';
+  if(bags.length)h+='<div class="box"><h2>Túi mù đã mở</h2>'+bags.map(function(x){
+    var bi=x.image_url&&x.image_url.indexOf("https://")===0?'<img class="thumbs" src="'+esc(x.image_url)+'" alt="">':"";
+    return '<div class="row"><div style="display:flex;gap:10px;align-items:center">'+bi+'<div><b>'+esc(x.name||"Acc")+'</b><div class="meta">'+esc(x.game||"")+' · Túi '+vnd(x.tier)+' · '+new Date(x.created_at).toLocaleString("vi-VN")+'</div></div></div><div class="secret">'+esc(x.login_info)+'</div></div>';
+  }).join("")+'</div>';
+  $("view").innerHTML=h;
+}
+async function renderAdmin(){
+  $("view").innerHTML='<p class="empty">Đang tải...</p>';
+  var u=await sb.from("profiles").select("id,email,balance,is_admin,created_at").order("created_at",{ascending:false});
+  var users=u.data||[];
+  var bi=await sb.from("blind_items").select("id,tier,game,name,sold").order("created_at",{ascending:false});
+  var bitems=bi.data||[];
+  var h='<div class="box"><h2>Tài khoản thành viên ('+users.length+')</h2>'+(users.map(function(x){
+    return '<div class="row"><div><b>'+esc(x.email)+'</b> '+(x.is_admin?'<span class="tagadm">admin</span>':'')+'<div class="price" style="font-size:15px">'+vnd(x.balance)+'</div></div>'+
+    '<div class="inline"><label for="a'+esc(x.id)+'" style="position:absolute;left:-9999px">Số tiền</label><input class="field" id="a'+esc(x.id)+'" type="number" inputmode="numeric" placeholder="vd 9000"><button class="btn red" data-topup="'+esc(x.id)+'">Cộng tiền</button></div></div>';
+  }).join("")||'<p class="empty">Chưa có ai đăng ký.</p>')+'</div>';
+  h+='<form class="box form" id="addForm"><h2>Đăng bán acc mới</h2>'+
+   '<input class="field" id="pg" placeholder="Game (vd Liên Quân)" required>'+
+   '<input class="field" id="pn" placeholder="Tiêu đề (vd Acc rank Cao Thủ 60 tướng)" required>'+
+   '<textarea class="field" id="pd" rows="2" placeholder="Mô tả ngắn (rank, số tướng, skin...)"></textarea>'+
+   '<label for="pf" class="meta">Ảnh acc (chọn từ máy, không bắt buộc)</label><input class="field" id="pf" type="file" accept="image/*">'+
+   '<input class="field" id="pi" type="url" placeholder="Hoặc dán link ảnh https://...">'+
+   '<input class="field" id="pp" type="number" inputmode="numeric" min="0" placeholder="Giá (đ), vd 9000" required>'+
+   '<textarea class="field" id="ps" rows="3" placeholder="Tài khoản | mật khẩu (chỉ người mua mới thấy)" required></textarea>'+
+   '<button class="btn red" type="submit">Đăng bán</button></form>';
+  h+='<form class="box form" id="blindForm"><h2>Thêm acc vào túi mù</h2>'+
+   '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="19000">Túi 19.000đ</option><option value="59000">Túi 59.000đ</option></select>'+
+   '<input class="field" id="bg" placeholder="Game">'+
+   '<input class="field" id="bn" placeholder="Tên acc" required>'+
+   '<textarea class="field" id="bd" rows="2" placeholder="Mô tả ngắn"></textarea>'+
+   '<label for="bf" class="meta">Ảnh acc (khách chỉ thấy sau khi mở túi)</label><input class="field" id="bf" type="file" accept="image/*">'+
+   '<textarea class="field" id="bs" rows="3" placeholder="Tài khoản | mật khẩu" required></textarea>'+
+   '<button class="btn red" type="submit">Thêm vào túi</button></form>';
+  h+='<div class="box"><h2>Kho túi mù ('+bitems.filter(function(x){return !x.sold}).length+' còn)</h2>'+(bitems.map(function(x){
+    return '<div class="row"><div><b>'+esc(x.name)+'</b><div class="meta">'+esc(x.game)+' · Túi '+vnd(x.tier)+' · '+(x.sold?'đã mở':'còn')+'</div></div>'+(x.sold?'':'<button class="btn" data-delbag="'+x.id+'">Xóa</button>')+'</div>';
+  }).join("")||'<p class="empty">Kho túi mù đang trống.</p>')+'</div>';
+  h+='<div class="box"><h2>Tất cả acc ('+products.length+')</h2>'+products.map(function(p){
+    return '<div class="row"><div><b>#'+p.id+' '+esc(p.name)+'</b><div class="meta">'+esc(p.game)+' · '+vnd(p.price)+' · '+(p.sold?'đã bán':'đang bán')+'</div></div>'+(p.sold?'':'<button class="btn" data-del="'+p.id+'">Xóa</button>')+'</div>';
+  }).join("")+'</div>';
+  $("view").innerHTML=h;
+  $("addForm").onsubmit=addProduct;
+  $("blindForm").onsubmit=addBlind;
+}
+async function uploadImg(f){
+  var blob=await shrink(f),name=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
+  var up=await sb.storage.from("acc-images").upload(name,blob,{contentType:"image/jpeg"});
+  if(up.error)throw new Error("Lỗi tải ảnh: "+up.error.message+". Bạn đã chạy storage-images.sql chưa?");
+  return sb.storage.from("acc-images").getPublicUrl(name).data.publicUrl;
+}
+async function addBlind(e){
+  e.preventDefault();
+  var bimg="",bf=$("bf").files[0];
+  if(bf){
+    note("Đang tải ảnh lên...","good");
+    try{bimg=await uploadImg(bf)}catch(err){note(err.message);return}
+  }
+  var r=await sb.from("blind_items").insert({image_url:bimg,tier:parseInt($("bt").value,10),game:$("bg").value.trim(),name:$("bn").value.trim(),description:$("bd").value.trim(),login_info:$("bs").value});
+  if(r.error){note("Lỗi thêm vào túi: "+r.error.message);return}
+  note("Đã thêm vào túi mù.","good");await refresh();
+}
+function shrink(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){var k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error("Không đọc được ảnh"))},"image/jpeg",0.82)};
+  img.onerror=function(){rej(new Error("Không đọc được ảnh, thử ảnh khác"))};img.src=u})}
+async function addProduct(e){
+  e.preventDefault();
+  var imgUrl=$("pi").value.trim(),f=$("pf").files[0];
+  if(f){
+    note("Đang tải ảnh lên...","good");
+    try{
+      var blob=await shrink(f),name=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
+      var up=await sb.storage.from("acc-images").upload(name,blob,{contentType:"image/jpeg"});
+      if(up.error){note("Lỗi tải ảnh: "+up.error.message+". Bạn đã chạy storage-images.sql chưa?");return}
+      imgUrl=sb.storage.from("acc-images").getPublicUrl(name).data.publicUrl;
+    }catch(err){note(err.message);return}
+  }
+  var r=await sb.from("products").insert({game:$("pg").value.trim(),name:$("pn").value.trim(),description:$("pd").value.trim(),image_url:imgUrl,price:parseInt($("pp").value,10)}).select("id").single();
+  if(r.error){note("Lỗi thêm acc: "+r.error.message);return}
+  var s=await sb.from("product_secrets").insert({product_id:r.data.id,login_info:$("ps").value});
+  if(s.error){await sb.from("products").delete().eq("id",r.data.id);note("Lỗi lưu thông tin acc: "+s.error.message);return}
+  note("Đã đăng bán acc.","good");await refresh();
+}
+function openAuth(isSignup){
+  signup=isSignup;
+  $("authTitle").textContent=signup?"Đăng ký tài khoản":"Đăng nhập";
+  $("authGo").textContent=signup?"Đăng ký":"Đăng nhập";
+  $("authSwap").textContent=signup?"Đã có tài khoản? Đăng nhập":"Chưa có tài khoản? Đăng ký";
+  $("pw").autocomplete=signup?"new-password":"current-password";
+  $("authMsg").textContent="";
+  $("veil").classList.add("on");
+}
+$("authSwap").onclick=function(){openAuth(!signup)};
+$("authClose").onclick=function(){$("veil").classList.remove("on")};
+$("authForm").onsubmit=async function(e){
+  e.preventDefault();
+  if(!sb){$("authMsg").textContent="Shop chưa cấu hình Supabase.";return}
+  var email=$("em").value.trim(),pw=$("pw").value,m=$("authMsg");
+  m.textContent="Đang xử lý...";
+  if(signup){
+    var r=await sb.auth.signUp({email:email,password:pw});
+    if(r.error){m.textContent=r.error.message;return}
+    if(!r.data.session){m.textContent="Đã gửi email xác nhận. Mở email, bấm link rồi quay lại đăng nhập.";return}
+  }else{
+    var l=await sb.auth.signInWithPassword({email:email,password:pw});
+    if(l.error){m.textContent="Sai email hoặc mật khẩu.";return}
+  }
+  $("veil").classList.remove("on");
+};
+$("searchForm").onsubmit=function(e){e.preventDefault();q=$("q").value.trim();tab="shop";renderTabs();render()};
+$("q").addEventListener("input",function(){q=this.value.trim();if(tab==="shop")renderShop()});
+document.addEventListener("click",async function(e){
+  var t=e.target.closest("button");if(!t)return;
+  var d=t.dataset;
+  if(d.slide!==undefined){var trk=$("track");if(trk){trk.scrollTo({left:Number(d.slide)*trk.clientWidth,behavior:"smooth"})}}
+  else if(d.tab){tab=d.tab;note("");renderTabs();render()}
+  else if(d.game){game=d.game;renderShop()}
+  else if(d.range){range=d.range;renderShop()}
+  else if(d.login){openAuth(false)}
+  else if(d.buy){
+    var p=products.find(function(x){return x.id==d.buy});
+    if(!p||!confirm("Mua \""+p.name+"\" với giá "+vnd(p.price)+"?"))return;
+    t.disabled=true;
+    var r=await sb.rpc("buy_product",{p_id:p.id});
+    if(r.error){note(r.error.message);await refresh();return}
+    note("Mua thành công. Thông tin acc ở mục Acc đã mua.","good");tab="mine";await refresh();
+  }
+  else if(d.topup){
+    var amt=parseInt($("a"+d.topup).value,10);
+    if(!amt){note("Nhập số tiền cần cộng.");return}
+    t.disabled=true;
+    var r2=await sb.rpc("admin_add_balance",{p_user:d.topup,p_amount:amt});
+    if(r2.error){note(r2.error.message);t.disabled=false;return}
+    note("Đã cộng "+vnd(amt)+". Số dư mới: "+vnd(r2.data),"good");await refresh();
+  }
+  else if(d.bag){
+    var tier=parseInt(d.bag,10);
+    if(!confirm("Mở túi "+vnd(tier)+"? Tiền sẽ bị trừ ngay."))return;
+    t.disabled=true;
+    var rb=await sb.rpc("buy_blind_bag",{p_tier:tier});
+    if(rb.error){note(rb.error.message);await refresh();return}
+    note("");await refresh();showResult(rb.data,tier);
+  }
+  else if(d.delbag){
+    if(!confirm("Xóa acc này khỏi túi?"))return;
+    var db2=await sb.from("blind_items").delete().eq("id",d.delbag);
+    if(db2.error){note(db2.error.message);return}
+    await refresh();
+  }
+  else if(d.del){
+    if(!confirm("Xóa acc này?"))return;
+    var dl=await sb.from("products").delete().eq("id",d.del);
+    if(dl.error){note(dl.error.message);return}
+    await refresh();
+  }
+});
+boot();
+</script>
+</body>
+</html>
