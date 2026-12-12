@@ -325,6 +325,14 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 .rk.r1{background:rgba(245,179,1,.12)}.rk.r2{background:rgba(180,190,200,.09)}.rk.r3{background:rgba(194,115,58,.12)}
 .rk.r1 .n{background:#f5b301;color:#000}.rk.r2 .n{background:#b8c0c8;color:#000}.rk.r3 .n{background:#c2733a;color:#fff}
 .resimg{border:1px solid var(--red)}
+.bags{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mini{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.mini button:nth-child(4),.bag.t99{background:linear-gradient(135deg,#1a0306,#8f0f1b 60%,#ff2d3d)}
+.mini button:nth-child(5),.bag.t199{background:linear-gradient(135deg,#ffd34d,#b8860b 55%,#2a1d00)}
+.bag.t99{border-color:#ff2d3d;box-shadow:0 0 22px rgba(255,45,61,.45)}
+.bag.t199{border-color:#ffd34d;box-shadow:0 0 26px rgba(255,211,77,.5)}
+.bag.t199 .pr,.bag.t199 .sz{text-shadow:0 2px 8px rgba(0,0,0,.6)}
+@media (max-width:760px){.bags{grid-template-columns:repeat(2,1fr);gap:10px}.bag .pr{font-size:30px}.bag{padding:12px 8px}.bag .gift{width:60px}.prev img{width:46px;height:46px}.mini{grid-template-columns:repeat(3,1fr)}.mini b{font-size:20px}}
 </style>
 </head>
 <body>
@@ -372,7 +380,7 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function vnd(n){return Number(n).toLocaleString("vi-VN")+"đ"}
-var sb=null,user=null,profile=null,products=[],board=[],blindStock=[],blindPrev=[],tab="shop",game="Tất cả",range="all",sort="new",q="",signup=false;
+var sb=null,user=null,profile=null,products=[],board=[],blindStock=[],blindPrev=[],bagTier=null,tab="shop",game="Tất cả",range="all",sort="new",q="",signup=false;
 var RANGES=[["all","Tất cả mức giá",0,Infinity],["r1","Dưới 50.000đ",0,50000],["r2","50.000đ - 200.000đ",50000,200000],["r3","200.000đ - 500.000đ",200000,500000],["r4","Trên 500.000đ",500000,Infinity]];
 
 var NAME=window.SHOP_NAME||"ALPHA SHOP";
@@ -466,7 +474,7 @@ function frontHtml(avail,games){
 function rankRows(n){
   return board.slice(0,n).map(function(r,i){return '<div class="rk r'+(i+1)+'"><span class="n">'+(i+1)+'</span><span class="who">'+esc(r.display)+'</span><span class="amt">'+vnd(r.total)+'</span></div>'}).join("");
 }
-var BAGS=[[9000,"Túi nhỏ"],[19000,"Túi vừa"],[59000,"Túi lớn"]];
+var BAGS=[[9000,"Túi nhỏ"],[19000,"Túi vừa"],[59000,"Túi lớn"],[99000,"Túi VIP"],[199000,"Túi siêu VIP"]];
 function stockOf(t){var r=blindStock.find(function(x){return Number(x.tier)===t});return r?Number(r.remaining):0}
 function prevStrip(t){
   var l=blindPrev.filter(function(x){return Number(x.tier)===t&&x.image_url&&x.image_url.indexOf("https://")===0}).slice(0,6);
@@ -474,14 +482,31 @@ function prevStrip(t){
   return '<div class="prevlbl">Có thể nhận được</div><div class="prev">'+l.map(function(x){return '<img src="'+esc(x.image_url)+'" alt="" loading="lazy" data-zoom="'+esc(x.image_url)+'">'}).join("")+'</div>';
 }
 function renderBlind(){
-  var h='<div class="box"><h2>Túi mù</h2><p class="meta" style="margin:0">Mở túi để nhận ngẫu nhiên 1 acc trong kho của túi đó. Chỉ mở được khi số dư đủ. Acc nhận được lưu ở mục Acc đã mua.</p></div><div class="bags">'+
+  if(bagTier)return renderBagList();
+  var h='<div class="box"><h2>Túi mù</h2><p class="meta" style="margin:0">Chọn loại túi để xem danh mục acc, rồi chọn acc bạn thích để mua. Chỉ mua được khi số dư đủ. Acc mua xong lưu ở mục Acc đã mua.</p></div><div class="bags">'+
   BAGS.map(function(b){
-    var n=stockOf(b[0]),btn;
-    if(n<1)btn='<button class="btn full" disabled>Hết túi</button>';
-    else if(!user)btn='<button class="btn full" data-login="1">Đăng nhập để mở</button>';
-    else if(!profile||profile.balance<b[0])btn='<button class="btn full" disabled>Thiếu '+vnd(b[0]-(profile?profile.balance:0))+'</button>';
-    else btn='<button class="btn red full" data-bag="'+b[0]+'">MỞ TÚI</button>';
-    return '<div class="bag t'+(b[0]/1000)+'"><svg class="gift" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg><div class="sz">'+b[1]+'</div><div class="pr">'+vnd(b[0])+'</div><div class="left'+(n<1?' out':'')+'">Còn '+n+' túi</div>'+prevStrip(b[0])+btn+'</div>';
+    var n=stockOf(b[0]);
+    var btn=n<1?'<button class="btn full" disabled>Hết acc</button>':'<button class="btn red full" data-bagview="'+b[0]+'">Xem acc và chọn mua</button>';
+    return '<div class="bag t'+(b[0]/1000)+'"><svg class="gift" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg><div class="sz">'+b[1]+'</div><div class="pr">'+vnd(b[0])+'</div><div class="left'+(n<1?' out':'')+'">Còn '+n+' acc</div>'+prevStrip(b[0])+btn+'</div>';
+  }).join("")+'</div>';
+  $("view").innerHTML=h;
+}
+async function renderBagList(){
+  var tier=bagTier;
+  $("view").innerHTML='<p class="empty">Đang tải...</p>';
+  var r=await sb.rpc("get_blind_list",{p_tier:tier});
+  if(bagTier!==tier)return;
+  var list=r.data||[];
+  var h='<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><button class="btn" data-bagback="1">&larr; Quay lại</button></div><div><b style="font-size:18px">Túi '+vnd(tier)+'</b><div class="meta">'+list.length+' acc, mỗi acc giá '+vnd(tier)+'</div></div>'+
+    (list.length&&user?'<button class="btn" data-bag="'+tier+'">Mở ngẫu nhiên</button>':'')+'</div>';
+  if(r.error)h+='<div class="box empty">Không tải được danh sách: '+esc(r.error.message)+'</div>';
+  else if(!list.length)h+='<div class="box empty">Túi này đã hết acc.</div>';
+  else h+='<div class="grid">'+list.map(function(x){
+    var btn;
+    if(!user)btn='<button class="btn full" data-login="1">Đăng nhập để mua</button>';
+    else if(!profile||profile.balance<tier)btn='<button class="btn full" disabled>Thiếu '+vnd(tier-(profile?profile.balance:0))+'</button>';
+    else btn='<button class="btn red full" data-bagbuy="'+x.id+'">Mua ngay</button>';
+    return '<article class="card">'+pic({id:x.id,game:x.game,image_url:x.image_url})+'<div class="cb"><h4>'+esc(x.name)+'</h4><div class="desc">'+esc(x.description)+'</div><div class="price">'+vnd(tier)+'</div><div class="buy">'+btn+'</div></div></article>';
   }).join("")+'</div>';
   $("view").innerHTML=h;
 }
@@ -565,7 +590,7 @@ async function renderAdmin(){
    '<textarea class="field" id="ps" rows="3" placeholder="Tài khoản | mật khẩu (chỉ người mua mới thấy)" required></textarea>'+
    '<button class="btn red" type="submit">Đăng bán</button></form>';
   h+='<form class="box form" id="blindForm"><h2>Thêm acc vào túi mù</h2>'+
-   '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="19000">Túi 19.000đ</option><option value="59000">Túi 59.000đ</option></select>'+
+   '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="19000">Túi 19.000đ</option><option value="59000">Túi 59.000đ</option><option value="99000">Túi 99.000đ</option><option value="199000">Túi 199.000đ</option></select>'+
    '<input class="field" id="bg" placeholder="Game">'+
    '<input class="field" id="bn" placeholder="Tên acc" required>'+
    '<textarea class="field" id="bd" rows="2" placeholder="Mô tả ngắn"></textarea>'+
@@ -654,7 +679,7 @@ document.addEventListener("click",async function(e){
   var t=e.target.closest("button");if(!t)return;
   var d=t.dataset;
   if(d.slide!==undefined){var trk=$("track");if(trk){trk.scrollTo({left:Number(d.slide)*trk.clientWidth,behavior:"smooth"})}}
-  else if(d.tab){tab=d.tab;note("");renderTabs();render()}
+  else if(d.tab){tab=d.tab;bagTier=null;note("");renderTabs();render()}
   else if(d.game){game=d.game;renderShop()}
   else if(d.range){range=d.range;renderShop()}
   else if(d.login){openAuth(false)}
@@ -673,6 +698,16 @@ document.addEventListener("click",async function(e){
     var r2=await sb.rpc("admin_add_balance",{p_user:d.topup,p_amount:amt});
     if(r2.error){note(r2.error.message);t.disabled=false;return}
     note("Đã cộng "+vnd(amt)+". Số dư mới: "+vnd(r2.data),"good");await refresh();
+  }
+  else if(d.bagview){bagTier=Number(d.bagview);renderBlind()}
+  else if(d.bagback){bagTier=null;renderBlind()}
+  else if(d.bagbuy){
+    var bt=bagTier;
+    if(!confirm("Mua acc này với giá "+vnd(bt)+"?"))return;
+    t.disabled=true;
+    var rbb=await sb.rpc("buy_blind_item",{p_id:Number(d.bagbuy)});
+    if(rbb.error){note(rbb.error.message);await refresh();return}
+    note("");await refresh();showResult(rbb.data,bt);
   }
   else if(d.bag){
     var tier=parseInt(d.bag,10);
