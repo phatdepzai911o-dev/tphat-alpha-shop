@@ -4,6 +4,6 @@ window.SUPABASE_ANON_KEY = "sb_publishable_H6TDj0mBDjG6wP5m-sqasQ_0GocpaXY";
 
 // 2) Thông tin shop
 window.SHOP_NAME = "ALPHA SHOP";
-window.CONTACT_LABEL = "Zalo: 09xx xxx xxx";
+window.CONTACT_LABEL = "Zalo: 0362168287";
 window.CONTACT_URL = "";
 window.NOTICE = "Nạp tiền vào ví: nhắn admin, báo email đã đăng ký. Mua xong xem acc ở mục Acc đã mua.";
