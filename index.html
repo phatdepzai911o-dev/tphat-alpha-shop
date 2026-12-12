@@ -194,7 +194,7 @@ body{background:var(--bg);color:var(--text)}
 .mini button{border:0;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .mini b{color:#fff;font-size:22px}.mini small{color:rgba(255,255,255,.9)}
 .mini button:nth-child(1),.bag.t9{background:linear-gradient(135deg,#22c55e,#0ea5e9)}
-.mini button:nth-child(2),.bag.t19{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.mini button:nth-child(2),.bag.t39{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
 .mini button:nth-child(3),.bag.t59{background:linear-gradient(135deg,#f59e0b,#ef4444)}
 .bag{border:0;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18);position:relative;overflow:hidden}
 .bag .gift{width:84px;margin:0 auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
@@ -308,7 +308,7 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 .tile i{border-radius:6px;box-shadow:none}
 /* túi mù */
 .mini button:nth-child(1),.bag.t9{background:linear-gradient(135deg,#3f3f48,#101014)}
-.mini button:nth-child(2),.bag.t19{background:linear-gradient(135deg,#d71d2d,#3b060b)}
+.mini button:nth-child(2),.bag.t39{background:linear-gradient(135deg,#d71d2d,#3b060b)}
 .mini button:nth-child(3),.bag.t59{background:linear-gradient(135deg,#f5b301,#b3121f 65%,#1a0306)}
 .mini button{border:1px solid rgba(255,255,255,.12);box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .mini b{font-family:var(--hd);font-size:28px}
@@ -336,6 +336,69 @@ body{background:var(--bg) radial-gradient(900px 300px at 50% -80px,rgba(255,45,6
 .askmsg{white-space:pre-line;line-height:1.7;color:#e6e6ec;background:#0e0e12;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;padding:10px 12px}
 .askbtn{display:flex;gap:10px;justify-content:flex-end}
 .askbtn .btn{min-width:96px;padding:10px 16px}
+</style>
+<style>
+/* ===== Túi mù ngầu ===== */
+.t9{--a:#aab3c2;--g:rgba(170,179,194,.28);--c1:#2c3039;--c2:#454b58;--tr:#b9c2d0}
+.t39{--a:#ff3b4a;--g:rgba(255,59,74,.32);--c1:#6e0f17;--c2:#a3141f;--tr:#ffb3ba}
+.t59{--a:#ff8a2b;--g:rgba(255,138,43,.34);--c1:#6b2a08;--c2:#b4470e;--tr:#ffd28a}
+.t99{--a:#ff2d3d;--g:rgba(255,45,61,.45);--c1:#0f0508;--c2:#1c0a0f;--tr:#ff2d3d}
+.t199{--a:#ffd34d;--g:rgba(255,211,77,.45);--c1:#7a4d00;--c2:#c8870a;--tr:#ffe58a}
+.chest{width:110px;height:auto;display:block;margin:0 auto;position:relative;z-index:1}
+.chest .shd{fill:rgba(0,0,0,.55)}
+.chest .lid{fill:var(--c2)}.chest .body{fill:var(--c1)}.chest .trim{fill:var(--tr)}
+.chest .lock{fill:#0b0b0e;stroke:var(--tr);stroke-width:2}.chest .key{fill:var(--tr)}.chest .rv{fill:#0b0b0e;opacity:.8}
+.chest .sp{fill:#fff;opacity:.9;animation:tw 1.8s ease-in-out infinite}
+.chest .sp+.sp{animation-delay:.9s}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pls{0%,100%{box-shadow:0 0 18px var(--g),inset 0 0 22px rgba(0,0,0,.6)}50%{box-shadow:0 0 38px var(--g),inset 0 0 22px rgba(0,0,0,.6)}}
+@keyframes shn{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(260%) skewX(-20deg)}}
+.bags .bag{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 24%,var(--g),transparent 62%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 10px,transparent 10px 20px),linear-gradient(180deg,#1a1a22,#09090c);border:1px solid color-mix(in srgb,var(--a) 55%,#000);box-shadow:0 0 22px var(--g),inset 0 0 22px rgba(0,0,0,.6);padding:26px 14px 16px;color:#fff;transition:transform .18s,box-shadow .18s}
+.bags .bag:hover{transform:translateY(-5px)}
+.bags .bag.t99,.bags .bag.t199{animation:pls 2.6s ease-in-out infinite}
+.bags .bag::before,.bags .bag::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--a);pointer-events:none}
+.bags .bag::before{left:8px;top:8px;border-right:0;border-bottom:0}
+.bags .bag::after{right:8px;bottom:8px;border-left:0;border-top:0}
+.bags .bag .chest{animation:flt 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6)) drop-shadow(0 0 16px var(--g))}
+.bags .bag .shine{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bags .bag .rar{position:absolute;right:12px;top:12px;font:700 12px/1 var(--hd);letter-spacing:1px;text-transform:uppercase;color:#000;background:var(--a);padding:4px 8px;border-radius:2px;z-index:2}
+.bags .bag .sz{font-family:var(--hd);font-size:18px;letter-spacing:2px;color:var(--a);margin-top:6px}
+.bags .bag .pr{font-family:var(--hd);font-size:46px;line-height:1;text-shadow:0 0 18px var(--g);color:#fff}
+.bags .bag .left{background:none;color:#cfcfd6;padding:0;font-size:13px}
+.stk{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 12% 6px}
+.stk i{display:block;height:100%;background:var(--a);box-shadow:0 0 8px var(--a)}
+.bags .bag .btn.red{background:var(--a);color:#000;border:0;font-weight:700;box-shadow:0 0 18px var(--g)}
+.bags .bag.t99 .btn.red{color:#fff}
+.bags .bag .btn[disabled]{background:rgba(255,255,255,.1);color:#888;box-shadow:none}
+.bags .bag .prevlbl{color:#aaa}
+.bags .bag::selection{background:transparent}
+/* mini trang chủ */
+.mini button.mbag{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--g),transparent 65%),linear-gradient(180deg,#1a1a22,#09090c);border:1px solid color-mix(in srgb,var(--a) 55%,#000);box-shadow:0 0 16px var(--g);padding:14px 6px 10px;transition:transform .15s}
+.mini button.mbag:hover{transform:translateY(-3px)}
+.mini .chest{width:62px;margin-bottom:4px;filter:drop-shadow(0 0 10px var(--g))}
+.mini button.mbag b{font-family:var(--hd);font-size:24px;color:#fff}
+.mini button.mbag small{color:var(--a);font-weight:500}
+/* đầu trang danh mục */
+.bhead{display:flex;align-items:center;gap:12px}
+.bhead .chest{width:54px;margin:0;filter:drop-shadow(0 0 10px var(--g))}
+.bhead b{color:var(--a)}
+/* tổng thể ngầu hơn */
+.head::after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#ff2d3d,#fff,#ff2d3d,transparent);background-size:200% 100%;animation:scan 4s linear infinite}
+@keyframes scan{from{background-position:200% 0}to{background-position:-200% 0}}
+.sec{position:relative;padding-bottom:6px}
+.sec::after{content:"";position:absolute;left:18px;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#ff2d3d,transparent 70%)}
+.slide::before{z-index:0}
+.slide .shn{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:shn 5s ease-in-out infinite;pointer-events:none}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--red);opacity:0;transition:opacity .15s;z-index:3;pointer-events:none}
+.card{position:relative}
+.card::before{left:6px;top:6px;border-right:0;border-bottom:0}
+.card::after{right:6px;bottom:6px;border-left:0;border-top:0}
+.card:hover::before,.card:hover::after{opacity:1}
+.btn.red{position:relative;overflow:hidden}
+.btn.red::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.btn.red:hover::after{left:120%;transition:left .5s}
+@media (max-width:760px){.chest{width:84px}.bags .bag .pr{font-size:34px}.bags .bag{padding:22px 8px 12px}.bags .bag .sz{font-size:15px}.bags .bag .rar{font-size:10px;right:8px;top:8px}.mini .chest{width:46px}.mini button.mbag b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -461,9 +524,9 @@ function initCar(){
 function frontHtml(avail,games){
   var sold=products.filter(function(p){return p.sold}).length;
   var h='<div class="car"><div class="track" id="track">'+
-   '<div class="slide s-a"><div class="t1">'+esc(window.BANNER_TITLE||"Acc game giá tốt, giao ngay")+'</div><div class="t2">'+esc(window.BANNER_SUB||"Nạp ví, chọn acc, nhận thông tin liền tay")+'</div><div class="chipsx"><span>'+avail.length+' acc đang bán</span><span>Đã bán '+sold+' acc</span></div></div>'+
-   '<div class="slide s-b"><div class="t1">Túi mù từ 9K</div><div class="t2">Mở túi, nhận ngẫu nhiên 1 acc bất ngờ</div><button class="cta" data-tab="blind">Mở túi ngay</button><svg class="art" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg></div>'+
-   '<div class="slide s-c"><div class="t1">Top nạp</div><div class="t2">Nạp càng nhiều, thứ hạng càng cao</div><button class="cta" data-tab="top">Xem bảng xếp hạng</button><svg class="art" viewBox="0 0 120 120"><path d="M34 14h52v28c0 18-12 30-26 30S34 60 34 42z" fill="#ffd34d"/><path d="M34 24H16c0 18 8 28 20 30M86 24h18c0 18-8 28-20 30" fill="none" stroke="#ffd34d" stroke-width="8"/><rect x="52" y="72" width="16" height="16" fill="#f5b301"/><rect x="36" y="88" width="48" height="14" rx="5" fill="#ffd34d"/></svg></div>'+
+   '<div class="slide s-a"><span class="shn"></span><div class="t1">'+esc(window.BANNER_TITLE||"Acc game giá tốt, giao ngay")+'</div><div class="t2">'+esc(window.BANNER_SUB||"Nạp ví, chọn acc, nhận thông tin liền tay")+'</div><div class="chipsx"><span>'+avail.length+' acc đang bán</span><span>Đã bán '+sold+' acc</span></div></div>'+
+   '<div class="slide s-b"><span class="shn"></span><div class="t1">Túi mù từ 9K</div><div class="t2">Mở túi, nhận ngẫu nhiên 1 acc bất ngờ</div><button class="cta" data-tab="blind">Mở túi ngay</button><svg class="art" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg></div>'+
+   '<div class="slide s-c"><span class="shn"></span><div class="t1">Top nạp</div><div class="t2">Nạp càng nhiều, thứ hạng càng cao</div><button class="cta" data-tab="top">Xem bảng xếp hạng</button><svg class="art" viewBox="0 0 120 120"><path d="M34 14h52v28c0 18-12 30-26 30S34 60 34 42z" fill="#ffd34d"/><path d="M34 24H16c0 18 8 28 20 30M86 24h18c0 18-8 28-20 30" fill="none" stroke="#ffd34d" stroke-width="8"/><rect x="52" y="72" width="16" height="16" fill="#f5b301"/><rect x="36" y="88" width="48" height="14" rx="5" fill="#ffd34d"/></svg></div>'+
    '</div><div class="dots" id="dots"></div></div>';
   var ic={shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
    bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -471,18 +534,22 @@ function frontHtml(avail,games){
    chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
   h+='<div class="perks"><div class="perk">'+ic.shield+'<span><b>Bảo hành</b>Đổi acc lỗi</span></div><div class="perk">'+ic.bolt+'<span><b>Giao ngay</b>Xem acc sau khi mua</span></div><div class="perk">'+ic.wallet+'<span><b>Thanh toán ví</b>Trừ tiền tự động</span></div><div class="perk">'+ic.chat+'<span><b>Hỗ trợ</b>Liên hệ admin</span></div></div>';
   if(games.length)h+='<h2 class="sec">Danh mục game</h2><div class="tiles">'+games.map(function(g){return '<button class="tile" data-game="'+esc(g)+'"><i style="background:'+gc(g)+'">'+esc(g.charAt(0))+'</i>'+esc(g)+'</button>'}).join("")+'</div>';
-  if(blindStock.length)h+='<h2 class="sec">Túi mù</h2><div class="mini">'+[9000,19000,59000].map(function(t){return '<button data-tab="blind"><b>'+vnd(t)+'</b><small>Còn '+stockOf(t)+' túi</small></button>'}).join("")+'</div>';
+  if(blindStock.length)h+='<h2 class="sec">Túi mù</h2><div class="mini">'+BAGS.map(function(bb){var t=bb[0];return '<button class="mbag t'+(t/1000)+'" data-tab="blind">'+chest(t)+'<b>'+vnd(t)+'</b><small>'+bb[2]+' · còn '+stockOf(t)+'</small></button>'}).join("")+'</div>';
   return h;
 }
 function rankRows(n){
   return board.slice(0,n).map(function(r,i){return '<div class="rk r'+(i+1)+'"><span class="n">'+(i+1)+'</span><span class="who">'+esc(r.display)+'</span><span class="amt">'+vnd(r.total)+'</span></div>'}).join("");
 }
-var BAGS=[[9000,"Túi nhỏ"],[19000,"Túi vừa"],[59000,"Túi lớn"],[99000,"Túi VIP"],[199000,"Túi siêu VIP"]];
+var BAGS=[[9000,"Túi nhỏ","Thường"],[39000,"Túi vừa","Hiếm"],[59000,"Túi lớn","Cực hiếm"],[99000,"Túi VIP","Huyền thoại"],[199000,"Túi siêu VIP","Thần thoại"]];
 function stockOf(t){var r=blindStock.find(function(x){return Number(x.tier)===t});return r?Number(r.remaining):0}
 function prevStrip(t){
   var l=blindPrev.filter(function(x){return Number(x.tier)===t&&x.image_url&&x.image_url.indexOf("https://")===0}).slice(0,6);
   if(!l.length)return "";
   return '<div class="prevlbl">Có thể nhận được</div><div class="prev">'+l.map(function(x){return '<img src="'+esc(x.image_url)+'" alt="" loading="lazy" data-zoom="'+esc(x.image_url)+'">'}).join("")+'</div>';
+}
+function chest(t){
+  var spark=t>=99000?'<path class="sp" d="M100 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="sp" d="M14 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>':'';
+  return '<svg class="chest" viewBox="0 0 120 112" aria-hidden="true"><ellipse class="shd" cx="60" cy="104" rx="42" ry="6"/><path class="lid" d="M14 46C14 26 34 12 60 12s46 14 46 34z"/><rect class="body" x="14" y="46" width="92" height="52" rx="6"/><rect class="trim" x="12" y="42" width="96" height="9" rx="2"/><rect class="trim" x="30" y="14" width="9" height="84" rx="2"/><rect class="trim" x="81" y="14" width="9" height="84" rx="2"/><rect class="lock" x="49" y="40" width="22" height="26" rx="5"/><circle class="key" cx="60" cy="52" r="4"/><rect class="key" x="58" y="53" width="4" height="9" rx="1"/><circle class="rv" cx="22" cy="58" r="2.5"/><circle class="rv" cx="98" cy="58" r="2.5"/><circle class="rv" cx="22" cy="86" r="2.5"/><circle class="rv" cx="98" cy="86" r="2.5"/>'+spark+'</svg>';
 }
 function renderBlind(){
   if(bagTier)return renderBagList();
@@ -490,7 +557,7 @@ function renderBlind(){
   BAGS.map(function(b){
     var n=stockOf(b[0]);
     var btn=n<1?'<button class="btn full" disabled>Hết acc</button>':'<button class="btn red full" data-bagview="'+b[0]+'">Xem acc và chọn mua</button>';
-    return '<div class="bag t'+(b[0]/1000)+'"><svg class="gift" viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="56" rx="8" fill="#fff"/><rect x="14" y="36" width="92" height="22" rx="7" fill="#ffe08a"/><rect x="54" y="36" width="12" height="70" fill="#ef4444"/><path d="M60 36C50 12 26 16 34 30c5 8 20 6 26 6zM60 36c10-24 34-20 26-6-5 8-20 6-26 6z" fill="#ffe08a"/></svg><div class="sz">'+b[1]+'</div><div class="pr">'+vnd(b[0])+'</div><div class="left'+(n<1?' out':'')+'">Còn '+n+' acc</div>'+prevStrip(b[0])+btn+'</div>';
+    return '<div class="bag t'+(b[0]/1000)+'">'+chest(b[0])+'<span class="rar">'+b[2]+'</span><div class="sz">'+b[1]+'</div><div class="pr">'+vnd(b[0])+'</div><div class="left'+(n<1?' out':'')+'">Còn '+n+' acc</div><div class="stk"><i style="width:'+Math.min(100,n*12)+'%"></i></div>'+prevStrip(b[0])+btn+'</div>';
   }).join("")+'</div>';
   $("view").innerHTML=h;
 }
@@ -500,7 +567,7 @@ async function renderBagList(){
   var r=await sb.rpc("get_blind_list",{p_tier:tier});
   if(bagTier!==tier)return;
   var list=r.data||[];
-  var h='<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><button class="btn" data-bagback="1">&larr; Quay lại</button></div><div><b style="font-size:18px">Túi '+vnd(tier)+'</b><div class="meta">'+list.length+' acc, mỗi acc giá '+vnd(tier)+'</div></div>'+
+  var h='<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><button class="btn" data-bagback="1">&larr; Quay lại</button></div><div class="bhead t'+(tier/1000)+'">'+chest(tier)+'<div><b style="font-size:20px">Túi '+vnd(tier)+'</b><div class="meta">'+list.length+' acc, mỗi acc giá '+vnd(tier)+'</div></div></div>'+
     (list.length&&user?'<button class="btn" data-bag="'+tier+'">Mở ngẫu nhiên</button>':'')+'</div>';
   if(r.error)h+='<div class="box empty">Không tải được danh sách: '+esc(r.error.message)+'</div>';
   else if(!list.length)h+='<div class="box empty">Túi này đã hết acc.</div>';
@@ -593,7 +660,7 @@ async function renderAdmin(){
    '<textarea class="field" id="ps" rows="3" placeholder="Tài khoản | mật khẩu (chỉ người mua mới thấy)" required></textarea>'+
    '<button class="btn red" type="submit">Đăng bán</button></form>';
   h+='<form class="box form" id="blindForm"><h2>Thêm acc vào túi mù</h2>'+
-   '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="19000">Túi 19.000đ</option><option value="59000">Túi 59.000đ</option><option value="99000">Túi 99.000đ</option><option value="199000">Túi 199.000đ</option></select>'+
+   '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="39000">Túi 39.000đ</option><option value="59000">Túi 59.000đ</option><option value="99000">Túi 99.000đ</option><option value="199000">Túi 199.000đ</option></select>'+
    '<input class="field" id="bg" placeholder="Game">'+
    '<input class="field" id="bn" placeholder="Tên acc" required>'+
    '<textarea class="field" id="bd" rows="2" placeholder="Mô tả ngắn"></textarea>'+
