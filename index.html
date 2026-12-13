@@ -736,6 +736,21 @@ body{font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 @media(max-width:760px){.fcols{grid-template-columns:1fr;gap:18px}.slide h2,.slide h1{font-size:28px!important}}
 .zfab{width:52px!important;height:52px!important;font-size:13px!important;bottom:16px!important}
 </style>
+<style>
+.wsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.wsum>div{background:#0e0e12;border:1px solid #26262f;border-radius:10px;padding:10px}
+.wsum small{display:block;color:#9a9aa6;font-size:12px}
+.wsum b{font-size:16px;color:#fff}
+.wsum b.p,.wa.p{color:#2ecc71}.wsum b.m,.wa.m{color:#ff4d5a}
+.wl{display:grid}
+.wr{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #1d1d24}
+.wr:last-child{border-bottom:0}
+.wi{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px}
+.wi.p{background:rgba(46,204,113,.15);color:#2ecc71}.wi.m{background:rgba(255,77,90,.15);color:#ff4d5a}
+.wm{flex:1;min-width:0}.wm b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.wa{flex:none;font-weight:800;font-size:15px}
+@media(max-width:480px){.wsum{grid-template-columns:1fr 1fr}.wsum>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body><a class="zfab" id="zfab" href="https://zalo.me/0362168287" target="_blank" rel="noopener" aria-label="Chat Zalo">ZALO</a>
 <div class="strip"><div class="wrap"><span id="contactTop"></span><span>Giao acc ngay sau khi mua · Thanh toán bằng ví</span></div></div>
@@ -835,13 +850,13 @@ function renderMe(){
 }
 function renderTabs(){
   var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"],["farm","Cày thuê"],["ann","Thông báo"+(annNew()?' <i class="dot"></i>':'')]];
-  if(user)t.push(["mine","Acc đã mua"]);
+  if(user)t.push(["mine","Acc đã mua"],["log","Lịch sử ví"]);
   if(profile&&profile.is_admin)t.push(["admin","Quản lý"]);
   $("tabs").innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>'}).join("");
 }
 function render(){
   if(!sb){$("view").innerHTML="";return}
-  if(tab==="shop")renderShop();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else if(tab==="ann")renderAnn();else if(tab==="farm")renderFarm();else renderAdmin();
+  if(tab==="shop")renderShop();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else if(tab==="ann")renderAnn();else if(tab==="farm")renderFarm();else if(tab==="log")renderLog();else renderAdmin();
 }
 var anns=[];
 var GC=["#e11d2e,#4a0a10","#3f3f48,#0e0e12","#b91c1c,#1a0507","#7f1d1d,#0c0c10","#f43f5e,#4c0519","#52525b,#18181b","#dc2626,#450a0a","#991b1b,#27272a"];
@@ -1008,6 +1023,21 @@ function renderFarm(){
   var z='<a class="btn red" href="https://zalo.me/'+FARM_PHONE+'" target="_blank" rel="noopener">Nhắn Zalo ngay</a>';
   $("view").innerHTML='<div class="box"><h2>Cày thuê</h2><p class="meta">Dịch vụ cày thuê Blox Kid.</p></div>'+farmCard(z)+'<div class="box"><p>Liên hệ qua Zalo: <b>'+FARM_PHONE+'</b></p></div>';
 }
+function logRows(rows){
+  if(!rows.length)return '<p class="empty">Chưa có giao dịch nào.</p>';
+  return '<div class="wl">'+rows.map(function(x){
+    var plus=x.amount>0;
+    return '<div class="wr"><div class="wi '+(plus?'p':'m')+'">'+(plus?'+':'−')+'</div><div class="wm"><b>'+esc(x.note||(plus?'Cộng tiền':'Trừ tiền'))+'</b><div class="meta">'+new Date(x.created_at).toLocaleString("vi-VN")+(x.balance_after!=null?' · Số dư: '+vnd(x.balance_after):'')+'</div></div><div class="wa '+(plus?'p':'m')+'">'+(plus?'+':'−')+vnd(Math.abs(x.amount))+'</div></div>';
+  }).join("")+'</div>';
+}
+async function renderLog(){
+  $("view").innerHTML='<p class="empty">Đang tải...</p>';
+  var r=await sb.from("wallet_log").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(200);
+  if(r.error){$("view").innerHTML='<div class="box empty">Không tải được lịch sử: '+esc(r.error.message)+'</div>';return}
+  var rows=r.data||[],plus=0,minus=0;
+  rows.forEach(function(x){if(x.amount>0)plus+=x.amount;else minus-=x.amount});
+  $("view").innerHTML='<div class="box"><h2>Lịch sử ví</h2><p class="meta">Mọi lần cộng và trừ tiền trong tài khoản của bạn.</p><div class="wsum"><div><small>Số dư hiện tại</small><b>'+vnd(profile?profile.balance:0)+'</b></div><div><small>Tổng đã cộng</small><b class="p">+'+vnd(plus)+'</b></div><div><small>Tổng đã trừ</small><b class="m">−'+vnd(minus)+'</b></div></div></div><div class="box">'+logRows(rows)+'</div>';
+}
 function renderNotice(){
   var a=anns[0];
   if(a){$("noticeText").innerHTML='<button type="button" data-tab="ann" class="nlink"><b>Thông báo:</b> '+esc(a.title)+(annNew()?' <span class="newb">MỚI</span>':'')+' <span class="more">Xem tất cả ›</span></button>'}
@@ -1035,7 +1065,7 @@ async function renderAdmin(){
   var bitems=bi.data||[];
   var h='<div class="box"><h2>Tài khoản thành viên ('+users.length+')</h2>'+(users.map(function(x){
     return '<div class="row"><div><b>'+esc(x.email)+'</b> '+(x.is_admin?'<span class="tagadm">admin</span>':'')+'<div class="price" style="font-size:15px">'+vnd(x.balance)+'</div></div>'+
-    '<div class="inline"><label for="a'+esc(x.id)+'" style="position:absolute;left:-9999px">Số tiền</label><input class="field" id="a'+esc(x.id)+'" type="number" inputmode="numeric" placeholder="vd 9000"><button class="btn red" data-topup="'+esc(x.id)+'">Cộng tiền</button></div></div>';
+    '<div class="inline"><label for="a'+esc(x.id)+'" style="position:absolute;left:-9999px">Số tiền</label><input class="field" id="a'+esc(x.id)+'" type="number" inputmode="numeric" placeholder="vd 9000"><button class="btn red" data-topup="'+esc(x.id)+'">Cộng / trừ</button><button class="btn" data-ulog="'+esc(x.id)+'" data-em="'+esc(x.email)+'">Lịch sử</button></div></div>';
   }).join("")||'<p class="empty">Chưa có ai đăng ký.</p>')+'</div>';
   h+='<form class="box form" id="addForm"><h2>Đăng bán acc mới</h2>'+
    '<input class="field" id="pg" placeholder="Game (vd Liên Quân)" required>'+
@@ -1156,9 +1186,17 @@ document.addEventListener("click",async function(e){
     if(r.error){note(r.error.message);await refresh();return}
     note("Mua thành công. Thông tin acc ở mục Acc đã mua.","good");tab="mine";await refresh();
   }
+  else if(d.ulog){
+    var ur=await sb.from("wallet_log").select("*").eq("user_id",d.ulog).order("created_at",{ascending:false}).limit(100);
+    if(ur.error){note(ur.error.message);return}
+    var uv=document.createElement("div");uv.className="veil on";
+    uv.innerHTML='<div class="modal annpop"><div class="aph"><span class="apb">Lịch sử ví</span><button type="button" class="apx" aria-label="Đóng">×</button></div><p class="meta">'+esc(d.em||"")+'</p>'+logRows(ur.data||[])+'</div>';
+    document.body.appendChild(uv);
+    uv.querySelector(".apx").onclick=function(){uv.remove()};uv.onclick=function(e){if(e.target===uv)uv.remove()};
+  }
   else if(d.topup){
     var amt=parseInt($("a"+d.topup).value,10);
-    if(!amt){note("Nhập số tiền cần cộng.");return}
+    if(!amt){note("Nhập số tiền (số âm để trừ, vd -5000).");return}
     t.disabled=true;
     var r2=await sb.rpc("admin_add_balance",{p_user:d.topup,p_amount:amt});
     if(r2.error){note(r2.error.message);t.disabled=false;return}
