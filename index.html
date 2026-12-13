@@ -110,7 +110,7 @@ svg{display:block}
 .t9{--a:#b6bfce;--g:rgba(182,191,206,.2);--c1:#2c3039;--c2:#48505e;--tr:#c4ccd9}
 .t39{--a:#ff4655;--g:rgba(255,70,85,.24);--c1:#6e0f17;--c2:#a8141f;--tr:#ffb7be}
 .t59{--a:#ff8f2e;--g:rgba(255,143,46,.26);--c1:#6b2a08;--c2:#b84a0e;--tr:#ffd58f}
-.t99{--a:#ff2d3d;--g:rgba(255,45,61,.34);--c1:#12060a;--c2:#240c12;--tr:#ff2d3d}
+.t129{--a:#ff2d3d;--g:rgba(255,45,61,.34);--c1:#12060a;--c2:#240c12;--tr:#ff2d3d}
 .t199{--a:#ffd34d;--g:rgba(255,211,77,.3);--c1:#7a4d00;--c2:#c8870a;--tr:#ffe58a}
 .chest{display:block;margin:0 auto;width:112px;height:auto}
 .chest .shd{fill:rgba(0,0,0,.55)}
@@ -136,7 +136,7 @@ svg{display:block}
 .prev{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .prev img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--ln2);cursor:zoom-in}
 .bag .btn.red{background:var(--a);border-color:var(--a);color:#0a0a0d}
-.bag.t99 .btn.red{color:#fff}
+.bag.t129 .btn.red{color:#fff}
 .bhead{display:flex;align-items:center;gap:12px}
 .bhead .chest{width:54px;margin:0}
 .bhead b{color:var(--a)}
@@ -347,6 +347,70 @@ textarea.field{resize:vertical}
 @media (max-width:640px){.lo-t{display:none}.lo-i{display:block}.hbtn#out{padding:8px 10px}.bal{font-size:13px}}
 .field::file-selector-button{background:var(--s3);border:1px solid var(--ln2);color:var(--tx);border-radius:8px;padding:7px 12px;margin-right:10px;font-weight:600;cursor:pointer}
 input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;vertical-align:middle}
+
+/* ===== v9: thông báo đẹp hơn ===== */
+.notice{background:linear-gradient(90deg,rgba(255,45,61,.2),rgba(246,196,83,.07) 55%,rgba(255,45,61,.03));border-bottom:1px solid #3a1820}
+.nlink{display:flex;align-items:center;gap:9px}
+.nlink .nt{overflow:hidden;text-overflow:ellipsis;font-weight:600;min-width:0}
+.nlink .more{margin-left:auto;flex:none}
+.nic{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,45,61,.18);color:var(--red2);display:grid;place-items:center}
+.nic svg,.phi svg,.ai svg,.ap-ic svg{width:16px;height:16px}
+.notice .nt{color:#fff}
+.notice>.wrap>#noticeText{display:flex;align-items:center;gap:9px}
+.phi{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--red),#a3101c);color:#fff;display:grid;place-items:center;flex:none}
+.phi svg{width:22px;height:22px}
+.ph{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.ph h2{font:800 28px/1 var(--hd);text-transform:uppercase;letter-spacing:.8px}
+.ann{display:flex;gap:14px;padding:16px;border-left-width:1px;border-left-color:var(--ln);position:relative;overflow:hidden}
+.ann::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.ann.pin::before{background:var(--gold)}
+.ann.pin{background:linear-gradient(100deg,rgba(246,196,83,.08),var(--s1) 50%)}
+.ann .ai{flex:none;width:38px;height:38px;border-radius:11px;background:rgba(255,45,61,.14);color:var(--red2);display:grid;place-items:center}
+.ann.pin .ai{background:rgba(246,196,83,.14);color:var(--gold)}
+.ann .ab{min-width:0;flex:1}
+.ann .meta{font-size:12.5px;color:var(--mu)}
+/* popup */
+.annpop{padding:0;gap:0;overflow:hidden;border-color:rgba(255,45,61,.4)}
+.ap-top{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:linear-gradient(120deg,rgba(255,45,61,.28),rgba(255,45,61,.04));border-bottom:1px solid var(--ln)}
+.ap-ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--red),#a3101c);color:#fff;display:grid;place-items:center;flex:none}
+.ap-ic svg{width:21px;height:21px}
+.ap-tt{flex:1;min-width:0}
+.ap-tt b{display:block;font:800 22px/1 var(--hd);text-transform:uppercase;letter-spacing:1px}
+.ap-tt small{color:var(--mu);font-size:12.5px}
+.ap-list{display:grid;gap:10px;padding:14px 16px;max-height:55vh;overflow:auto}
+.apf{display:flex;gap:10px;padding:0 16px 16px}
+.apf .btn{flex:1;justify-content:center}
+.api .pn{margin-bottom:6px;display:inline-block}
+.api h3{white-space:normal}
+/* ===== animation nhẹ (chỉ transform/opacity) ===== */
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes sw{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(320%) skewX(-18deg)}}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+#view>*{animation:fu .45s ease both}
+#view>*:nth-child(2){animation-delay:.06s}#view>*:nth-child(3){animation-delay:.12s}#view>*:nth-child(4){animation-delay:.18s}#view>*:nth-child(n+5){animation-delay:.24s}
+.card,.bag,.tile,.qa>*,.perks>*,.annlist>*,.mbag,.rk{animation:fu .5s ease both}
+:is(.card,.bag,.tile,.qa>*,.perks>*,.annlist>*,.mbag,.rk):nth-child(2){animation-delay:.05s}
+:is(.card,.bag,.tile,.qa>*,.perks>*,.annlist>*,.mbag,.rk):nth-child(3){animation-delay:.1s}
+:is(.card,.bag,.tile,.qa>*,.perks>*,.annlist>*,.mbag,.rk):nth-child(4){animation-delay:.15s}
+:is(.card,.bag,.tile,.qa>*,.perks>*,.annlist>*,.mbag,.rk):nth-child(5){animation-delay:.2s}
+:is(.card,.bag,.tile,.qa>*,.perks>*,.annlist>*,.mbag,.rk):nth-child(n+6){animation-delay:.25s}
+.hero-art .chest{animation:fl 4s ease-in-out infinite}
+.hero-art .chest .sp,.chest .sp{animation:tw 2.2s ease-in-out infinite}
+.chest .sp:nth-of-type(2){animation-delay:1s}
+.veil.on{animation:fi .2s ease both}
+.veil.on .modal{animation:pop .32s cubic-bezier(.2,.9,.3,1.2) both}
+.btn.red,.hbtn.red{position:relative;overflow:hidden}
+.hero-cta .btn.red::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:rgba(255,255,255,.22);transform:translateX(-120%) skewX(-18deg);animation:sw 3.6s ease-in-out infinite}
+.dot,.newb{animation:pu 1.6s ease-in-out infinite}
+.card,.bag,.tile,.mbag{transition:transform .2s ease}
+.card:hover,.bag:hover,.tile:hover,.mbag:hover{transform:translateY(-4px)}
+.btn:active{transform:scale(.97)}
+@media (max-width:900px){.card:hover,.bag:hover,.tile:hover,.mbag:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -493,7 +557,7 @@ function frontHtml(avail,games){
    sword:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4l6-1-1 6-9 9-3-3zM5 16l3 3M4 20l3-3"/></svg>'};
   var h='<section class="hero"><div class="hero-in"><span class="eyebrow">'+esc(NAME)+'</span><h1>'+h1+'</h1><p>'+esc(window.BANNER_SUB||"Nạp ví, chọn acc, nhận thông tin liền tay")+'</p>'+
    '<div class="hero-cta"><button class="btn red lg" data-go="list">Xem acc đang bán</button><button class="btn lg ghost" data-tab="blind">Mở túi mù</button></div>'+
-   '<div class="stats"><div><b>'+avail.length+'</b><span>Acc đang bán</span></div><div><b>'+sold+'</b><span>Acc đã bán</span></div><div><b>Giao ngay</b><span>Sau khi mua</span></div></div></div>'+
+   '<div class="stats"><div><b data-n="'+avail.length+'">'+avail.length+'</b><span>Acc đang bán</span></div><div><b data-n="'+sold+'">'+sold+'</b><span>Acc đã bán</span></div><div><b>Giao ngay</b><span>Sau khi mua</span></div></div></div>'+
    '<div class="hero-art t199">'+chest(199000)+'</div></section>';
   h+='<div class="qa">'+
    '<button class="qcard" data-tab="blind"><i>'+ic.gift+'</i><span><b>Túi mù từ 9K</b>Chọn acc bất ngờ</span></button>'+
@@ -508,7 +572,7 @@ function frontHtml(avail,games){
 function rankRows(n){
   return board.slice(0,n).map(function(r,i){return '<div class="rk r'+(i+1)+'"><span class="n">'+(i+1)+'</span><span class="who">'+esc(r.display)+'</span><span class="amt">'+vnd(r.total)+'</span></div>'}).join("");
 }
-var BAGS=[[9000,"Túi nhỏ","Thường"],[39000,"Túi vừa","Hiếm"],[59000,"Túi lớn","Cực hiếm"],[99000,"Túi VIP","Huyền thoại"],[199000,"Túi siêu VIP","Thần thoại"]];
+var BAGS=[[9000,"Túi nhỏ","Thường"],[39000,"Túi vừa","Hiếm"],[59000,"Túi lớn","Cực hiếm"],[129000,"Túi VIP","Huyền thoại"],[199000,"Túi siêu VIP","Thần thoại"]];
 function stockOf(t){var r=blindStock.find(function(x){return Number(x.tier)===t});return r?Number(r.remaining):0}
 function prevStrip(t){
   var l=blindPrev.filter(function(x){return Number(x.tier)===t&&x.image_url&&x.image_url.indexOf("https://")===0}).slice(0,6);
@@ -516,7 +580,7 @@ function prevStrip(t){
   return '<div class="prevlbl">Có thể nhận được</div><div class="prev">'+l.map(function(x){return '<img src="'+esc(x.image_url)+'" alt="" loading="lazy" data-zoom="'+esc(x.image_url)+'">'}).join("")+'</div>';
 }
 function chest(t){
-  var spark=t>=99000?'<path class="sp" d="M100 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="sp" d="M14 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>':'';
+  var spark=t>=129000?'<path class="sp" d="M100 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="sp" d="M14 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>':'';
   return '<svg class="chest" viewBox="0 0 120 112" aria-hidden="true"><ellipse class="shd" cx="60" cy="104" rx="42" ry="6"/><path class="lid" d="M14 46C14 26 34 12 60 12s46 14 46 34z"/><rect class="body" x="14" y="46" width="92" height="52" rx="6"/><rect class="trim" x="12" y="42" width="96" height="9" rx="2"/><rect class="trim" x="30" y="14" width="9" height="84" rx="2"/><rect class="trim" x="81" y="14" width="9" height="84" rx="2"/><rect class="lock" x="49" y="40" width="22" height="26" rx="5"/><circle class="key" cx="60" cy="52" r="4"/><rect class="key" x="58" y="53" width="4" height="9" rx="1"/><circle class="rv" cx="22" cy="58" r="2.5"/><circle class="rv" cx="98" cy="58" r="2.5"/><circle class="rv" cx="22" cy="86" r="2.5"/><circle class="rv" cx="98" cy="86" r="2.5"/>'+spark+'</svg>';
 }
 function renderBlind(){
@@ -590,6 +654,16 @@ function renderShop(){
   $("view").innerHTML=(isFront?frontHtml(avail,games):"")+'<div class="layout">'+side+main+'</div>';
   $("sort").onchange=function(){sort=this.value;renderShop()};
   $("rangeSel").onchange=function(){range=this.value;renderShop()};
+  if(isFront)countUp();
+}
+function countUp(){
+  var els=document.querySelectorAll(".stats b[data-n]");
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  Array.prototype.forEach.call(els,function(el){
+    var n=parseInt(el.dataset.n,10)||0;if(rm||n<2)return;var t0=null;
+    function st(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}
+    el.textContent="0";requestAnimationFrame(st);
+  });
 }
 async function renderMine(){
   $("view").innerHTML='<p class="empty">Đang tải...</p>';
@@ -618,8 +692,8 @@ function showAnnPop(){
   if(annShown||!anns.length)return;annShown=true;
   var list=anns.slice(0,3);
   var v=document.createElement("div");v.className="veil on";v.id="annVeil";
-  v.innerHTML='<div class="modal annpop" role="dialog" aria-label="Thông báo"><div class="aph"><span class="apb">THÔNG BÁO</span><button type="button" class="apx" aria-label="Đóng">×</button></div>'+
-   list.map(function(a){return '<div class="api'+(a.pinned?' pin':'')+'"><h3>'+(a.pinned?'📌 ':'')+esc(a.title)+'</h3>'+(a.body?'<p>'+esc(a.body).replace(/\n/g,"<br>")+'</p>':'')+'<small>'+ago(a.created_at)+'</small></div>'}).join("")+
+  v.innerHTML='<div class="modal annpop" role="dialog" aria-label="Thông báo"><div class="ap-top"><span class="ap-ic">'+MEGAI+'</span><div class="ap-tt"><b>Thông báo</b><small>Tin mới từ '+esc(window.SHOP_NAME||"shop")+'</small></div><button type="button" class="apx" aria-label="Đóng">×</button></div><div class="ap-list">'+
+   list.map(function(a){return '<div class="api'+(a.pinned?' pin':'')+'">'+(a.pinned?'<span class="pn">GHIM</span>':'')+'<h3>'+esc(a.title)+'</h3>'+(a.body?'<p>'+esc(a.body).replace(/\n/g,"<br>")+'</p>':'')+'<small>'+ago(a.created_at)+'</small></div>'}).join("")+'</div>'+
    '<div class="apf">'+(anns.length>3?'<button type="button" class="btn apall">Xem tất cả</button>':'')+'<button type="button" class="btn red apok">Đã hiểu</button></div></div>';
   document.body.appendChild(v);
   function close(){markAnn();renderTabs();renderNotice();v.remove()}
@@ -696,16 +770,19 @@ async function loadCardHist(fresh){
   if(pend){cardTimer=setTimeout(async function(){var p0=profile?profile.balance:0;await loadCardHist();var pr=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();if(pr.data){profile=pr.data;renderMe()}},6000)}
   else if(!fresh){var pr2=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();if(pr2.data&&profile&&pr2.data.balance!==profile.balance){profile=pr2.data;renderMe()}}
 }
+var MEGAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg>';
+var PINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg>';
 function renderNotice(){
-  var a=anns[0];
-  if(a){$("noticeText").innerHTML='<button type="button" data-tab="ann" class="nlink"><b>Thông báo:</b> '+esc(a.title)+(annNew()?' <span class="newb">MỚI</span>':'')+' <span class="more">Xem tất cả ›</span></button>'}
-  else $("noticeText").innerHTML="<b>Thông báo:</b> "+esc(window.NOTICE||"");
+  var a=anns[0],mi='<span class="nic">'+MEGAI+'</span>',nb=document.querySelector(".notice");
+  if(a){$("noticeText").innerHTML='<button type="button" data-tab="ann" class="nlink">'+mi+'<span class="nt">'+esc(a.title)+'</span>'+(annNew()?'<span class="newb">MỚI</span>':'')+'<span class="more">Xem tất cả &rsaquo;</span></button>'}
+  else $("noticeText").innerHTML=mi+'<span class="nt">'+esc(window.NOTICE||"")+'</span>';
+  if(nb)nb.style.display=(a||window.NOTICE)?"":"none";
 }
 function renderAnn(){
-  var h='<div class="box"><h2>Bảng thông báo</h2><p class="meta">Tin mới nhất từ admin: cập nhật acc, túi mù, khuyến mãi.</p></div>';
+  var h='<div class="ph"><span class="phi">'+MEGAI+'</span><div><h2>Bảng thông báo</h2><p class="meta">Tin mới nhất từ admin: cập nhật acc, túi mù, khuyến mãi.</p></div></div>';
   if(!anns.length)h+='<p class="empty">Chưa có thông báo nào.</p>';
   h+='<div class="annlist">'+anns.map(function(a,i){
-    return '<article class="ann'+(a.pinned?' pin':'')+'"><div class="ah">'+(a.pinned?'<span class="pn">GHIM</span>':'')+(i===0&&!a.pinned?'<span class="pn nw">MỚI</span>':'')+'<h3>'+esc(a.title)+'</h3></div>'+(a.body?'<p>'+esc(a.body).replace(/\n/g,"<br>")+'</p>':'')+'<div class="meta">'+ago(a.created_at)+'</div>'+((profile&&profile.is_admin)?'<button class="btn" data-delann="'+a.id+'">Xóa</button>':'')+'</article>';
+    return '<article class="ann'+(a.pinned?' pin':'')+'"><div class="ai">'+(a.pinned?PINI:MEGAI)+'</div><div class="ab"><div class="ah">'+(a.pinned?'<span class="pn">GHIM</span>':'')+(i===0&&!a.pinned?'<span class="pn nw">MỚI</span>':'')+'<h3>'+esc(a.title)+'</h3></div>'+(a.body?'<p>'+esc(a.body).replace(/\n/g,"<br>")+'</p>':'')+'<div class="meta">'+ago(a.created_at)+'</div>'+((profile&&profile.is_admin)?'<button class="btn" data-delann="'+a.id+'">Xóa</button>':'')+'</div></article>';
   }).join("")+'</div>';
   $("view").innerHTML=h;
 }
@@ -736,7 +813,7 @@ async function renderAdmin(){
    '<button class="btn red" type="submit">Đăng bán</button></form>';
   h+='<form class="box form" id="annForm"><h2>Đăng thông báo</h2><input class="field" id="at" placeholder="Tiêu đề (vd Có acc mới, giảm giá túi mù)" required maxlength="120"><textarea class="field" id="ab" rows="3" placeholder="Nội dung (không bắt buộc)"></textarea><label class="meta"><input type="checkbox" id="ap"> Ghim lên đầu</label><button class="btn red" type="submit">Đăng thông báo</button></form>';
   h+='<form class="box form" id="blindForm"><h2>Thêm acc vào túi mù</h2>'+
-   '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="39000">Túi 39.000đ</option><option value="59000">Túi 59.000đ</option><option value="99000">Túi 99.000đ</option><option value="199000">Túi 199.000đ</option></select>'+
+   '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="39000">Túi 39.000đ</option><option value="59000">Túi 59.000đ</option><option value="129000">Túi 129.000đ</option><option value="199000">Túi 199.000đ</option></select>'+
    '<input class="field" id="bg" placeholder="Game">'+
    '<input class="field" id="bn" placeholder="Tên acc" required>'+
    '<textarea class="field" id="bd" rows="2" placeholder="Mô tả ngắn"></textarea>'+
