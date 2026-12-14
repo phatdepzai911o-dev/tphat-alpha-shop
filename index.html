@@ -499,7 +499,7 @@ async function refresh(){
   var an=await sb.from("announcements").select("*").order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(50);anns=an.error?[]:(an.data||[]);renderNotice();
   var se=await sb.from("app_settings").select("*");var sm={};(se.data||[]).forEach(function(x){sm[x.key]=x.value});cardOn=sm.card_enabled==="true";cardRate=parseInt(sm.card_rate,10)||80;
   var bp=await sb.rpc("get_blind_previews");blindPrev=bp.error?[]:(bp.data||[]);
-  if(tab==="admin"&&!(profile&&profile.is_admin))tab="shop";
+  if(tab==="admin"&&!(profile&&(profile.is_admin||profile.is_staff)))tab="shop";
   if(tab==="mine"&&!user)tab="shop";
   renderMe();renderTabs();render();showAnnPop();
 }
@@ -516,7 +516,7 @@ function renderTabs(){
   var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"],["farm","Cày thuê"],["ann","Thông báo"+(annNew()?' <i class="dot"></i>':'')]];
   if(user)t.push(["mine","Acc đã mua"],["log","Lịch sử ví"]);
   if(user&&(cardOn||(profile&&profile.is_admin)))t.splice(1,0,["card","Nạp thẻ"]);
-  if(profile&&profile.is_admin)t.push(["admin","Quản lý"]);
+  if(profile&&(profile.is_admin||profile.is_staff))t.push(["admin","Quản lý"]);
   $("tabs").innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>'}).join("");
 }
 function render(){
@@ -794,12 +794,13 @@ async function addAnn(e){
 }
 async function renderAdmin(){
   $("view").innerHTML='<p class="empty">Đang tải...</p>';
-  var u=await sb.from("profiles").select("id,email,balance,is_admin,created_at").order("created_at",{ascending:false});
+  var u=await sb.from("profiles").select("id,email,balance,is_admin,is_staff,created_at").order("created_at",{ascending:false});
   var users=u.data||[];
   var bi=await sb.from("blind_items").select("id,tier,game,name,sold").order("created_at",{ascending:false});
   var bitems=bi.data||[];
+  var ADM=!!(profile&&profile.is_admin);
   var h='<div class="box"><h2>Tài khoản thành viên ('+users.length+')</h2>'+(users.map(function(x){
-    return '<div class="row"><div><b>'+esc(x.email)+'</b> '+(x.is_admin?'<span class="tagadm">admin</span>':'')+'<div class="price" style="font-size:15px">'+vnd(x.balance)+'</div></div>'+
+    return '<div class="row"><div><b>'+esc(x.email)+'</b> '+(x.is_admin?'<span class="tagadm">admin</span>':(x.is_staff?'<span class="tagadm">quản lý</span>':''))+'<div class="price" style="font-size:15px">'+vnd(x.balance)+'</div></div>'+
     '<div class="inline"><label for="a'+esc(x.id)+'" style="position:absolute;left:-9999px">Số tiền</label><input class="field" id="a'+esc(x.id)+'" type="number" inputmode="numeric" placeholder="vd 9000"><button class="btn red" data-topup="'+esc(x.id)+'">Cộng / trừ</button><button class="btn" data-ulog="'+esc(x.id)+'" data-em="'+esc(x.email)+'">Lịch sử</button></div></div>';
   }).join("")||'<p class="empty">Chưa có ai đăng ký.</p>')+'</div>';
   h+='<form class="box form" id="addForm"><h2>Đăng bán acc mới</h2>'+
@@ -811,8 +812,8 @@ async function renderAdmin(){
    '<input class="field" id="pp" type="number" inputmode="numeric" min="0" placeholder="Giá (đ), vd 9000" required>'+
    '<textarea class="field" id="ps" rows="3" placeholder="Tài khoản | mật khẩu (chỉ người mua mới thấy)" required></textarea>'+
    '<button class="btn red" type="submit">Đăng bán</button></form>';
-  h+='<form class="box form" id="annForm"><h2>Đăng thông báo</h2><input class="field" id="at" placeholder="Tiêu đề (vd Có acc mới, giảm giá túi mù)" required maxlength="120"><textarea class="field" id="ab" rows="3" placeholder="Nội dung (không bắt buộc)"></textarea><label class="meta"><input type="checkbox" id="ap"> Ghim lên đầu</label><button class="btn red" type="submit">Đăng thông báo</button></form>';
-  h+='<form class="box form" id="blindForm"><h2>Thêm acc vào túi mù</h2>'+
+  if(ADM)h+='<form class="box form" id="annForm"><h2>Đăng thông báo</h2><input class="field" id="at" placeholder="Tiêu đề (vd Có acc mới, giảm giá túi mù)" required maxlength="120"><textarea class="field" id="ab" rows="3" placeholder="Nội dung (không bắt buộc)"></textarea><label class="meta"><input type="checkbox" id="ap"> Ghim lên đầu</label><button class="btn red" type="submit">Đăng thông báo</button></form>';
+  if(ADM)h+='<form class="box form" id="blindForm"><h2>Thêm acc vào túi mù</h2>'+
    '<label for="bt" class="meta">Loại túi</label><select class="field" id="bt"><option value="9000">Túi 9.000đ</option><option value="39000">Túi 39.000đ</option><option value="59000">Túi 59.000đ</option><option value="129000">Túi 129.000đ</option><option value="199000">Túi 199.000đ</option></select>'+
    '<input class="field" id="bg" placeholder="Game">'+
    '<input class="field" id="bn" placeholder="Tên acc" required>'+
@@ -820,15 +821,15 @@ async function renderAdmin(){
    '<label for="bf" class="meta">Ảnh acc (hiện ở túi để khách xem trước, tên và mật khẩu vẫn ẩn)</label><input class="field" id="bf" type="file" accept="image/*">'+
    '<textarea class="field" id="bs" rows="3" placeholder="Tài khoản | mật khẩu" required></textarea>'+
    '<button class="btn red" type="submit">Thêm vào túi</button></form>';
-  h+='<div class="box"><h2>Kho túi mù ('+bitems.filter(function(x){return !x.sold}).length+' còn)</h2>'+(bitems.map(function(x){
+  if(ADM)h+='<div class="box"><h2>Kho túi mù ('+bitems.filter(function(x){return !x.sold}).length+' còn)</h2>'+(bitems.map(function(x){
     return '<div class="row"><div><b>'+esc(x.name)+'</b><div class="meta">'+esc(x.game)+' · Túi '+vnd(x.tier)+' · '+(x.sold?'đã mở':'còn')+'</div></div>'+(x.sold?'':'<button class="btn" data-delbag="'+x.id+'">Xóa</button>')+'</div>';
   }).join("")||'<p class="empty">Kho túi mù đang trống.</p>')+'</div>';
-  h+='<div class="box"><h2>Tất cả acc ('+products.length+')</h2>'+products.map(function(p){
+  if(ADM)h+='<div class="box"><h2>Tất cả acc ('+products.length+')</h2>'+products.map(function(p){
     return '<div class="row"><div><b>#'+p.id+' '+esc(p.name)+'</b><div class="meta">'+esc(p.game)+' · '+vnd(p.price)+' · '+(p.sold?'đã bán':'đang bán')+'</div></div>'+(p.sold?'':'<button class="btn" data-del="'+p.id+'">Xóa</button>')+'</div>';
   }).join("")+'</div>';
   $("view").innerHTML=h;
   $("addForm").onsubmit=addProduct;
-  $("blindForm").onsubmit=addBlind;$("annForm").onsubmit=addAnn;
+  if(ADM){$("blindForm").onsubmit=addBlind;$("annForm").onsubmit=addAnn}
 }
 async function uploadImg(f){
   var blob=await shrink(f),name=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
