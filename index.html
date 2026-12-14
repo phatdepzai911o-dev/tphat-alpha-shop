@@ -411,6 +411,8 @@ input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;vertical-ali
 .btn:active{transform:scale(.97)}
 @media (max-width:900px){.card:hover,.bag:hover,.tile:hover,.mbag:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.histpop{width:min(440px,100%)}
+.btn.gold{border-color:rgba(246,196,83,.5);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -792,6 +794,7 @@ async function addAnn(e){
   if(r.error){note("Lỗi: "+r.error.message+" (đã chạy update-announce.sql chưa?)");return}
   note("Đã đăng thông báo","ok");await refresh();
 }
+function staffBtn(x){return x.is_admin?'':'<button class="btn'+(x.is_staff?'':' gold')+'" data-staff="'+esc(x.id)+'" data-on="'+(x.is_staff?0:1)+'" data-em="'+esc(x.email)+'">'+(x.is_staff?'Thu quyền':'Cấp quyền QL')+'</button>'}
 async function renderAdmin(){
   $("view").innerHTML='<p class="empty">Đang tải...</p>';
   var u=await sb.from("profiles").select("id,email,balance,is_admin,is_staff,created_at").order("created_at",{ascending:false});
@@ -799,9 +802,11 @@ async function renderAdmin(){
   var bi=await sb.from("blind_items").select("id,tier,game,name,sold").order("created_at",{ascending:false});
   var bitems=bi.data||[];
   var ADM=!!(profile&&profile.is_admin);
-  var h='<div class="box"><h2>Tài khoản thành viên ('+users.length+')</h2>'+(users.map(function(x){
+  var staffs=users.filter(function(x){return x.is_staff&&!x.is_admin});
+  var h=ADM?'<div class="box"><h2>Người quản lý ('+staffs.length+')</h2><p class="meta">Quản lý chỉ được cộng tiền (tối đa 2 triệu/lần) và đăng bán acc. Cấp hoặc thu quyền ngay ở đây.</p>'+(staffs.map(function(x){return '<div class="row"><div><b>'+esc(x.email)+'</b> <span class="tagadm">quản lý</span></div>'+staffBtn(x)+'</div>'}).join("")||'<p class="empty">Chưa có người quản lý. Bấm "Cấp quyền QL" ở thành viên bên dưới.</p>')+'</div>':'';
+  h+='<div class="box"><h2>Tài khoản thành viên ('+users.length+')</h2>'+(users.map(function(x){
     return '<div class="row"><div><b>'+esc(x.email)+'</b> '+(x.is_admin?'<span class="tagadm">admin</span>':(x.is_staff?'<span class="tagadm">quản lý</span>':''))+'<div class="price" style="font-size:15px">'+vnd(x.balance)+'</div></div>'+
-    '<div class="inline"><label for="a'+esc(x.id)+'" style="position:absolute;left:-9999px">Số tiền</label><input class="field" id="a'+esc(x.id)+'" type="number" inputmode="numeric" placeholder="vd 9000"><button class="btn red" data-topup="'+esc(x.id)+'">Cộng / trừ</button><button class="btn" data-ulog="'+esc(x.id)+'" data-em="'+esc(x.email)+'">Lịch sử</button></div></div>';
+    '<div class="inline"><label for="a'+esc(x.id)+'" style="position:absolute;left:-9999px">Số tiền</label><input class="field" id="a'+esc(x.id)+'" type="number" inputmode="numeric" placeholder="vd 9000"><button class="btn red" data-topup="'+esc(x.id)+'">Cộng / trừ</button>'+(ADM?staffBtn(x):'')+'<button class="btn" data-ulog="'+esc(x.id)+'" data-em="'+esc(x.email)+'">Lịch sử</button></div></div>';
   }).join("")||'<p class="empty">Chưa có ai đăng ký.</p>')+'</div>';
   h+='<form class="box form" id="addForm"><h2>Đăng bán acc mới</h2>'+
    '<input class="field" id="pg" placeholder="Game (vd Liên Quân)" required>'+
@@ -928,9 +933,18 @@ document.addEventListener("click",async function(e){
     var ur=await sb.from("wallet_log").select("*").eq("user_id",d.ulog).order("created_at",{ascending:false}).limit(100);
     if(ur.error){note(ur.error.message);return}
     var uv=document.createElement("div");uv.className="veil on";
-    uv.innerHTML='<div class="modal annpop"><div class="aph"><span class="apb">Lịch sử ví</span><button type="button" class="apx" aria-label="Đóng">×</button></div><p class="meta">'+esc(d.em||"")+'</p>'+logRows(ur.data||[])+'</div>';
+    uv.innerHTML='<div class="modal histpop"><div class="aph"><span class="apb">Lịch sử ví</span><button type="button" class="apx" aria-label="Đóng">×</button></div><p class="meta">'+esc(d.em||"")+'</p>'+logRows(ur.data||[])+'</div>';
     document.body.appendChild(uv);
     uv.querySelector(".apx").onclick=function(){uv.remove()};uv.onclick=function(e){if(e.target===uv)uv.remove()};
+  }
+  else if(d.staff){
+    var on=d.on==="1";
+    var okk=await ask(on?"Cấp quyền quản lý?":"Thu quyền quản lý?",(on?"Cho phép ":"Thu quyền của ")+d.em+(on?" cộng tiền cho khách và đăng bán acc.":" . Người này sẽ không còn vào được mục Quản lý."),on?"Cấp quyền":"Thu quyền");
+    if(!okk)return;
+    t.disabled=true;
+    var rs=await sb.rpc("admin_set_staff",{p_user:d.staff,p_on:on});
+    if(rs.error){note(rs.error.message+". Bạn đã chạy update-staff-admin.sql chưa?");t.disabled=false;return}
+    note(on?"Đã cấp quyền quản lý.":"Đã thu quyền quản lý.","good");await refresh();
   }
   else if(d.topup){
     var amt=parseInt($("a"+d.topup).value,10);
