@@ -750,7 +750,7 @@ async function submitCard(e){
   var tel=$("ct").value,amt=parseInt($("ca").value,10),s=$("cs").value.trim(),c=$("cc").value.trim();
   if(!await ask("Xác nhận nạp thẻ",tel+" "+vnd(amt)+"\nBạn nhận: "+vnd(Math.floor(amt*cardRate/100))+"\nKiểm tra kỹ loại thẻ và mệnh giá.","Nạp thẻ"))return;
   var b=$("cbtn");b.disabled=true;b.textContent="Đang gửi...";
-  var r=await sb.functions.invoke("card-submit",{body:{telco:tel,amount:amt,serial:s,code:c}});
+  var r=await sb.functions.invoke("swift-service",{body:{telco:tel,amount:amt,serial:s,code:c}});
   b.disabled=false;b.textContent="Nạp thẻ";
   if(r.error||!r.data){note("Không gửi được thẻ. Thử lại sau.");return}
   if(!r.data.ok){note(r.data.message||"Lỗi");return}
