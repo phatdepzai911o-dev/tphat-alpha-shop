@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07070a">
-<title>Alpha Shop - Mua acc game</title>
+<title>Alpha Shop - Mua acc game giá tốt, giao ngay</title>
+<meta name="description" content="Alpha Shop - mua bán tài khoản game uy tín. Nạp ví, chọn acc, nhận thông tin ngay sau khi mua. Hỗ trợ qua Zalo.">
+<meta property="og:title" content="Alpha Shop - Mua acc game giá tốt, giao ngay">
+<meta property="og:description" content="Mua acc game, túi mù, cày thuê. Nạp ví, nhận thông tin ngay.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e0111f'/%3E%3Cpath d='M36 8L16 36h14l-4 20 22-30H34z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
@@ -413,6 +418,161 @@ input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;vertical-ali
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .histpop{width:min(440px,100%)}
 .btn.gold{border-color:rgba(246,196,83,.5);color:var(--gold)}
+
+/* ===== v10: giao diện mới ===== */
+.hero2{position:relative;overflow:hidden;margin:18px 0 14px;border:1px solid #2c161b;border-radius:24px;background:radial-gradient(560px 320px at 90% 0%,rgba(255,45,61,.38),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(246,196,83,.07),transparent 70%),linear-gradient(135deg,#180a0e,#0a0a0f 70%)}
+.hero2::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 2px,transparent 2px 18px);pointer-events:none}
+.hero2-in{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;padding:44px 44px 26px}
+.hero2 h1{font:800 clamp(36px,5.4vw,66px)/.96 var(--hd);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 12px}
+.hero2 h1 em{font-style:normal;color:var(--red)}
+.hero2 .hb p{color:#c3c3cf;font-size:16.5px;max-width:500px}
+.tr{list-style:none;margin:22px 0 0;padding:0;display:flex;gap:10px 22px;flex-wrap:wrap}
+.tr li{display:flex;align-items:center;gap:8px;color:#d6d6e0;font-size:13.5px;font-weight:500}
+.tr svg{width:18px;height:18px;color:var(--red2)}
+.hero2 .stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;border-top:1px solid #2a1a1f;background:rgba(0,0,0,.28)}
+.hero2 .stats>div{padding:16px 20px;border-right:1px solid #2a1a1f}
+.hero2 .stats>div:last-child{border-right:0}
+.hero2 .stats b{font:800 30px/1 var(--hd);letter-spacing:.5px}
+.hero2 .hero-art{display:grid}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:18px;background:var(--s1);border:1px solid var(--ln);border-radius:16px}
+.step i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 20px/1 var(--hd);font-style:normal;background:linear-gradient(145deg,#ff4452,#b3101f);color:#fff}
+.step b{display:block;margin-bottom:2px}
+.step span{color:var(--mu);font-size:13.5px}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+/* thẻ acc mới */
+.card .cv{all:unset;display:flex;flex-direction:column;cursor:pointer;flex:1;box-sizing:border-box}
+.card .cv .pic{width:100%}
+.cv .cb{display:flex;flex-direction:column;gap:6px;padding:14px 14px 8px;flex:1}
+.cv .ct{font-size:15px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px;color:var(--tx)}
+.cv:hover .ct{color:#fff}
+.cv:focus-visible{outline:2px solid var(--red2);outline-offset:-2px}
+.cf{padding:6px 14px 14px;display:flex;flex-direction:column;gap:10px}
+/* skeleton */
+.sk .pic{background:var(--s2)}
+.sk .cb i{display:block;height:14px;border-radius:6px;background:var(--s2)}
+.sk .cb i.s{width:60%}
+.sk-h{height:26px;width:170px;border-radius:8px;background:var(--s2);margin:34px 0 14px}
+.sk,.sk-h{animation:pu2 1.2s ease-in-out infinite}
+@keyframes pu2{0%,100%{opacity:1}50%{opacity:.5}}
+/* chi tiết acc */
+.crumb{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--mu);font-size:13.5px}
+.crumb .btn{padding:8px 14px}
+.crumb svg{width:16px;height:16px}
+.pd{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.pd-img{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center}
+.pd-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.pd-img .wm{position:absolute;font:800 200px/1 var(--hd);color:rgba(255,255,255,.12)}
+.soldtag{position:absolute;inset:auto auto 14px 14px;background:#000a;border:1px solid var(--ln2);border-radius:8px;padding:6px 12px;font-weight:800;letter-spacing:1px}
+.pd-info{display:flex;flex-direction:column;gap:14px;padding:6px 0}
+.gchip{align-self:flex-start;background:rgba(255,45,61,.1);border:1px solid rgba(255,45,61,.4);color:var(--red2);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700}
+.pd-info h1{font:800 clamp(26px,3.4vw,38px)/1.12 var(--hd);letter-spacing:.4px}
+.pd-price{font:800 clamp(38px,5vw,52px)/1 var(--hd);color:var(--red2);letter-spacing:.5px}
+.pd-desc{white-space:pre-wrap;color:#cdcdd8;line-height:1.65;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.need2{background:rgba(246,196,83,.08);border:1px solid rgba(246,196,83,.3);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#e6dcc0}
+.need2 a,.need2 .link{color:var(--gold);font-weight:700}
+.link{all:unset;cursor:pointer;color:var(--red2);text-decoration:underline}
+.trust{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.trust li{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--mu)}
+.trust svg{flex:none;width:22px;height:22px;color:var(--red2);margin-top:1px}
+.trust b{display:block;color:var(--tx);font-size:14px}
+.pd-info .btn svg{width:16px;height:16px}
+/* hỗ trợ */
+.help{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;margin-top:14px}
+.hq details{background:var(--s1);border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.hq summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.hq summary::-webkit-details-marker{display:none}
+.hq summary::after{content:"+";color:var(--red2);font-size:22px;line-height:1}
+.hq details[open] summary::after{content:"\2212"}
+.hq details[open]{border-color:rgba(255,45,61,.4)}
+.hq p{padding:0 18px 16px;color:#c3c3cf;line-height:1.65}
+.panel.need{padding-bottom:16px}
+.panel.need p{padding:12px 16px 12px;color:var(--mu);font-size:13.5px}
+.panel.need .btn{width:calc(100% - 32px);margin:0 16px}
+.notes{margin:0;padding:12px 16px 0 34px;color:var(--mu);font-size:13.5px;display:grid;gap:6px}
+.hc{display:grid;gap:14px;position:sticky;top:70px}
+/* xác nhận mua + mở túi */
+.cfimg{width:100%;max-height:34vh;object-fit:cover;border-radius:12px}
+.cfn{font-weight:700;font-size:16px;line-height:1.35}
+.cfr{display:flex;justify-content:space-between;gap:10px;color:var(--mu);font-size:14px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.cfr b{color:var(--tx)}
+.cfr.tot{border-bottom:0}
+.cfr.tot b{color:var(--ok)}
+.opening{display:grid;justify-items:center;gap:10px;padding:18px 0 8px;text-align:center;color:var(--mu)}
+.opening .chest{width:150px;animation:shake .5s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.reveal{display:grid;gap:12px;animation:pop .4s cubic-bezier(.2,.9,.3,1.2) both}
+.reveal h2{color:var(--gold)}
+/* footer */
+.foot{background:linear-gradient(180deg,#050508,#030304)}
+.fcols{grid-template-columns:1.5fr 1fr 1.2fr}
+.foot a{text-decoration:none;font-weight:600}
+.fcopy{border-top:1px solid var(--ln);margin-top:22px;padding-top:16px;font-size:13px}
+.nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+@media (max-width:900px){
+  .hero2-in{grid-template-columns:1fr;padding:30px 22px 18px}
+  .hero2 .hero-art{display:none}
+  .hero2 .stats{grid-template-columns:repeat(2,1fr)}
+  .hero2 .stats>div:nth-child(2){border-right:0}
+  .hero2 .stats>div:nth-child(-n+2){border-bottom:1px solid #2a1a1f}
+  .grid.g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .pd{grid-template-columns:1fr}
+  .help{grid-template-columns:1fr}
+  .hc{position:static}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cv .cb{padding:10px 10px 6px}
+  .cv .ct{font-size:13.5px;min-height:36px}
+  .cf{padding:4px 10px 10px}
+  .cf .price{font-size:22px}
+  .cf .btn{padding:9px 8px;font-size:13px}
+  .pd-info .btn.lg{padding:15px}
+}
+.ph{margin-top:22px}
+@media (max-width:640px){.ph h2{font-size:24px}.ph{margin-top:18px}}
+
+/* ===== v11: hoàn thiện ===== */
+.hero2 h1 em{background:linear-gradient(90deg,#ff4452,#ff8a5b 60%,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{background:rgba(255,45,61,.1)}
+.card .pic img{transition:transform .35s ease}
+.card:hover .pic img{transform:scale(1.05)}
+.card .cv .pic::before{content:"Xem chi tiết";position:absolute;z-index:3;left:50%;bottom:12px;transform:translate(-50%,8px);opacity:0;background:rgba(8,8,12,.85);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:opacity .2s,transform .2s}
+.card:hover .cv .pic::before{opacity:1;transform:translate(-50%,0)}
+.card .pic .code{display:none}
+.cv .desc{color:#8e8e9d}
+.price::after{content:"";display:block;width:34px;height:3px;border-radius:3px;background:var(--red);margin-top:8px;opacity:.8}
+.cf .price::after{display:none}
+.sh h2{position:relative}
+.sh .more,.more{background:none;border:0;color:var(--red2);font-weight:600;font-size:14px;padding:0}
+.more:hover{color:#fff}
+.badges{border-top:1px solid var(--ln);background:#06060a;margin-top:34px}
+.badges .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:22px;padding-bottom:22px}
+.bd{display:flex;gap:12px;align-items:center;color:var(--mu);font-size:13px}
+.bd svg{flex:none;width:30px;height:30px;color:var(--red2)}
+.bd b{display:block;color:var(--tx);font-size:14px}
+.foot{margin-top:0}
+.fl{all:unset;display:block;cursor:pointer;margin:0 0 8px;color:#c3c3cf;font-weight:500;box-sizing:border-box}
+.fl:hover{color:#fff;text-decoration:underline}
+.fcols .btn{margin-top:6px}
+.foot a.btn{color:#fff}
+#toTop{position:fixed;right:16px;bottom:84px;z-index:55;width:42px;height:42px;border-radius:50%;background:var(--s3);border:1px solid var(--ln2);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+#toTop.on{opacity:1;transform:none;pointer-events:auto}
+#toTop svg{width:20px;height:20px}
+.bnav{display:none}
+@media (max-width:900px){.badges .wrap{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  body{padding-bottom:68px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0a0a0f;border-top:1px solid var(--ln2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bnav button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:#8a8a99;font-size:11px;font-weight:600;cursor:pointer;border-radius:10px;box-sizing:border-box}
+  .bnav button svg{width:22px;height:22px}
+  .bnav button[aria-pressed="true"]{color:var(--red2)}
+  .zfab{bottom:84px!important}
+  #toTop{bottom:146px;right:20px}
+  .badges .wrap{gap:16px 10px}
+  .bd{font-size:12px}.bd svg{width:24px;height:24px}
+}
 </style>
 </head>
 <body>
@@ -436,11 +596,13 @@ input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;vertical-ali
   <main id="view"></main>
 </div>
 
+<section class="badges"><div class="wrap"><div class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Giao ngay</b>Nhận thông tin sau khi mua</span></div><div class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Hỗ trợ đổi acc lỗi</b>Quay video để được hỗ trợ</span></div><div class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg><span><b>Ví minh bạch</b>Lịch sử cộng trừ tiền rõ ràng</span></div><div class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Hỗ trợ Zalo</b>Trả lời nhanh mỗi ngày</span></div></div></section>
 <footer class="foot"><div class="wrap"><div class="fcols">
-<div><b id="footName"></b><p>Mua bán tài khoản game. Nạp ví, chọn acc, nhận thông tin ngay sau khi mua.</p></div>
-<div><h4>Dịch vụ</h4><p>Acc game</p><p>Túi mù</p><p>Cày thuê Blox Kid</p></div>
-<div><h4>Hỗ trợ</h4><p>Bảo hành, đổi acc lỗi</p><p>Quay video khi nhận acc để được hỗ trợ</p><p id="footContact"></p></div>
+<div><b id="footName"></b><p>Mua bán tài khoản game. Nạp ví, chọn acc, nhận thông tin ngay sau khi mua.</p><a class="btn red" href="https://zalo.me/0362168287" target="_blank" rel="noopener">Chat Zalo với admin</a></div>
+<div><h4>Dịch vụ</h4><button class="fl" data-tab="shop">Acc game</button><button class="fl" data-tab="blind">Túi mù</button><button class="fl" data-tab="farm">Cày thuê Blox Kid</button><button class="fl" data-tab="top">Top nạp</button></div>
+<div><h4>Hỗ trợ</h4><button class="fl" data-tab="help">Câu hỏi thường gặp</button><button class="fl" data-tab="ann">Thông báo</button><p>Quay video khi nhận acc để được hỗ trợ</p><p id="footContact"></p></div>
 </div><div class="fcopy"><span id="footYear"></span></div></div></footer>
+<nav class="bnav" id="bnav" aria-label="Điều hướng nhanh"></nav>
 
 <div class="veil" id="veil">
   <form class="modal" id="authForm">
@@ -916,14 +1078,16 @@ document.addEventListener("click",async function(e){
   if(d.slide!==undefined){var trk=$("track");if(trk){trk.scrollTo({left:Number(d.slide)*trk.clientWidth,behavior:"smooth"})}}
   else if(d.go){var ge=$(d.go);if(ge)ge.scrollIntoView({behavior:"smooth",block:"start"})}
   else if(d.copy!==undefined){try{await navigator.clipboard.writeText(d.copy);note("Đã sao chép","good")}catch(err){note("Không sao chép được, hãy chọn và copy thủ công")}}
-  else if(d.tab){tab=d.tab;bagTier=null;note("");if(tab==="ann")markAnn();if(tab!=="card"&&cardTimer){clearTimeout(cardTimer);cardTimer=null}renderTabs();render()}
-  else if(d.game){game=d.game;renderShop()}
+  else if(d.tab){if(location.hash)history.replaceState(null,"",location.pathname+location.search);tab=d.tab;bagTier=null;note("");if(tab==="ann")markAnn();if(tab!=="card"&&cardTimer){clearTimeout(cardTimer);cardTimer=null}renderTabs();render()}
+  else if(d.view){pdId=Number(d.view);tab="pd";window.__navd=true;location.hash="acc-"+pdId}
+  else if(d.back){if(window.__navd&&history.length>1)history.back();else{tab="shop";location.hash="";renderTabs();render()}}
+  else if(d.game){if(tab!=="shop"){tab="shop";if(location.hash)history.replaceState(null,"",location.pathname+location.search);renderTabs()}game=d.game;renderShop()}
   else if(d.range){range=d.range;renderShop()}
   else if(d.login){openAuth(false)}
   else if(d.buy){
     var p=products.find(function(x){return x.id==d.buy});
     if(!p)return;
-    if(!await ask("Xác nhận mua",p.name+"\nGiá: "+vnd(p.price)+"\nSố dư sau khi mua: "+vnd((profile?profile.balance:0)-p.price),"Mua ngay"))return;
+    if(!await confirmBuy(p.name,p.price,p))return;
     t.disabled=true;
     var r=await sb.rpc("buy_product",{p_id:p.id});
     if(r.error){note(r.error.message);await refresh();return}
@@ -959,7 +1123,7 @@ document.addEventListener("click",async function(e){
   else if(d.bagbuy){
     var bt=bagTier;
     var cardEl=t.closest("article"),nm=cardEl&&cardEl.querySelector("h4")?cardEl.querySelector("h4").textContent:"acc này";
-    if(!await ask("Xác nhận mua",nm+"\nGiá: "+vnd(bt)+"\nSố dư sau khi mua: "+vnd((profile?profile.balance:0)-bt),"Mua ngay"))return;
+    if(!await confirmBuy(nm,bt,null))return;
     t.disabled=true;
     var rbb=await sb.rpc("buy_blind_item",{p_id:Number(d.bagbuy)});
     if(rbb.error){note(rbb.error.message);await refresh();return}
@@ -992,7 +1156,192 @@ document.addEventListener("click",async function(e){
     await refresh();
   }
 });
-$("logoLink").onclick=function(e){e.preventDefault();tab="shop";game="Tất cả";range="all";sort="new";q="";$("q").value="";bagTier=null;note("");renderTabs();render();window.scrollTo(0,0)};
+$("logoLink").onclick=function(e){e.preventDefault();if(location.hash)history.replaceState(null,"",location.pathname+location.search);tab="shop";game="Tất cả";range="all";sort="new";q="";$("q").value="";bagTier=null;note("");renderTabs();render();window.scrollTo(0,0)};
+/* ===== v10: giao diện mới ===== */
+var pdId=null,hashDone=false;
+var IC={
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C9 9 7 7.5 8 6c1.5-1.5 4 .5 4 3zM12 9c3 0 5-1.5 4-3-1.5-1.5-4 .5-4 3z"/></svg>',
+ crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+ sword:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4l6-1-1 6-9 9-3-3zM5 16l3 3M4 20l3-3"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+ cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h3l2 12h10l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+function zaloUrl(){var u=String(window.CONTACT_URL||"");return u.indexOf("https://")===0?u:"https://zalo.me/0362168287"}
+function buyBtn(p,big){
+  var c=big?" lg":"";
+  if(p.sold)return '<button class="btn full'+c+'" disabled>Đã bán</button>';
+  if(!user)return '<button class="btn red full'+c+'" data-login="1">Đăng nhập để mua</button>';
+  if(!profile||profile.balance<p.price)return '<button class="btn full'+c+'" disabled>Thiếu '+vnd(p.price-(profile?profile.balance:0))+'</button>';
+  return '<button class="btn red full'+c+'" data-buy="'+p.id+'">Mua ngay</button>';
+}
+function cardHtml(p){
+  return '<article class="card"><button class="cv" data-view="'+p.id+'" aria-label="Xem chi tiết '+esc(p.name)+'">'+pic(p)+'<span class="cb"><span class="ct">'+esc(p.name)+'</span><span class="desc">'+esc(p.description)+'</span></span></button>'+
+   '<div class="cf"><div class="price">'+vnd(p.price)+'</div><div class="buy">'+buyBtn(p,false)+'</div></div></article>';
+}
+function skel(){
+  var s='';for(var i=0;i<6;i++)s+='<div class="card sk"><div class="pic"></div><div class="cb"><i></i><i class="s"></i></div></div>';
+  return '<div class="sk-h"></div><div class="grid">'+s+'</div>';
+}
+function renderTabs(){
+  var t=[["shop","Cửa hàng"],["blind","Túi mù"],["top","Top nạp"],["farm","Cày thuê"],["ann","Thông báo"+(annNew()?' <i class="dot"></i>':'')],["help","Hỗ trợ"]];
+  if(user)t.push(["mine","Acc đã mua"],["log","Lịch sử ví"]);
+  if(user&&(cardOn||(profile&&profile.is_admin)))t.splice(1,0,["card","Nạp thẻ"]);
+  if(profile&&(profile.is_admin||profile.is_staff))t.push(["admin","Quản lý"]);
+  var cur=tab==="pd"?"shop":tab;
+  $("tabs").innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'}).join("");
+}
+function render(){
+  if(!sb){$("view").innerHTML="";return}
+  if(!hashDone){hashDone=true;var hm=location.hash.match(/^#acc-(\d+)$/);if(hm){pdId=Number(hm[1]);tab="pd"}}
+  if(tab==="shop")renderShop();else if(tab==="pd")renderDetail();else if(tab==="help")renderHelp();else if(tab==="top")renderTop();else if(tab==="blind")renderBlind();else if(tab==="mine")renderMine();else if(tab==="ann")renderAnn();else if(tab==="farm")renderFarm();else if(tab==="log")renderLog();else if(tab==="card")renderCard();else renderAdmin();
+}
+function frontHtml(avail,games){
+  var sold=products.filter(function(p){return p.sold}).length;
+  var ttl=String(window.BANNER_TITLE||"Acc game giá tốt, giao ngay"),parts=ttl.split(/,\s*/);
+  var h1=esc(parts[0])+(parts.length>1?'<br><em>'+esc(parts.slice(1).join(", "))+'</em>':'');
+  var h='<section class="hero2"><div class="hero2-in"><div class="hb"><span class="eyebrow">'+esc(NAME)+'</span><h1>'+h1+'</h1><p>'+esc(window.BANNER_SUB||"Nạp ví, chọn acc, nhận thông tin liền tay")+'</p>'+
+   '<div class="hero-cta"><button class="btn red lg" data-go="list">Xem acc đang bán</button><button class="btn lg ghost" data-tab="blind">Mở túi mù</button></div>'+
+   '<ul class="tr"><li>'+IC.shield+'Hỗ trợ đổi acc lỗi</li><li>'+IC.bolt+'Giao ngay sau khi mua</li><li>'+IC.wallet+'Thanh toán bằng ví</li></ul></div>'+
+   '<div class="hero-art t199">'+chest(199000)+'</div></div>'+
+   '<div class="stats"><div><b data-n="'+avail.length+'">'+avail.length+'</b><span>Acc đang bán</span></div><div><b data-n="'+sold+'">'+sold+'</b><span>Acc đã bán</span></div><div><b data-n="'+games.length+'">'+games.length+'</b><span>Game</span></div><div><b>24/7</b><span>Hỗ trợ qua Zalo</span></div></div></section>';
+  h+='<div class="qa">'+
+   '<button class="qcard" data-tab="blind"><i>'+IC.gift+'</i><span><b>Túi mù từ 9K</b>Chọn acc bất ngờ</span></button>'+
+   '<button class="qcard" data-tab="top"><i>'+IC.crown+'</i><span><b>Top nạp</b>Bảng xếp hạng thành viên</span></button>'+
+   '<button class="qcard" data-tab="farm"><i>'+IC.sword+'</i><span><b>Cày thuê</b>Dịch vụ Blox Kid</span></button></div>';
+  h+='<div class="sh"><h2>Mua acc trong 3 bước</h2><button class="more" data-tab="help">Hướng dẫn chi tiết &rsaquo;</button></div><div class="steps">'+
+   '<div class="step"><i>1</i><div><b>Tạo tài khoản</b><span>Đăng ký bằng email, mất chưa tới 1 phút.</span></div></div>'+
+   '<div class="step"><i>2</i><div><b>Nạp tiền vào ví</b><span>'+(cardOn?'Nạp thẻ cào hoặc nhắn Zalo cho admin.':'Nhắn Zalo cho admin để được cộng tiền.')+'</span></div></div>'+
+   '<div class="step"><i>3</i><div><b>Chọn acc và nhận ngay</b><span>Thông tin đăng nhập hiện ở mục Acc đã mua.</span></div></div></div>';
+  var fresh=avail.slice(0,4);
+  if(fresh.length)h+='<div class="sh"><h2>Mới đăng</h2><button class="more" data-go="list">Xem tất cả &rsaquo;</button></div><div class="grid g4">'+fresh.map(cardHtml).join("")+'</div>';
+  var cheap=avail.slice().sort(function(a,b){return a.price-b.price}).slice(0,4);
+  if(avail.length>4)h+='<div class="sh"><h2>Giá tốt</h2></div><div class="grid g4">'+cheap.map(cardHtml).join("")+'</div>';
+  if(games.length)h+='<div class="sh"><h2>Danh mục game</h2></div><div class="tiles">'+games.map(function(g){return '<button class="tile" data-game="'+esc(g)+'"><i style="background:'+gc(g)+'">'+esc(g.charAt(0))+'</i>'+esc(g)+'</button>'}).join("")+'</div>';
+  if(blindStock.length)h+='<div class="sh"><h2>Túi mù</h2><button class="more" data-tab="blind">Xem tất cả &rsaquo;</button></div><div class="mini">'+BAGS.map(function(bb){var t=bb[0];return '<button class="mbag t'+(t/1000)+'" data-tab="blind">'+chest(t)+'<b>'+vnd(t)+'</b><small>'+bb[2]+' · còn '+stockOf(t)+'</small></button>'}).join("")+'</div>';
+  h+='<div class="sh"><h2>Cày thuê</h2></div>'+farmCard('<button class="btn red" data-tab="farm">Xem chi tiết</button>');
+  return h;
+}
+function renderShop(){
+  var avail=products.filter(function(p){return !p.sold});
+  var games=avail.map(function(p){return p.game}).filter(function(v,i,a){return a.indexOf(v)===i});
+  if(game!=="Tất cả"&&games.indexOf(game)<0)game="Tất cả";
+  var rg=RANGES.find(function(r){return r[0]===range});
+  var list=avail.filter(function(p){
+    return (game==="Tất cả"||p.game===game)&&p.price>=rg[2]&&p.price<rg[3]&&(p.name+" "+p.description+" "+p.game+" "+p.id).toLowerCase().indexOf(q.toLowerCase())>-1;
+  });
+  if(sort==="asc")list.sort(function(a,b){return a.price-b.price});
+  if(sort==="desc")list.sort(function(a,b){return b.price-a.price});
+  var side='<aside class="side"><div class="panel"><h3>Danh mục game</h3>'+
+    '<button class="opt" data-game="Tất cả" aria-pressed="'+(game==="Tất cả")+'"><span>Tất cả</span><small>'+avail.length+'</small></button>'+
+    games.map(function(g){var n=avail.filter(function(p){return p.game===g}).length;return '<button class="opt" data-game="'+esc(g)+'" aria-pressed="'+(g===game)+'"><span>'+esc(g)+'</span><small>'+n+'</small></button>'}).join("")+
+    '</div>'+(board.length?'<div class="panel"><h3>Top nạp</h3>'+rankRows(5)+'</div>':'')+'<div class="panel need"><h3>Cần hỗ trợ?</h3><p>Nhắn admin qua Zalo, trả lời nhanh.</p><a class="btn red full" href="'+esc(zaloUrl())+'" target="_blank" rel="noopener">Chat Zalo</a></div></aside>';
+  var chips='<div class="chips">'+["Tất cả"].concat(games).map(function(g){return '<button class="chip" data-game="'+esc(g)+'" aria-pressed="'+(g===game)+'">'+esc(g)+'</button>'}).join("")+'</div>';
+  var isFront=game==="Tất cả"&&!q&&range==="all"&&sort==="new";
+  var main='<section id="list"><div class="sh"><h2>'+(isFront?"Tất cả acc":"Kết quả")+'</h2></div>'+chips+'<div class="panel bar"><span>Tìm thấy <b>'+list.length+'</b> acc</span><div class="sel">'+
+    '<select id="rangeSel" aria-label="Khoảng giá">'+RANGES.map(function(r){return '<option value="'+r[0]+'"'+(r[0]===range?" selected":"")+'>'+r[1]+'</option>'}).join("")+'</select>'+
+    '<select id="sort" aria-label="Sắp xếp"><option value="new"'+(sort==="new"?" selected":"")+'>Mới nhất</option><option value="asc"'+(sort==="asc"?" selected":"")+'>Giá thấp đến cao</option><option value="desc"'+(sort==="desc"?" selected":"")+'>Giá cao đến thấp</option></select></div></div>';
+  if(!list.length)main+='<div class="panel empty">Chưa có acc phù hợp.</div>';
+  else main+='<div class="grid">'+list.map(cardHtml).join("")+'</div>';
+  main+='</section>';
+  $("view").innerHTML=(isFront?frontHtml(avail,games):"")+'<div class="layout">'+side+main+'</div>';
+  $("sort").onchange=function(){sort=this.value;renderShop()};
+  $("rangeSel").onchange=function(){range=this.value;renderShop()};
+  if(isFront)countUp();
+}
+function renderDetail(){
+  var p=products.find(function(x){return x.id===pdId});
+  if(!p){$("view").innerHTML='<div class="box empty">Không tìm thấy acc này.<br><br><button class="btn red" data-back="1">Về cửa hàng</button></div>';return}
+  var img=p.image_url&&p.image_url.indexOf("https://")===0?'<img src="'+esc(p.image_url)+'" alt="" referrerpolicy="no-referrer" data-zoom="'+esc(p.image_url)+'" onerror="this.remove()">':"";
+  var link=location.origin+location.pathname+"#acc-"+p.id;
+  var need='';
+  if(!p.sold&&user&&profile&&profile.balance<p.price)need='<div class="need2">Số dư của bạn: <b>'+vnd(profile.balance)+'</b>. Cần nạp thêm <b>'+vnd(p.price-profile.balance)+'</b> '+(cardOn?'<button class="link" data-tab="card">Nạp thẻ</button> hoặc ':'')+'<a href="'+esc(zaloUrl())+'" target="_blank" rel="noopener">nhắn Zalo</a>.</div>';
+  var rel=products.filter(function(x){return !x.sold&&x.id!==p.id&&x.game===p.game}).slice(0,4);
+  var h='<div class="crumb"><button class="btn" data-back="1">'+IC.back+'Quay lại</button><span>'+esc(p.game)+' · Mã #'+p.id+'</span></div>'+
+   '<div class="pd"><div class="pd-img" style="background:'+gc(p.game)+'"><span class="wm">'+esc(String(p.game||"?").charAt(0))+'</span>'+img+(p.sold?'<span class="soldtag">ĐÃ BÁN</span>':'')+'</div>'+
+   '<div class="pd-info"><span class="gchip">'+esc(p.game)+'</span><h1>'+esc(p.name)+'</h1><div class="pd-price">'+vnd(p.price)+'</div>'+
+   '<div class="pd-desc">'+(p.description?esc(p.description):'Chưa có mô tả.')+'</div>'+need+
+   '<div class="pd-buy">'+buyBtn(p,true)+'</div>'+
+   '<ul class="trust"><li>'+IC.bolt+'<span><b>Giao ngay</b>Thông tin đăng nhập hiện ở mục Acc đã mua</span></li><li>'+IC.shield+'<span><b>Hỗ trợ khi có lỗi</b>Quay video từ lúc mới mua rồi liên hệ Zalo</span></li><li>'+IC.wallet+'<span><b>Thanh toán bằng ví</b>Trừ tiền tự động, có lịch sử rõ ràng</span></li></ul>'+
+   '<button class="btn full" data-copy="'+esc(link)+'">'+IC.link+'Sao chép link acc này</button></div></div>';
+  if(rel.length)h+='<div class="sh"><h2>Acc cùng game</h2></div><div class="grid g4">'+rel.map(cardHtml).join("")+'</div>';
+  $("view").innerHTML=h;window.scrollTo(0,0);
+}
+function renderHelp(){
+  var faq=[
+   ["Mua acc như thế nào?","Đăng ký hoặc đăng nhập, nạp tiền vào ví, chọn acc rồi bấm Mua ngay. Hệ thống tự trừ tiền và giao thông tin đăng nhập cho bạn."],
+   ["Nạp tiền vào ví bằng cách nào?",(cardOn?"Bạn nạp thẻ cào ở mục Nạp thẻ (tiền vào ví tự động), hoặc nhắn admin qua Zalo để được cộng tiền.":"Bạn nhắn admin qua Zalo, admin sẽ cộng tiền vào ví cho bạn.")],
+   ["Tôi xem thông tin acc đã mua ở đâu?","Vào mục Acc đã mua. Thông tin đăng nhập hiện ngay sau khi mua và có nút Sao chép."],
+   ["Acc có vấn đề thì làm sao?","Hãy quay video màn hình từ lúc mới mua acc rồi đăng nhập, sau đó gửi cho admin qua Zalo để được hỗ trợ."],
+   ["Túi mù hoạt động ra sao?","Mỗi loại túi có một mức giá cố định. Bạn có thể xem danh mục acc trong túi và chọn acc muốn mua, hoặc để hệ thống mở ngẫu nhiên một acc. Acc nhận được lưu ở mục Acc đã mua."],
+   ["Xem lịch sử cộng trừ tiền ở đâu?","Vào mục Lịch sử ví. Mọi lần cộng, trừ tiền, mua acc hay nạp thẻ đều được ghi lại kèm số dư sau giao dịch."],
+   ["Top nạp được tính thế nào?","Bảng xếp theo tổng tiền bạn đã nạp vào ví. Nạp càng nhiều, thứ hạng càng cao."]
+  ];
+  var h='<div class="ph"><span class="phi">'+IC.chat+'</span><div><h2>Hỗ trợ và hướng dẫn</h2><p class="meta">Câu hỏi thường gặp và cách liên hệ admin.</p></div></div>'+
+   '<div class="help"><div class="hq">'+faq.map(function(f,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join("")+'</div>'+
+   '<aside class="hc"><div class="panel need"><h3>Liên hệ admin</h3><p>Nhắn Zalo để nạp tiền, hỏi acc hoặc nhờ hỗ trợ.</p><a class="btn red full" href="'+esc(zaloUrl())+'" target="_blank" rel="noopener">Chat Zalo</a></div>'+
+   '<div class="panel need"><h3>Lưu ý khi nhận acc</h3><ul class="notes"><li>Quay video từ lúc mới mua acc.</li><li>Đăng nhập và đổi mật khẩu sớm.</li><li>Gặp lỗi, gửi video cho admin qua Zalo.</li></ul></div></aside></div>';
+  $("view").innerHTML=h;
+}
+function confirmBuy(name,price,p){return new Promise(function(res){
+  var bal=profile?profile.balance:0;
+  var img=p&&p.image_url&&p.image_url.indexOf("https://")===0?'<img class="cfimg" src="'+esc(p.image_url)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'';
+  $("resBox").innerHTML='<h2>Xác nhận mua</h2>'+img+'<div class="cfn">'+esc(name)+'</div>'+
+   '<div class="cfr"><span>Giá</span><b>'+vnd(price)+'</b></div><div class="cfr"><span>Số dư hiện tại</span><b>'+vnd(bal)+'</b></div><div class="cfr tot"><span>Số dư sau khi mua</span><b>'+vnd(bal-price)+'</b></div>'+
+   '<div class="askbtn"><button class="btn" id="cfNo">Hủy</button><button class="btn red" id="cfYes">Xác nhận mua</button></div>';
+  $("resVeil").classList.add("on");
+  function done(v){$("resVeil").classList.remove("on");res(v)}
+  $("cfNo").onclick=function(){done(false)};$("cfYes").onclick=function(){done(true)};
+})}
+function showResult(r,tier){
+  var ri=r.image_url&&r.image_url.indexOf("https://")===0?'<img class="resimg" src="'+esc(r.image_url)+'" alt="">':"";
+  $("resBox").innerHTML='<div class="opening">'+chest(tier)+'<p>Đang mở túi...</p></div>';
+  $("resVeil").classList.add("on");
+  setTimeout(function(){
+    if(!$("resVeil").classList.contains("on"))return;
+    $("resBox").innerHTML='<div class="reveal"><h2>Bạn nhận được</h2>'+ri+'<div><b>'+esc(r.name)+'</b><div class="meta">'+esc(r.game)+' · Túi '+vnd(tier)+'</div></div>'+
+     (r.description?'<div class="desc" style="-webkit-line-clamp:unset">'+esc(r.description)+'</div>':'')+
+     '<div class="secret">'+esc(r.login_info)+'</div><div class="meta">Đã lưu ở mục Acc đã mua.</div>'+
+     '<div class="askbtn"><button class="btn" data-copy="'+esc(r.login_info)+'">Sao chép</button><button class="btn red" id="resClose">Đóng</button></div></div>';
+    $("resClose").onclick=function(){$("resVeil").classList.remove("on")};
+  },1000);
+}
+window.addEventListener("hashchange",function(){
+  var m=location.hash.match(/^#acc-(\d+)$/);
+  if(m){pdId=Number(m[1]);tab="pd";renderTabs();render()}
+  else if(tab==="pd"){tab="shop";renderTabs();render()}
+});
+if($("view"))$("view").innerHTML=skel();
+
+/* ===== v11: thanh dưới (mobile), nút lên đầu trang ===== */
+IC.home='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>';
+IC.up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14l6-6 6 6"/></svg>';
+function renderBnav(){
+  var b=$("bnav");if(!b)return;
+  var cur=tab==="pd"?"shop":tab;
+  var it=[["shop","Cửa hàng",IC.home],["blind","Túi mù",IC.gift],[cardOn||(profile&&profile.is_admin)?"card":"top",cardOn||(profile&&profile.is_admin)?"Nạp thẻ":"Top nạp",cardOn||(profile&&profile.is_admin)?IC.wallet:IC.crown],[user?"mine":"login",user?"Của tôi":"Đăng nhập",IC.user],["help","Hỗ trợ",IC.chat]];
+  if(!user&&it[2][0]==="card")it[2]=["top","Top nạp",IC.crown];
+  b.innerHTML=it.map(function(x){
+    var a=x[0]==="login"?'data-login="1"':'data-tab="'+x[0]+'"';
+    return '<button '+a+' aria-pressed="'+(cur===x[0])+'">'+x[2]+'<span>'+x[1]+'</span></button>';
+  }).join("");
+}
+(function(){
+  var _rt=renderTabs;
+  renderTabs=function(){_rt();renderBnav()};
+  var up=document.createElement("button");up.id="toTop";up.type="button";up.setAttribute("aria-label","Lên đầu trang");up.innerHTML=IC.up;
+  document.body.appendChild(up);
+  up.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+  var tk=false;
+  window.addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;up.classList.toggle("on",window.scrollY>700)})},{passive:true});
+})();
+renderTabs();
+
 boot();
 </script>
 
