@@ -967,6 +967,76 @@ button.bal{cursor:pointer}
 .crumb button{border-radius:12px}
 .annlist .ann{border-radius:18px;background:#101016}
 .ph.rv,.toph{display:none}
+/* ===== v26: bot "AI", sac sao, ngau chuyen nghiep ===== */
+:root{--rd:8px}
+body{background:#060608}
+body::before{opacity:.5}
+/* banner: phang, toi, cat goc, vach do */
+.bs,.pgb{border-radius:6px;border:1px solid #23232e;background:#0b0b10!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.bs::before,.pgb::before{inset:auto;left:0;top:0;bottom:0;width:4px;background:var(--red);opacity:1}
+.bs::after,.pgb::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px)}
+.s-gold::before,.s-gold .bk{border-color:#f6c453}.s-gold::before{background:#f6c453}
+.s-blue::before{background:#ff2d3d}.s-green::before{background:#ff2d3d}
+.bk{border-radius:2px;background:transparent;border:0;border-left:2px solid var(--red);padding:2px 0 2px 8px;letter-spacing:3px;color:#ff6b78}
+.s-gold .bk{color:#f6c453;border-color:#f6c453}
+.bt h1,.pgt h1{font-weight:800;letter-spacing:1px}
+.bt h1 em{color:var(--red2)}.s-gold .bt h1 em{color:#f6c453}
+.bbtn{border-radius:4px;background:var(--red);color:#fff;box-shadow:none;text-transform:uppercase;letter-spacing:1px;font-size:13px;padding:12px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.bsw svg,.pgi svg{color:#2a2a36!important;transform:none!important}
+.bart,.pga{opacity:.95}
+.bdots i{border-radius:2px;height:3px;width:16px}.bdots i.on{width:30px;background:var(--red)}
+/* the, hop: vuong vuc hon */
+.card,.box,.farm,.gt,.qk button,.sbar,.mbag,.bag,.step,.why>div,.annlist .ann,.help>*,.wsum>div,.pd,.reel{border-radius:var(--rd)!important}
+.card{background:#0d0d12;border:1px solid #22222c}
+.card:hover{border-color:var(--red)}
+.card .pic,.pic{border-radius:0}
+.btn,.btn.red,.field,select.field,.chip,.more{border-radius:5px}
+.btn.red{background:var(--red);box-shadow:none;text-transform:uppercase;letter-spacing:.8px;font-size:13px}
+.btn.red:hover{background:#ff4452}
+.farm{background:#0d0d12!important;border-color:#22222c!important;border-left:3px solid var(--red)!important}
+/* menu nhanh phang */
+.qk button{background:#0d0d12;border:1px solid #22222c;padding:12px 4px}
+.qk i{border-radius:4px;background:transparent;border:1px solid #33333f;color:#ff4452;width:40px;height:40px}
+.qk button:hover i{background:var(--red);color:#fff;border-color:var(--red)}
+.sbar{background:#0d0d12;border-color:#22222c}
+.sbar b{font-size:26px}
+.gt i{border-radius:4px}
+/* tieu de muc */
+.sh h2{font-size:20px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.sh h2::before{width:3px;border-radius:0;top:15%;bottom:15%}
+.sh{border-bottom:1px solid #1d1d26;padding-bottom:10px;margin:34px 0 16px}
+.more{color:var(--mu);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.more:hover{color:#fff}
+/* tat bot hieu ung */
+.rv{animation:none!important}
+.hero2::before,.btn.red::after{display:none}
+.bart .chest,.pga .chest,.bag .chest,.fgem{animation:none}
+.head,.nav{background:#08080b}
+.nav button.on{color:#fff}
+#bnav{background:#08080b}
+/* ===== v27: them nua, bot "AI" ===== */
+.pic{background:#0a0a0e!important;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 12px)!important}
+.pic .wm{font-size:84px;color:rgba(255,255,255,.07);letter-spacing:2px}
+.pic::after{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,rgba(0,0,0,.55))}
+.pic .gn{border-radius:2px;background:#000;border:0;border-left:2px solid var(--red);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 8px}
+.pic .new{border-radius:2px;background:var(--red)}
+.card .price{font-size:22px;letter-spacing:.5px}
+.card .ct{font-weight:700;letter-spacing:.2px}
+.eyebrow{border-radius:2px;border:0;border-left:2px solid var(--red);background:transparent;padding:2px 0 2px 8px}
+.bag{background:#0d0d12!important;border:1px solid #22222c}
+.bag .pr{text-shadow:none}
+.bag .badge,.bag .rar,.rar{border-radius:2px}
+.mbag{background:#0d0d12;border:1px solid #22222c}
+.logo .lm,.lg i{border-radius:6px;box-shadow:none}
+.bal,.bal.pill,.acct button{border-radius:6px}
+#bnav button i{border-radius:4px}
+.fab,.chatfab,#fab{border-radius:6px;box-shadow:none}
+.tile,.gchip{border-radius:3px}
+.chip{border-radius:3px;letter-spacing:.5px}
+.pd .btn{border-radius:5px}
+.cfh,.okw{border-radius:6px}
+#resBox,.annpop,.histpop{border-radius:8px!important}
+::-webkit-scrollbar-thumb{border-radius:2px}
 </style>
 </head>
 <body>
