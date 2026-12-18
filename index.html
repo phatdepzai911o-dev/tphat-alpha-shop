@@ -943,6 +943,30 @@ button.bal{cursor:pointer}
 @media (max-width:640px){.why{grid-template-columns:1fr 1fr}.bs{min-height:210px;padding:22px 18px}.bart{width:150px}.bt{max-width:64%}.qk{grid-template-columns:repeat(3,1fr)}.qk i{width:38px;height:38px}}
 @media (min-width:901px){.bs{min-height:300px;padding:40px 48px}.bart{width:300px;right:30px;bottom:-20px}.bt{max-width:55%}.bt p{font-size:16px}.hrow>.card{flex-basis:230px}}
 @media (max-width:640px){.qk{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px}.qk::-webkit-scrollbar{display:none}.qk button{flex:0 0 76px}}
+/* ===== v25: dong bo cac muc ===== */
+.pgb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:150px;margin:16px 0 14px;padding:22px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.1)}
+.pgb::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 15%,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
+.pgt{position:relative;z-index:1;display:grid;gap:8px;justify-items:start;max-width:68%}
+.pgt h1{font:800 clamp(28px,7vw,46px)/1 var(--hd);text-transform:uppercase;letter-spacing:.5px}
+.pgt p{font-size:13.5px;color:rgba(255,255,255,.82);line-height:1.5}
+.pga{position:absolute;right:-6px;bottom:-12px;width:130px;z-index:0}
+.pga .chest{width:100%;animation:fl 4s ease-in-out infinite}
+.pga.pgi{bottom:auto;top:50%;margin-top:-52px;right:14px;width:104px}
+.pga.pgi svg{width:104px;height:104px;color:rgba(255,255,255,.9);transform:rotate(-10deg);display:block}
+@media (min-width:901px){.pgb{min-height:190px;padding:32px 40px}.pga{width:190px}.pga.pgi{width:130px;margin-top:-65px}.pga.pgi svg{width:130px;height:130px}.pgt p{font-size:15px}}
+.box,.panel,.farm,.help>*{background:#101016;border:1px solid var(--ln);border-radius:18px}
+.box>h2{font:800 20px/1 var(--hd);text-transform:uppercase;letter-spacing:.6px}
+.wsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.wsum>div{padding:12px;border-radius:14px;background:#0b0b10;border:1px solid var(--ln)}
+.wsum small{display:block;color:var(--mu);font-size:11.5px}.wsum b{font:800 18px/1.2 var(--hd)}
+.field,select.field,input.field{background:#0b0b10;border:1px solid var(--ln2);border-radius:12px}
+.farm{padding:20px;background:linear-gradient(135deg,#171a5c,#0a0a12)!important;border-color:rgba(120,130,255,.35)!important}
+.bags{gap:12px}
+.bag{border-radius:22px}
+.pd{border-radius:20px}
+.crumb button{border-radius:12px}
+.annlist .ann{border-radius:18px;background:#101016}
+.ph.rv,.toph{display:none}
 </style>
 </head>
 <body>
@@ -2162,6 +2186,48 @@ frontHtml=function(avail,games){
   }
   var _r=render;render=function(){var r=_r.apply(this,arguments);init();return r};
   init();
+})();
+
+/* ===== v25: banner đồng bộ cho mọi mục ===== */
+(function(){
+  var CFG={
+    blind:{c:"s-gold",k:"Túi mù",art:function(){return chest(129000)},keep:0},
+    farm:{c:"s-blue",k:"Dịch vụ",art:function(){return IC.sword},keep:0},
+    log:{c:"s-green",k:"Ví của bạn",art:function(){return IC.wallet},keep:1},
+    card:{c:"s-green",k:"Nạp tiền",art:function(){return IC.wallet},keep:1},
+    mine:{c:"s-red",k:"Tài khoản",art:function(){return IC.cart},keep:2,t:"Acc đã mua",p:"Thông tin đăng nhập các acc bạn đã mua."},
+    top:{c:"s-gold",k:"Bảng xếp hạng",art:function(){return IC.crown},sel:".toph",plain:1},
+    ann:{c:"s-red",k:"Bảng tin",art:function(){return IC.bolt},sel:".annbanner",plain:1,t:"Thông báo",p:"Tin mới từ admin: cập nhật acc, túi mù, khuyến mãi."},
+    help:{c:"s-blue",k:"Trung tâm",art:function(){return IC.shield},sel:".ph",plain:1,t:"Hỗ trợ và hướng dẫn",p:"Cách mua acc, nạp tiền và liên hệ admin."}
+  };
+  function banner(o,t,p){
+    var art=o.art(),isSvgChest=art.indexOf("chest")>-1;
+    return '<div class="pgb '+o.c+'"><div class="pgt"><span class="bk">'+o.k+'</span><h1>'+t+'</h1>'+(p?'<p>'+p+'</p>':'')+'</div><div class="pga'+(isSvgChest?'':' pgi')+'">'+art+'</div></div>';
+  }
+  function apply(){
+    var o=CFG[tab],v=$("view");if(!o||!v||v.querySelector(".pgb"))return;
+    var first=v.firstElementChild;if(!first)return;
+    var h,t,p;
+    if(o.sel){
+      var el=v.querySelector(o.sel);if(!el)return;
+      t=o.t||(el.querySelector("h1,h2")||{}).textContent||"";
+      var pe=el.querySelector("p");p=o.p||(pe?pe.innerHTML:"");
+      el.insertAdjacentHTML("beforebegin",banner(o,esc(t),p));el.style.display="none";
+    }else if(o.keep===2){
+      first.insertAdjacentHTML("beforebegin",banner(o,o.t,o.p));
+    }else{
+      var h2=first.querySelector("h2"),pp=first.querySelector("p.meta");
+      t=h2?h2.textContent:"";p=pp?pp.innerHTML:"";
+      var html=banner(o,esc(t),p);
+      if(o.keep===1){if(h2)h2.remove();if(pp)pp.remove();first.insertAdjacentHTML("beforebegin",html)}
+      else first.outerHTML=html;
+    }
+  }
+  var _r=render;
+  render=function(){var r=_r.apply(this,arguments);apply();return r};
+  var vw=document.getElementById("view");
+  if(vw&&window.MutationObserver)new MutationObserver(function(){apply()}).observe(vw,{childList:true});
+  apply();
 })();
 
 boot();
