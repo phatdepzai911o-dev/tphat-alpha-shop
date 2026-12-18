@@ -894,6 +894,55 @@ button.bal{cursor:pointer}
 .sh a,.sh button{font-weight:600}
 .step,.quick>*,.mini button{background:#101016}
 .rv{animation-duration:.4s}
+/* ===== v24: trang chu moi ===== */
+.bn{position:relative;margin:16px 0 14px}
+.bnt{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px}
+.bnt::-webkit-scrollbar{display:none}
+.bs{position:relative;flex:0 0 100%;scroll-snap-align:center;min-height:230px;border-radius:24px;padding:26px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.bs::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
+.s-red{background:linear-gradient(135deg,#b3101f,#4a0a12 70%,#12060a)}
+.s-gold{background:linear-gradient(135deg,#a86b06,#4a2d00 70%,#120b02)}
+.s-blue{background:linear-gradient(135deg,#3b3fd8,#171a5c 70%,#07081a)}
+.s-green{background:linear-gradient(135deg,#0d8f56,#063d26 70%,#04120b)}
+.bt{position:relative;z-index:1;max-width:62%;display:grid;gap:8px;justify-items:start}
+.bk{font:700 11px/1 var(--hd);letter-spacing:2.5px;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}
+.bt h1{font:800 clamp(30px,8vw,52px)/1 var(--hd);text-transform:uppercase;letter-spacing:.5px}
+.bt h1 em{font-style:normal;color:#ffe08a}
+.bt p{font-size:13.5px;color:rgba(255,255,255,.82)}
+.bbtn{margin-top:4px;padding:11px 20px;border-radius:12px;border:0;background:#fff;color:#111;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bbtn:active{transform:scale(.97)}
+.bart{position:absolute;right:-8px;bottom:-14px;width:190px;opacity:.98;z-index:0}
+.bart .chest{width:100%;animation:fl 4s ease-in-out infinite}
+.bsw svg{width:150px;height:150px;color:rgba(255,255,255,.9);transform:rotate(-12deg);display:block;filter:none}
+.bsw{bottom:auto;top:50%;margin-top:-75px;right:14px;width:150px}
+.bdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:3;pointer-events:none}
+.bdots i{pointer-events:auto;width:7px;height:7px;border-radius:7px;background:rgba(255,255,255,.35);transition:width .3s,background .3s;cursor:pointer}
+.bdots i.on{width:22px;background:#fff}
+.qk{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 14px}
+.qk button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:7px;padding:12px 4px;border-radius:16px;background:#101016;border:1px solid var(--ln);transition:transform .2s,border-color .2s}
+.qk button:active{transform:scale(.95)}
+.qk button:hover{border-color:rgba(255,69,82,.5)}
+.qk i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,69,82,.22),rgba(255,69,82,.06));color:#ff6b78}
+.qk i svg{width:21px;height:21px}
+.qk span{font-size:11.5px;font-weight:600;color:#d8d8e2;text-align:center}
+.sbar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ln);border-radius:16px;background:#0e0e14;margin-bottom:6px}
+.sbar>div{padding:12px 6px;text-align:center;border-right:1px solid var(--ln)}.sbar>div:last-child{border:0}
+.sbar b{display:block;font:800 24px/1 var(--hd)}.sbar span{font-size:11px;color:var(--mu)}
+.hrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}
+.hrow::-webkit-scrollbar{display:none}
+.hrow>.card{flex:0 0 min(210px,54vw);scroll-snap-align:start}
+.gts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.gt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#101016;border:1px solid var(--ln);transition:transform .2s,border-color .2s}
+.gt:hover{border-color:rgba(255,69,82,.5);transform:translateY(-2px)}
+.gt i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 22px/1 var(--hd);font-style:normal;color:#fff}
+.gt b{display:block;font-size:14.5px}.gt small{color:var(--mu);font-size:12px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.why>div{padding:16px;border-radius:16px;background:#101016;border:1px solid var(--ln);display:grid;gap:4px}
+.why i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,69,82,.12);color:#ff6b78;margin-bottom:6px}
+.why i svg{width:20px;height:20px}.why b{font-size:14.5px}.why span{font-size:12.5px;color:var(--mu)}
+@media (max-width:640px){.why{grid-template-columns:1fr 1fr}.bs{min-height:210px;padding:22px 18px}.bart{width:150px}.bt{max-width:64%}.qk{grid-template-columns:repeat(3,1fr)}.qk i{width:38px;height:38px}}
+@media (min-width:901px){.bs{min-height:300px;padding:40px 48px}.bart{width:300px;right:30px;bottom:-20px}.bt{max-width:55%}.bt p{font-size:16px}.hrow>.card{flex-basis:230px}}
+@media (max-width:640px){.qk{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px}.qk::-webkit-scrollbar{display:none}.qk button{flex:0 0 76px}}
 </style>
 </head>
 <body>
@@ -2069,6 +2118,51 @@ function showResult(r,tier){
     },650);
   },4500);
 }
+
+/* ===== v24: TRANG CHỦ MỚI ===== */
+frontHtml=function(avail,games){
+  var sold=products.filter(function(p){return p.sold}).length;
+  var ttl=String(window.BANNER_TITLE||"Acc game giá tốt, giao ngay"),parts=ttl.split(/,\s*/);
+  var t1=esc(parts[0]),t2=parts.length>1?esc(parts.slice(1).join(", ")):"Giao ngay";
+  var sub=esc(window.BANNER_SUB||"Nạp ví, chọn acc, nhận thông tin liền tay");
+  var sl=[];
+  sl.push('<div class="bs s-red"><div class="bt"><span class="bk">'+esc(NAME)+'</span><h1>'+t1+'<br><em>'+t2+'</em></h1><p>'+sub+'</p><button class="bbtn" data-go="list">Xem acc đang bán</button></div><div class="bart">'+chest(129000)+'</div></div>');
+  sl.push('<div class="bs s-gold"><div class="bt"><span class="bk">Túi mù</span><h1>Mở túi<br><em>trúng acc VIP</em></h1><p>Từ 9K, tự chọn acc trong túi bạn thích.</p><button class="bbtn" data-tab="blind">Mở túi ngay</button></div><div class="bart">'+chest(199000)+'</div></div>');
+  sl.push('<div class="bs s-blue"><div class="bt"><span class="bk">Dịch vụ</span><h1>Cày thuê<br><em>Blox Kid</em></h1><p>Cày giúp bạn, nhanh và an toàn.</p><button class="bbtn" data-tab="farm">Xem chi tiết</button></div><div class="bart bsw">'+IC.sword+'</div></div>');
+  if(cardOn)sl.push('<div class="bs s-green"><div class="bt"><span class="bk">Nạp tiền</span><h1>Nạp thẻ cào<br><em>cộng ví ngay</em></h1><p>Viettel, Mobifone, Vinaphone...</p><button class="bbtn" data-tab="card">Nạp thẻ</button></div><div class="bart bsw">'+IC.wallet+'</div></div>');
+  var h='<section class="bn"><div class="bnt" id="bnt">'+sl.join("")+'</div><div class="bdots" id="bdots">'+sl.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div></section>';
+  h+='<nav class="qk">'+
+   '<button data-tab="blind"><i>'+IC.gift+'</i><span>Túi mù</span></button>'+
+   (cardOn?'<button data-tab="card"><i>'+IC.wallet+'</i><span>Nạp thẻ</span></button>':'<button data-tab="help"><i>'+IC.shield+'</i><span>Hướng dẫn</span></button>')+
+   '<button data-tab="top"><i>'+IC.crown+'</i><span>Top nạp</span></button>'+
+   '<button data-tab="farm"><i>'+IC.sword+'</i><span>Cày thuê</span></button>'+
+   '<button data-tab="ann"><i>'+IC.bolt+'</i><span>Thông báo</span></button>'+
+   '<button data-tab="help"><i>'+IC.chat+'</i><span>Hỗ trợ</span></button></nav>';
+  h+='<div class="sbar"><div><b data-n="'+avail.length+'">'+avail.length+'</b><span>Acc đang bán</span></div><div><b data-n="'+sold+'">'+sold+'</b><span>Đã bán</span></div><div><b data-n="'+games.length+'">'+games.length+'</b><span>Game</span></div><div><b>24/7</b><span>Hỗ trợ</span></div></div>';
+  var fresh=avail.slice(0,8);
+  if(fresh.length)h+='<div class="sh"><h2>Mới đăng</h2><button class="more" data-go="list">Xem tất cả &rsaquo;</button></div><div class="hrow">'+fresh.map(cardHtml).join("")+'</div>';
+  if(games.length)h+='<div class="sh"><h2>Chọn theo game</h2></div><div class="gts">'+games.map(function(g){var n=avail.filter(function(p){return p.game===g}).length;return '<button class="gt" data-game="'+esc(g)+'"><i style="background:'+gc(g)+'">'+esc(g.charAt(0))+'</i><span><b>'+esc(g)+'</b><small>'+n+' acc</small></span></button>'}).join("")+'</div>';
+  var cheap=avail.slice().sort(function(a,b){return a.price-b.price}).slice(0,8);
+  if(avail.length>4)h+='<div class="sh"><h2>Giá tốt</h2><button class="more" data-go="list">Xem tất cả &rsaquo;</button></div><div class="hrow">'+cheap.map(cardHtml).join("")+'</div>';
+  if(blindStock.length)h+='<div class="sh"><h2>Túi mù</h2><button class="more" data-tab="blind">Xem tất cả &rsaquo;</button></div><div class="mini">'+BAGS.map(function(bb){var t=bb[0];return '<button class="mbag t'+(t/1000)+'" data-tab="blind">'+chest(t)+'<b>'+vnd(t)+'</b><small>'+bb[2]+' · còn '+stockOf(t)+'</small></button>'}).join("")+'</div>';
+  return h;
+};
+(function(){
+  var timer=0;
+  function init(){
+    clearInterval(timer);
+    var t=document.getElementById("bnt");if(!t)return;
+    var dots=document.querySelectorAll("#bdots i"),idx=0,hold=false;
+    function go(i){var s=t.children[i];if(s)t.scrollTo({left:s.offsetLeft-t.offsetLeft,behavior:"smooth"})}
+    t.addEventListener("scroll",function(){var w=t.children[0].offsetWidth+12;idx=Math.round(t.scrollLeft/w);dots.forEach(function(d,k){d.classList.toggle("on",k===idx)})},{passive:true});
+    ["touchstart","pointerdown","mouseenter"].forEach(function(ev){t.addEventListener(ev,function(){hold=true},{passive:true})});
+    ["touchend","mouseleave"].forEach(function(ev){t.addEventListener(ev,function(){setTimeout(function(){hold=false},3000)},{passive:true})});
+    dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});
+    timer=setInterval(function(){if(!t.isConnected){clearInterval(timer);return}if(hold||document.hidden)return;idx=(idx+1)%t.children.length;go(idx)},4500);
+  }
+  var _r=render;render=function(){var r=_r.apply(this,arguments);init();return r};
+  init();
+})();
 
 boot();
 </script>
