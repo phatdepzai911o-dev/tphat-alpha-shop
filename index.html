@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07070a">
-<title>Alpha Shop - Mua acc game giá tốt, giao ngay</title>
-<meta name="description" content="Alpha Shop - mua bán tài khoản game uy tín. Nạp ví, chọn acc, nhận thông tin ngay sau khi mua. Hỗ trợ qua Zalo.">
-<meta property="og:title" content="Alpha Shop - Mua acc game giá tốt, giao ngay">
+<title>Tphat Alpha - Mua acc game giá tốt, giao ngay</title>
+<meta name="description" content="Tphat Alpha - mua bán tài khoản game uy tín. Nạp ví, chọn acc, nhận thông tin ngay sau khi mua. Hỗ trợ qua Zalo.">
+<meta property="og:title" content="Tphat Alpha - Mua acc game giá tốt, giao ngay">
 <meta property="og:description" content="Mua acc game, túi mù, cày thuê. Nạp ví, nhận thông tin ngay.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e0111f'/%3E%3Cpath d='M36 8L16 36h14l-4 20 22-30H34z' fill='%23fff'/%3E%3C/svg%3E">
@@ -1122,14 +1122,38 @@ body::before{opacity:.5}
 .bag .cube3{margin:16px auto 34px}
 .bart{right:26px;bottom:44px}
 .pga{right:26px}
-@media (max-width:640px){.bart .cube3{--s:92px!important}}
+/* ===== v30 ===== */
+#intro{position:fixed;inset:0;z-index:1200;background:#030305;display:grid;place-items:center;transition:opacity .6s,visibility .6s;overflow:hidden}
+#intro.out{opacity:0;visibility:hidden}
+#intro .rayw{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 65%);mask-image:radial-gradient(circle,#000 0,transparent 65%);opacity:0;animation:fi .6s .3s forwards}
+#intro .rays{animation:rot 6s linear infinite;opacity:.6;background:repeating-conic-gradient(from 0deg,#ff2d55 0 4deg,transparent 4deg 14deg)}
+#intro .sw{animation-delay:.6s}#intro .sw.s2{animation-delay:.75s}#intro .sw.s3{animation-delay:.9s}
+#intro .bflash{animation:bfl .6s .6s ease-out both;opacity:0}
+.ilogo{position:relative;display:grid;justify-items:center;gap:12px;z-index:2}
+.iname{display:flex;font:800 clamp(38px,12vw,84px)/1 var(--hd);letter-spacing:4px;color:#fff;text-shadow:0 0 30px #ff2d55,0 0 70px #ff2d55}
+.iname span{display:inline-block;opacity:0;transform:translateY(60px) scale(2.2);animation:islam .5s cubic-bezier(.2,1.2,.3,1) forwards}
+@keyframes islam{to{opacity:1;transform:none}}
+.ilogo small{font:700 12px/1 var(--hd);letter-spacing:5px;color:#ffb300;opacity:0;animation:fi .6s 1.1s forwards}
+.iline{display:block;width:min(260px,60vw);height:3px;background:linear-gradient(90deg,transparent,#ff2d55,#ffb300,transparent);transform:scaleX(0);animation:ob .7s .9s forwards}
+.burst i{will-change:transform}
+#wipe{position:fixed;top:0;bottom:0;left:-40%;width:40%;z-index:250;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,45,85,.35),rgba(255,179,0,.5),transparent);transform:skewX(-18deg);animation:wp .6s ease-out forwards}
+@keyframes wp{to{left:120%}}
+.orb{position:absolute;z-index:1;pointer-events:none}
+.orb.o1{right:150px;top:30px;animation:fl 3s ease-in-out infinite}
+.orb.o2{right:14px;top:76px;animation:fl 2.4s ease-in-out .5s infinite}
+.orb .cglow,.orb .csh{display:none}
+@media (min-width:901px){.orb.o1{right:260px;top:40px}.orb.o2{right:30px;top:120px}}
+@media (max-width:640px){.bart>.cube3{--s:92px!important}}
+.orb.o1{right:-20px;top:-40px}.orb.o2{left:-8px;top:-12px;right:auto}
+@media (min-width:901px){.orb.o1{right:-30px;top:-50px}.orb.o2{left:-20px;top:-20px;right:auto}}
+@media (max-width:440px){.logo b{font-size:17px;letter-spacing:.5px}.acct .btn,.acct button.btn{padding:9px 11px;font-size:13px}.logo .lm{width:30px;height:30px}}
 </style>
 </head>
 <body>
 <a class="zfab" id="zfab" href="https://zalo.me/0362168287" target="_blank" rel="noopener" aria-label="Chat Zalo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Zalo</a>
 <div class="topbar"><div class="wrap"><span id="contactTop"></span><span class="tb-r">Giao acc ngay sau khi mua · Thanh toán bằng ví</span></div></div>
 <header class="head"><div class="wrap">
-  <a class="logo" href="#" id="logoLink"><span class="lm"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><span class="lt"><b id="logo">ALPHA SHOP</b><small>Acc game uy tín</small></span></a>
+  <a class="logo" href="#" id="logoLink"><span class="lm"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><span class="lt"><b id="logo">TPHAT ALPHA</b><small>Acc game uy tín</small></span></a>
   <form class="search" id="searchForm">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <label for="q" style="position:absolute;left:-9999px">Tìm acc</label>
@@ -1181,7 +1205,7 @@ function vnd(n){return Number(n).toLocaleString("vi-VN")+"đ"}
 var sb=null,user=null,profile=null,products=[],board=[],blindStock=[],blindPrev=[],bagTier=null,tab="shop",game="Tất cả",range="all",sort="new",q="",signup=false;
 var RANGES=[["all","Tất cả mức giá",0,Infinity],["r1","Dưới 50.000đ",0,50000],["r2","50.000đ - 200.000đ",50000,200000],["r3","200.000đ - 500.000đ",200000,500000],["r4","Trên 500.000đ",500000,Infinity]];
 
-var NAME=window.SHOP_NAME||"ALPHA SHOP";
+window.SHOP_NAME="TPHAT ALPHA";var NAME=window.SHOP_NAME;
 document.title=NAME+" - Mua acc game";
 $("logo").textContent=NAME;
 $("footName").textContent=NAME;$("footYear").textContent="© "+new Date().getFullYear()+" "+NAME+". Bảo lưu mọi quyền.";
@@ -2411,6 +2435,55 @@ function cube(t,s){
   var vw=document.getElementById("view");
   if(vw&&window.MutationObserver)new MutationObserver(upgrade).observe(vw,{childList:true,subtree:true});
   upgrade();
+})();
+
+/* ===== v30: mở màn điện ảnh, tia lửa khi chạm, chuyển tab chớp ===== */
+(function(){
+  /* mở màn */
+  var seen=false;try{seen=sessionStorage.getItem("intro")}catch(e){}
+  if(!seen&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){
+    try{sessionStorage.setItem("intro","1")}catch(e){}
+    var o=document.createElement("div");o.id="intro";o.style.setProperty("--a","#ff2d55");
+    var nm=String(window.SHOP_NAME||"TPHAT ALPHA").toUpperCase();
+    var letters=nm.split("").map(function(c,i){return '<span style="animation-delay:'+(.35+i*.06).toFixed(2)+'s">'+(c===" "?"&nbsp;":esc(c))+'</span>'}).join("");
+    o.innerHTML='<div class="rayw"><div class="rays"></div></div><i class="sw s1"></i><i class="sw s2"></i><i class="sw s3"></i><div class="ilogo"><b class="iname">'+letters+'</b><small>ACC GAME UY TÍN · GIAO NGAY</small><i class="iline"></i></div><div class="bflash"></div>';
+    document.body.appendChild(o);
+    var done=function(){if(!o.parentNode)return;o.classList.add("out");setTimeout(function(){o.remove()},600)};
+    setTimeout(function(){burst2(o,"#ff2d55",60,260)},650);
+    setTimeout(done,2300);o.addEventListener("pointerdown",done);
+  }
+  /* tia lửa khi chạm */
+  document.addEventListener("pointerdown",function(e){
+    var b=e.target.closest&&e.target.closest("button,.card,.bag,.gt,a");
+    if(!b)return;
+    var w=document.createElement("div");w.className="burst";w.style.cssText="position:fixed;left:"+e.clientX+"px;top:"+e.clientY+"px;width:0;height:0;z-index:1200";
+    var h="",cols=["#ff2d55","#ffb300","#fff","#00e5c0"];
+    for(var i=0;i<9;i++){var a=Math.PI*2*i/9+Math.random()*.5,d=26+Math.random()*34;
+      h+='<i style="top:0;left:0;width:5px;height:8px;--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-14)+'px;--r:'+Math.round(Math.random()*360)+'deg;background:'+cols[i%4]+'"></i>'}
+    w.innerHTML=h;document.body.appendChild(w);setTimeout(function(){w.remove()},900);
+  },{passive:true});
+  /* chuyển tab: vệt sáng quét */
+  var lastTab=null;
+  var _r=render;
+  render=function(){
+    var r=_r.apply(this,arguments);
+    if(lastTab!==null&&lastTab!==tab){
+      var w=document.createElement("div");w.id="wipe";document.body.appendChild(w);setTimeout(function(){w.remove()},650);
+    }
+    lastTab=tab;return r;
+  };
+  /* hộp nhỏ bay quanh banner */
+  function orbit(){
+    document.querySelectorAll(".bart>.cube3").forEach(function(c){
+      var p=c.parentNode;if(p.querySelector(".orb"))return;
+      var cs=getComputedStyle(c),mk=function(cls,s){var d=document.createElement("div");d.className="orb "+cls;d.innerHTML=cube(129000,s);
+        ["--c0","--c1","--c2","--c3"].forEach(function(k){d.firstChild.style.setProperty(k,cs.getPropertyValue(k))});p.appendChild(d)};
+      mk("o1",30);mk("o2",22);
+    });
+  }
+  var vw=document.getElementById("view");
+  if(vw&&window.MutationObserver)new MutationObserver(orbit).observe(vw,{childList:true,subtree:true});
+  orbit();
 })();
 
 boot();
