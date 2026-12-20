@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%230b0b10%22/%3E%3Cpath d=%22M8 8 H32 L27 17 H8 Z%22 fill=%22%23ff2d3d%22/%3E%3Cpath d=%22M8 21 H21 L16 32 H8 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M25 21 H32 L27 32 H20 Z%22 fill=%22%23ff2d3d%22 opacity=%22.55%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--rgb:255,45,61;--red3:#ff8a94;--bg:#07070a;--s1:#0f0f14;--s2:#15151c;--s3:#1d1d27;--ln:#23232d;--ln2:#33333f;--tx:#f4f4f7;--mu:#9696a6;--red:#ff2d3d;--red2:#ff5563;--redd:#a3101e;--gold:#f6c453;--ok:#2ecc71;--bad:#ff4d5a;--hd:'Barlow Condensed','Inter',system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -1213,6 +1213,45 @@ body::before{opacity:.5}
 @media (hover:hover){.card:hover{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(var(--rgb),.45)}}
 ::selection{background:rgba(var(--rgb),.45);color:#fff}
 html{scrollbar-width:thin;scrollbar-color:var(--red) #0b0b10}
+
+/* ===== v33 MINIMAL DARK: phẳng, ít màu, một màu nhấn ===== */
+:root{--bg:#0a0a0b;--s1:#111113;--s2:#161619;--s3:#1c1c20;--ln:#232327;--ln2:#2e2e33;--mu:#8b8b94;--hd:'Be Vietnam Pro',system-ui,sans-serif}
+body,button,input,select,textarea{font-family:'Be Vietnam Pro',system-ui,sans-serif}
+body{background:#0a0a0b!important}
+body::before,body::after{display:none!important}
+/* chữ: bỏ in hoa kéo giãn, dùng đậm gọn */
+.logo b,.sec,.sh h2,.hero h1,.panel h3,.pgt h1,.bt h1,.pd h1,.reveal h2{text-transform:none!important;letter-spacing:-.01em!important;font-family:var(--hd)!important;font-weight:800!important}
+.logo b{font-size:19px!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+.sec,.sh h2{font-size:20px!important;margin:30px 0 12px!important}
+.stats b,.bag .pr,.mini button.mbag b,.pd-price{font-family:var(--hd)!important;letter-spacing:-.01em!important}
+.bk{letter-spacing:.08em!important;font-size:10px!important}
+/* banner: phẳng, nền tối, vạch nhấn mảnh, bỏ hình minh họa */
+.bs,.pgb,.s-red,.s-gold,.s-blue,.s-green{background:#111113!important;border:1px solid var(--ln)!important;border-radius:14px!important;clip-path:none!important;min-height:0!important;box-shadow:none!important}
+.bs{padding:22px 20px!important}.pgb{min-height:0!important;padding:18px 18px!important}
+.bs::before,.pgb::before{inset:0 auto 0 0!important;width:3px!important;background:var(--red)!important;opacity:1!important}
+.bs::after,.pgb::after{display:none!important}
+.s-gold .bk,.s-blue .bk,.s-green .bk,.bk{color:var(--red)!important;border:0!important;background:none!important;padding:0!important}
+.pga,.bsw,.bart,.mq,.mqt,.orb{display:none!important}
+.bn .bt h1,.pgt h1{font-size:clamp(24px,6vw,34px)!important;line-height:1.1!important}
+.bt h1 em{color:#fff!important;font-style:normal!important;opacity:.6}
+.bt p,.pgt p{color:var(--mu)!important}
+.bbtn{background:var(--red)!important;color:#fff!important;border-radius:10px!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
+/* thẻ & ô: phẳng, đồng nhất */
+.card,.box,.farm,.gt,.qk button,.sbar,.mbag,.bag,.step,.annlist .ann,.help>*,.wsum>div,.pd,.reel,.tile,.rk,.panel{background:var(--s1)!important;border:1px solid var(--ln)!important;border-radius:12px!important;box-shadow:none!important}
+.card::before,.bag::before,.card.tl::before,.bag.tl::before{display:none!important}
+.card:hover,.bag:hover,.tile:hover,.mbag:hover{border-color:var(--ln2)!important;transform:translateY(-2px)!important;box-shadow:none!important}
+.qk button{background:var(--s1)!important;color:#e8e8ec!important}
+.qk button svg,.qk button i{color:var(--red)!important;background:none!important;border-color:transparent!important;box-shadow:none!important}
+/* bỏ đường cầu vồng/neon */
+.head::after,.tabs::after,.bnav::before{background:var(--ln)!important;box-shadow:none!important;opacity:1!important}
+.head{background:rgba(10,10,11,.92)!important;border-bottom:1px solid var(--ln)!important}
+.sbar b,.stats b{color:#fff!important;text-shadow:none!important;background:none!important;-webkit-text-fill-color:#fff!important}
+/* nút chính: một màu */
+.btn.red,.btn.pri,button.red{background:var(--red)!important;border:0!important;box-shadow:none!important;border-radius:10px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important}
+.btn{border-radius:10px!important}
+/* giá / nhãn hiếm bớt màu */
+.rar,.badge{background:var(--s3)!important;color:#d8d8de!important;border:1px solid var(--ln2)!important}
+#thBtn{opacity:.55}
 </style>
 </head>
 <body>
