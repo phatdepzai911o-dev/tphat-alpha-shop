@@ -266,7 +266,25 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 .stage .mc{box-shadow:0 30px 60px -28px #000}
 .dock .mid i{box-shadow:0 10px 24px -6px rgba(var(--rgb),.9),0 0 0 6px var(--bg)}
 .tk{background:rgba(255,255,255,.02)}
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;background:#060910;display:grid;place-items:center;overflow:hidden;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#intro.out{transform:translateY(-100%)}
+#intro::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:50%;margin:-70vmax 0 0 -70vmax;background:conic-gradient(from 0deg,transparent,rgba(var(--rgb),.22),transparent 35%);animation:isp 5s linear infinite}
+@keyframes isp{to{transform:rotate(360deg)}}
+#intro::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 20%,#060910 75%)}
+.in-c{position:relative;z-index:2;text-align:center}
+.in-m{width:84px;height:84px;margin:0 auto 22px;border-radius:26px;background:var(--g);display:grid;place-items:center;font:900 44px var(--fd);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 20px 60px -10px rgba(var(--rgb),.9);animation:inm .9s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes inm{from{transform:scale(.4) rotate(-30deg);opacity:0}}
+.in-w{display:flex;justify-content:center;font:900 clamp(26px,7vw,46px) var(--fd);letter-spacing:.06em;color:#fff}
+.in-w b{display:inline-block;opacity:0;transform:translateY(24px);animation:inl .6s cubic-bezier(.2,.8,.2,1) forwards;font-weight:900}
+.in-w b.sp{width:.4em}
+@keyframes inl{to{opacity:1;transform:none}}
+.in-s{margin-top:12px;color:#8b93a7;font-size:12px;letter-spacing:.3em;opacity:0;animation:inl .6s 1.1s forwards}
+.in-b{width:min(220px,60vw);height:2px;margin:26px auto 0;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;opacity:0;animation:inl .4s .8s forwards}
+.in-b i{display:block;height:100%;width:0;background:var(--g);animation:inb 1.5s .9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes inb{to{width:100%}}
 </style></head><body>
+<div id="intro"><div class="in-c"><div class="in-m">T</div><div class="in-w" id="inw"></div><div class="in-s">MUA ACC GAME UY TÍN</div><div class="in-b"><i></i></div></div></div>
 <div class="tk" id="tk"></div>
 <header class="top" id="head"></header>
 <div id="toast"></div>
@@ -735,5 +753,15 @@ document.addEventListener("click",async function(e){
 if(window.SUPABASE_URL&&window.SUPABASE_ANON_KEY&&window.supabase){sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY)}
 document.title=NAME+" - Mua acc game uy tín";
 boot();
+
+(function(){
+  var el=$("intro");if(!el)return;
+  var seen=false;try{seen=sessionStorage.getItem("intro")}catch(e){}
+  if(seen||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){el.remove();return}
+  try{sessionStorage.setItem("intro","1")}catch(e){}
+  var w=$("inw");w.innerHTML=NAME.split("").map(function(c,i){return '<b class="'+(c===" "?"sp":"")+'" style="animation-delay:'+(.35+i*.06)+'s">'+(c===" "?"":c)+'</b>'}).join("");
+  var gone=false;function end(){if(gone)return;gone=true;el.classList.add("out");setTimeout(function(){el.remove()},1000)}
+  setTimeout(end,2700);el.onclick=end;
+})();
 </script>
 </body></html>
