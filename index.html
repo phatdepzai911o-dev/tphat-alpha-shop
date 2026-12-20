@@ -9,7 +9,7 @@
 <meta property="og:title" content="Tphat Alpha - Mua acc game giá tốt, giao ngay">
 <meta property="og:description" content="Mua acc game, túi mù, cày thuê. Nạp ví, nhận thông tin ngay.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e0111f'/%3E%3Cpath d='M36 8L16 36h14l-4 20 22-30H34z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%230b0b10%22/%3E%3Cpath d=%22M8 8 H32 L27 17 H8 Z%22 fill=%22%23ff2d3d%22/%3E%3Cpath d=%22M8 21 H21 L16 32 H8 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M25 21 H32 L27 32 H20 Z%22 fill=%22%23ff2d3d%22 opacity=%22.55%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1091,9 +1091,9 @@ body::before{opacity:.5}
 #bnav button.on{text-shadow:0 0 14px rgba(var(--rgb),.7)}
 /* ===== v29: 3D ===== */
 .cube3{position:relative;width:var(--s);height:var(--s);perspective:700px;margin:0 auto;display:block}
-.cb{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(30deg);animation:cbr 10s linear infinite}
+.cbx{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(30deg);animation:cbr 10s linear infinite}
 @keyframes cbr{to{transform:rotateX(-24deg) rotateY(390deg)}}
-.cb .f{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--s)*.52)/1 var(--hd);font-style:normal;color:var(--c3);border:2px solid var(--c3);background:linear-gradient(145deg,var(--c1),var(--c0));box-shadow:inset 0 0 calc(var(--s)*.25) rgba(0,0,0,.65),0 0 calc(var(--s)*.14) var(--c3);text-shadow:0 0 14px var(--c3)}
+.cbx .f{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--s)*.52)/1 var(--hd);font-style:normal;color:var(--c3);border:2px solid var(--c3);background:linear-gradient(145deg,var(--c1),var(--c0));box-shadow:inset 0 0 calc(var(--s)*.25) rgba(0,0,0,.65),0 0 calc(var(--s)*.14) var(--c3);text-shadow:0 0 14px var(--c3)}
 .f1{transform:translateZ(calc(var(--s)/2))}.f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
 .f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
 .f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:linear-gradient(145deg,var(--c2),var(--c1))!important}
@@ -1112,12 +1112,12 @@ body::before{opacity:.5}
 @keyframes mqm{to{transform:translateX(-50%)}}
 @media (min-width:901px){.bart{right:60px;bottom:60px}.pga{right:50px}}
 /* fix 3D: sang hon, bot nhieu bong */
-.cb .f{background:linear-gradient(145deg,var(--c3),var(--c1) 55%,var(--c0))!important;color:#fff;border:2px solid var(--c2);box-shadow:inset 0 0 calc(var(--s)*.2) rgba(0,0,0,.45);text-shadow:0 2px 10px rgba(0,0,0,.45)}
-.cb .f2{background:linear-gradient(145deg,var(--c1),var(--c0))!important}
-.cb .f3{background:linear-gradient(145deg,var(--c1),var(--c0))!important}
-.cb .f4{background:linear-gradient(145deg,var(--c3),var(--c1))!important}
-.cb .f5{background:linear-gradient(145deg,#fff,var(--c2))!important}
-.cb .f6{background:var(--c0)!important}
+.cbx .f{background:linear-gradient(145deg,var(--c3),var(--c1) 55%,var(--c0))!important;color:#fff;border:2px solid var(--c2);box-shadow:inset 0 0 calc(var(--s)*.2) rgba(0,0,0,.45);text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.cbx .f2{background:linear-gradient(145deg,var(--c1),var(--c0))!important}
+.cbx .f3{background:linear-gradient(145deg,var(--c1),var(--c0))!important}
+.cbx .f4{background:linear-gradient(145deg,var(--c3),var(--c1))!important}
+.cbx .f5{background:linear-gradient(145deg,#fff,var(--c2))!important}
+.cbx .f6{background:var(--c0)!important}
 .cglow{opacity:.5}
 .bag .cube3{margin:16px auto 34px}
 .bart{right:26px;bottom:44px}
@@ -1173,13 +1173,53 @@ body::before{opacity:.5}
 .thr{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;padding:10px;border-radius:8px;border:1px solid var(--ln2);font-size:13px;color:var(--mu)}
 .thr:hover{color:#fff;border-color:#fff}
 @media (min-width:901px){#thBtn{bottom:24px}#thPn{bottom:80px}}
+.logo .lm{background:none!important;box-shadow:none!important;border-radius:0!important;width:42px;height:42px;display:grid;place-items:center}
+.logo .lm svg{width:100%;height:100%;fill:none}
+.ilogo{width:clamp(86px,24vw,130px);height:auto;opacity:0;transform:scale(.7);animation:ilg .9s .1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes ilg{to{opacity:1;transform:none}}
+.ilogo,.logo .lm svg{filter:none}
+@media (max-width:440px){.logo .lm{width:36px;height:36px}}
+.logo .lm{width:46px;height:42px}
+@media (max-width:440px){.logo .lm{width:40px;height:36px}}
+.ilogo{width:clamp(120px,34vw,190px)}
+.logo .lm{width:42px;height:42px}
+@media (max-width:440px){.logo .lm{width:36px;height:36px}}
+.ilogo{width:clamp(110px,30vw,170px)}
+.logo .lm{width:30px;height:34px}.logo .lm svg{width:100%;height:100%}
+@media (max-width:440px){.logo .lm{width:26px;height:30px}}
+/* ===== chi tiet acc ===== */
+.pd{display:grid;gap:16px;align-items:start}
+@media (min-width:901px){.pd{grid-template-columns:1.1fr 1fr;gap:28px}}
+.pd-img{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:1px solid #23232e}
+.pd-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd-img .wm{position:absolute;inset:0;display:grid;place-items:center;font:800 110px/1 var(--hd);color:rgba(255,255,255,.14)}
+.pd-info{display:grid;gap:14px;padding:20px;border-radius:8px;background:#0d0d12;border:1px solid #23232e}
+.pd-info h1{font:800 clamp(24px,5vw,34px)/1.1 var(--hd);text-transform:uppercase;letter-spacing:.5px}
+.pd-price{font:800 40px/1 var(--hd);color:var(--red);text-shadow:0 0 24px rgba(var(--rgb),.45);padding:14px 16px;border-radius:6px;background:rgba(var(--rgb),.08);border-left:3px solid var(--red)}
+.pd-desc{color:#bdbdca;line-height:1.6;font-size:14.5px;padding:12px 0;border-block:1px solid #1d1d26}
+.trust li{padding:10px 0;border-bottom:1px solid #1a1a22}
+@media (max-width:900px){
+ .pd-buy{position:fixed;left:0;right:0;bottom:60px;z-index:80;padding:10px 14px;background:rgba(7,7,10,.96);border-top:1px solid #23232e}
+ .pd-buy .btn{width:100%}
+ .pd{padding-bottom:70px}
+ #thBtn{bottom:140px}
+}
+
+/* v32 polish: nút màu nhỏ gọn, ít che nội dung */
+#thBtn{width:34px;height:34px;opacity:.75;border-width:2px;left:10px;transition:opacity .2s,transform .2s}
+#thBtn:hover,#thBtn:active{opacity:1}
+#thBtn i{width:12px;height:12px}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+@media (hover:hover){.card:hover{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(var(--rgb),.45)}}
+::selection{background:rgba(var(--rgb),.45);color:#fff}
+html{scrollbar-width:thin;scrollbar-color:var(--red) #0b0b10}
 </style>
 </head>
 <body>
 <a class="zfab" id="zfab" href="https://zalo.me/0362168287" target="_blank" rel="noopener" aria-label="Chat Zalo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Zalo</a>
 <div class="topbar"><div class="wrap"><span id="contactTop"></span><span class="tb-r">Giao acc ngay sau khi mua · Thanh toán bằng ví</span></div></div>
 <header class="head"><div class="wrap">
-  <a class="logo" href="#" id="logoLink"><span class="lm"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><span class="lt"><b id="logo">TPHAT ALPHA</b><small>Acc game uy tín</small></span></a>
+  <a class="logo" href="#" id="logoLink"><span class="lm"><svg viewBox="0 0 40 40"><path d="M6 6 H34 L28 16 H6 Z" fill="#ff2d3d"/><path d="M6 20 H22 L16 34 H6 Z" fill="#fff"/><path d="M26 20 H34 L28 34 H20 Z" fill="#ff2d3d" opacity=".55"/></svg></span><span class="lt"><b id="logo">TPHAT ALPHA</b><small>Acc game uy tín</small></span></a>
   <form class="search" id="searchForm">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <label for="q" style="position:absolute;left:-9999px">Tìm acc</label>
@@ -2403,6 +2443,7 @@ frontHtml=function(avail,games){
     mine:{c:"s-red",k:"Tài khoản",art:function(){return IC.cart},keep:2,t:"Acc đã mua",p:"Thông tin đăng nhập các acc bạn đã mua."},
     top:{c:"s-gold",k:"Bảng xếp hạng",art:function(){return IC.crown},sel:".toph",plain:1},
     ann:{c:"s-red",k:"Bảng tin",art:function(){return IC.bolt},sel:".annbanner",plain:1,t:"Thông báo",p:"Tin mới từ admin: cập nhật acc, túi mù, khuyến mãi."},
+    shop:{c:"s-red",k:"Cửa hàng",art:function(){return IC.cart},keep:2,t:"Tất cả acc",p:"Chọn acc theo game, tìm theo tên và lọc theo giá."},
     help:{c:"s-blue",k:"Trung tâm",art:function(){return IC.shield},sel:".ph",plain:1,t:"Hỗ trợ và hướng dẫn",p:"Cách mua acc, nạp tiền và liên hệ admin."}
   };
   function banner(o,t,p){
@@ -2411,6 +2452,7 @@ frontHtml=function(avail,games){
   }
   function apply(){
     var o=CFG[tab],v=$("view");if(!o||!v||v.querySelector(".pgb"))return;
+    if(tab==="shop"&&v.querySelector(".bn,.pd,.crumb"))return;
     var first=v.firstElementChild;if(!first)return;
     var h,t,p;
     if(o.sel){
@@ -2439,7 +2481,7 @@ frontHtml=function(avail,games){
 function cube(t,s){
   var c=CH2[t]||CH2[9000];
   var f=function(cls,x){return '<i class="f '+cls+'">'+x+'</i>'};
-  return '<div class="cube3" style="--s:'+s+'px;--c0:'+c[0]+';--c1:'+c[1]+';--c2:'+c[2]+';--c3:'+c[3]+'"><span class="cglow"></span><div class="cb">'+
+  return '<div class="cube3" style="--s:'+s+'px;--c0:'+c[0]+';--c1:'+c[1]+';--c2:'+c[2]+';--c3:'+c[3]+'"><span class="cglow"></span><div class="cbx">'+
     f("f1","?")+f("f2","?")+f("f3","?")+f("f4","?")+f("f5","")+f("f6","")+'</div><span class="csh"></span></div>';
 }
 (function(){
